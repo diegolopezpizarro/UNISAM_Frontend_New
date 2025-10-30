@@ -21,7 +21,7 @@ export function Navbar() {
           <div className="flex items-center gap-8">
             <Link href="/">
               <span
-                className="text-xl font-bold text-green-600 dark:text-green-500 hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer"
+                className="text-xl font-bold text-foreground hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer"
                 data-testid="link-home"
               >
                 UNISAM
