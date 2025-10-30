@@ -16,30 +16,30 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/test">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-test">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-test">
                     Hacer Test
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/universidades">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-universities">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-universities">
                     Universidades
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/grados">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-degrees">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-degrees">
                     Grados
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/metodologia">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-methodology">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-methodology">
                     Metodología
-                  </a>
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -49,23 +49,23 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/sobre-unisam">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-about">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-about">
                     Sobre UNISAM
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/blog">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-blog">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-blog">
                     Blog
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/soporte">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-support">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-support">
                     Soporte
-                  </a>
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -75,23 +75,23 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/legal/privacidad">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-privacy">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-privacy">
                     Privacidad
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/legal/terminos">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-terms">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-terms">
                     Términos
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/legal/cookies">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-cookies">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" data-testid="link-footer-cookies">
                     Cookies
-                  </a>
+                  </span>
                 </Link>
               </li>
             </ul>

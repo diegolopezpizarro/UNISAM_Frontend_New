@@ -20,30 +20,30 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/">
-              <a
-                className="text-xl font-bold text-foreground hover-elevate px-2 py-1 rounded-md transition-all"
+              <span
+                className="text-xl font-bold text-green-600 dark:text-green-500 hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer"
                 data-testid="link-home"
               >
                 UNISAM
-              </a>
+              </span>
             </Link>
 
             <div className="hidden md:flex items-center gap-6">
               <Link href="/">
-                <a
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                <span
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   data-testid="link-nav-home"
                 >
                   Inicio
-                </a>
+                </span>
               </Link>
               <Link href="/test">
-                <a
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                <span
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   data-testid="link-nav-test"
                 >
                   Test
-                </a>
+                </span>
               </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="button-nav-explore">
@@ -52,39 +52,39 @@ export function Navbar() {
                 <DropdownMenuContent>
                   <DropdownMenuItem asChild>
                     <Link href="/universidades">
-                      <a data-testid="link-nav-universities">Universidades</a>
+                      <span className="cursor-pointer" data-testid="link-nav-universities">Universidades</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link href="/grados">
-                      <a data-testid="link-nav-degrees">Grados</a>
+                      <span className="cursor-pointer" data-testid="link-nav-degrees">Grados</span>
                     </Link>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
               <Link href="/blog">
-                <a
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                <span
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   data-testid="link-nav-blog"
                 >
                   Blog
-                </a>
+                </span>
               </Link>
               <Link href="/metodologia">
-                <a
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                <span
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   data-testid="link-nav-methodology"
                 >
                   Metodología
-                </a>
+                </span>
               </Link>
               <Link href="/sobre-unisam">
-                <a
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                <span
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   data-testid="link-nav-about"
                 >
                   Sobre
-                </a>
+                </span>
               </Link>
             </div>
           </div>
@@ -126,76 +126,76 @@ export function Navbar() {
         <div className="md:hidden border-t bg-background">
           <div className="px-4 py-4 space-y-3">
             <Link href="/">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-home"
               >
                 Inicio
-              </a>
+              </span>
             </Link>
             <Link href="/test">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-test"
               >
                 Test
-              </a>
+              </span>
             </Link>
             <Link href="/universidades">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-universities"
               >
                 Universidades
-              </a>
+              </span>
             </Link>
             <Link href="/grados">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-degrees"
               >
                 Grados
-              </a>
+              </span>
             </Link>
             <Link href="/blog">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-blog"
               >
                 Blog
-              </a>
+              </span>
             </Link>
             <Link href="/metodologia">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-methodology"
               >
                 Metodología
-              </a>
+              </span>
             </Link>
             <Link href="/sobre-unisam">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-about"
               >
                 Sobre
-              </a>
+              </span>
             </Link>
             <Link href="/cuenta">
-              <a
-                className="block py-2 text-sm font-medium"
+              <span
+                className="block py-2 text-sm font-medium cursor-pointer"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid="link-mobile-account"
               >
                 Cuenta
-              </a>
+              </span>
             </Link>
             <div className="pt-2">
               <Link href="/test">
