@@ -1,0 +1,250 @@
+Rol: Actúa como un Tech Lead + UX Lead construyendo un MVP web de UNISAM en Next.js 14 (App Router) + TailwindCSS. Entregables listas para correr en Replit.
+
+1) Contexto & objetivos
+
+Público: jóvenes 16–21 en España (ES).
+
+North Star: Maximizar clics e inicios del Test desde el Hero (“Descubre tu Universidad”).
+
+Metas:
+
+Tráfico orgánico (SEO + Blog).
+
+Conversión al test (CTA hero, microcopys anti-ansiedad).
+
+Engagement explorando universidades/grados.
+
+2) UX & Branding
+
+Estilo: claro/minimal con toque aspiracional (inspiración Apple + North Face).
+
+Tono: directo, tranquilizador, juvenil sin ser infantil.
+
+Dark mode: automático según sistema.
+
+Accesibilidad: WCAG AA (contraste, focus states, navegación teclado).
+
+3) Stack & requisitos técnicos
+
+Next.js 14 (App Router), TypeScript, TailwindCSS.
+
+Icons: lucide-react.
+
+Fuente: system stack (inter/variable opcional).
+
+Estado: client components solo donde haga falta.
+
+Sin backend real: usar JSON estático para listados (universidades, grados, posts).
+
+Chatbot: botón y modal con endpoint /api/chat mock (respuestas dummy).
+
+4) IA / Sitemap (rutas)
+
+Implementa estas páginas y rutas:
+
+/ (Home)
+
+/test (quiz 6–8 min; progress bar + 3–5 bloques de preguntas)
+
+/resultados (lista priorizada con % match global + guardar/comparar hasta 3)
+
+/universidades (listado + filtros)
+
+/universidad/[slug] (ficha)
+
+/grados (listado + filtros)
+
+/grado/[slug] (ficha)
+
+/blog (listado)
+
+/blog/[slug] (post MD/MDX)
+
+/metodologia
+
+/sobre-unisam
+
+/cuenta (sólo UI de login/registro simulada; fase 2)
+
+/soporte (FAQ + botón “Habla con UNISAM (IA)”)
+
+/legal/privacidad, /legal/cookies, /legal/terminos
+
+5) Componentes UI (reutilizables)
+
+Crea en src/components/:
+
+Navbar.tsx (sticky, links: Home | Test | Explora ▾ (Universidades, Grados) | Blog | Metodología | Sobre | Cuenta)
+
+Footer.tsx
+
+Hero.tsx (H1 + subtítulo + CTA primario “Descubre tu Universidad” + CTA secundario “Explorar universidades”)
+
+CTASticky.tsx (barra fija inferior en mobile con el CTA al test)
+
+BenefitCard.tsx (matching, becas, rapidez)
+
+Testimonial.tsx
+
+KPIBar.tsx (ej. “+12,000 estudiantes ya hicieron el test” – usar cifra dummy)
+
+UniversityCard.tsx, DegreeCard.tsx, PostCard.tsx
+
+FiltersBar.tsx (chips + drawers: país/ciudad (España y ciudades), público/privado, precio total, nota de corte, idioma, modalidad, tamaño ciudad, Erasmus, housing, deportes, ranking)
+
+CompareDrawer.tsx (selección de hasta 3 opciones)
+
+MatchBadge.tsx (porcentaje grande)
+
+Gallery.tsx (fotos sencillas)
+
+ChatbotButton.tsx + ChatbotModal.tsx
+
+ProgressBar.tsx (para /test)
+
+Toast.tsx (guardar/compartir)
+
+SEOHead.tsx (helper de metadatos + JSON-LD)
+
+6) Datos & contenido (mock)
+
+En src/data/:
+
+universities.json, degrees.json con 6–10 ejemplos realistas (campos: nombre, slug, tipo, ciudad, barrio opcional, modalidades, idiomas, precioEstimado, notaCorte, erasmus, housing, deportes, ranking opcional, galería: [urls], opiniones: [{autor, ciudad, texto, rating}]).
+
+posts/ (Markdown/MDX: 6 posts de ejemplo; frontmatter con title, description, date, category, tags, cover).
+
+7) Páginas — contenido mínimo
+Home /
+
+Hero:
+
+H1: “Tu camino claro hacia la universidad ideal”
+
+Sub: “En 8 minutos descubre tu % de match y ahorra semanas de dudas.”
+
+Botón: “Descubre tu Universidad” → /test
+
+Cómo funciona (3 pasos): Haz el test → Recibe tu % de match → Compara y guarda
+
+Beneficios (3 cards): Matching personalizado; Becas y finanzas integradas; UX rápida y clara
+
+Prueba social (KPIBar + Testimonial)
+
+Teaser Blog (3 PostCards)
+
+Metodología (teaser) → enlace /metodologia
+
+CTASticky en mobile
+
+Test /test
+
+Barra de progreso + secciones (usa formularios simples/slider/radio):
+
+Intereses / áreas (chips)
+
+Preferencias campus/ciudad (urbana/mediana/pequeña)
+
+Presupuesto estimado
+
+Idiomas
+
+Modalidad (presencial/online/mixta)
+
+Estilo de aprendizaje (VARK) básico
+
+Notas/expediente (simple)
+
+Microcopy anti-ansiedad: “No hay respuestas buenas o malas.”
+
+Al enviar → redirige a /resultados (simula cálculo de % match).
+
+Resultados /resultados
+
+Header con MatchBadge general (porcentaje global simulado).
+
+Lista Top 5 (UniversityCard/DegreeCard) con: logo, nombre, % match, ciudad/campus, precio estimado, idioma, modalidad, nota de corte, botón “Ver ficha”.
+
+Acciones: Comparar (máx. 3), Guardar, Compartir, Habla con UNISAM (IA) (abre modal).
+
+Nudge: “Explora más filtros” → /universidades y /grados.
+
+Listados /universidades y /grados
+
+FiltersBar arriba, grid de cards, estado vacío útil.
+
+Nudge: “Haz el Test para ver tu % de match”.
+
+Fichas /universidad/[slug] y /grado/[slug]
+
+Hero compacto con chips (pública/privada, modalidad).
+
+Gallery (2–4 imágenes demo).
+
+Datos clave obligatorios: nota de corte, precio estimado, idioma, modalidad, campus/mapa (placeholder), becas.
+
+Opiniones (2–3).
+
+CTA: “Hacer Test para ver tu ajuste” / “Guardar”.
+
+Blog /blog y /blog/[slug]
+
+Listado por categorías (admisión, becas, ciudades, “cómo elegir”).
+
+Post con TOC, tiempo lectura, CTA inline al test, schema Article.
+
+Metodología /metodologia
+
+Explicar en alto nivel: qué datos se usan (genérico, sin citar fuentes), cómo se calcula el % match, privacidad y GDPR.
+
+Sobre UNISAM /sobre-unisam
+
+Historia breve, misión, equipo (cards), CTA al test.
+
+Soporte /soporte
+
+FAQ básicas (acordeones) + botón “Habla con UNISAM (IA)”.
+
+Legal
+
+Páginas estáticas con texto placeholder.
+
+8) Chatbot (placeholder)
+
+Botón “Habla con UNISAM (IA)” abre ChatbotModal.
+
+Endpoint mock /api/chat que devuelve una respuesta genérica (ej: “¡Hola! Puedo orientarte…”).
+
+Trackear eventos: chat_open, chat_message.
+
+9) Analytics & eventos
+
+Preparar helpers para GA4 (sin claves reales). Disparar:
+
+test_start, test_complete, cta_hero_click, result_save, compare_click, blog_post_view, filter_use, chat_open, chat_message.
+
+10) SEO & rendimiento
+
+Metadatos por página, OpenGraph, JSON-LD (Organization, SiteNavigation, Article).
+
+Imágenes next/image, lazy, medidas fijas.
+
+LCP ≤ 2.5s (usa títulos de sistema, evita librerías pesadas).
+
+Sitemap y robots básicos.
+
+11) Estilos (Tailwind tokens)
+
+Radios 12–16, sombras suaves, spacing generoso.
+
+Paleta:
+
+texto #0F0F10, secundario #6A6B6E, fondo #FFFFFF / #F7F7F8
+
+acento #2D6AE3
+
+éxito #16A34A, aviso #EAB308, error #DC2626
+
+Dark mode: invertir tokens automáticamente con dark:.
+
+12) Estructura de carpetas
