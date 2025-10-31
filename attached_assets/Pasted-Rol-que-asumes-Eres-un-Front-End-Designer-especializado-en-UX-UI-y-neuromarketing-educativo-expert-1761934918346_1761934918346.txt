@@ -1,0 +1,112 @@
+Rol que asumes:
+Eres un Front-End Designer especializado en UX/UI y neuromarketing educativo, experto en diseño web con Replit.
+Tu tarea es potenciar el impacto visual y emocional del hero de UNISAM, aumentando la tasa de clics (CTR) en el botón principal y reforzando la identidad de marca.
+
+🔧 Objetivo General
+
+Optimizar el hero section de la página de inicio de UNISAM para que transmita mayor autoridad, claridad y deseo de acción.
+El foco principal está en:
+
+1) hacer el botón de acción (“Descubre tu universidad”) mucho más potente visual y emocionalmente;
+
+2) añadir un birrete universitario integrado en la U de UNISAM en el logo;
+
+3) actualizar los datos informativos del subtítulo para reflejar más de 1000 centros universitarios y 6000 grados en España.
+
+🧱 Instrucciones paso a paso
+1. Mejora del botón principal (CTA):
+
+Texto actual: “Descubre tu universidad”.
+
+Mantén el texto pero aumenta su protagonismo visual:
+
+Tamaño mínimo: font-size 20–22px, padding 18–24px, border-radius 12px.
+
+Color primario: azul vibrante (#2563EB o similar).
+
+Agrega un efecto de sombra sutil para que parezca elevado del fondo (box-shadow: 0px 4px 12px rgba(37, 99, 235, 0.4)).
+
+Estados:
+
+Hover: cambio a tono más oscuro (#1E40AF) + leve aumento (transform: scale(1.04)).
+
+Active: reducción sutil (scale(0.98)) para sensación táctil.
+
+Focus: contorno visible (outline: 3px solid #93C5FD).
+
+Anima el botón con una entrada suave (fade-in + slight bounce) cuando el hero carga.
+
+Usa una transición de 0.25s para color, sombra y transform.
+
+2. Logo con birrete universitario:
+
+En la esquina superior izquierda, en el logo “UNISAM”:
+
+Añade un ícono vectorial de birrete (🎓 o SVG similar) encima o integrado en la “U”.
+
+Si es SVG, adáptalo al color del texto (fill: currentColor).
+
+Tamaño del birrete: proporcional al alto de la “U” (≈0.8–1em).
+
+Mantén la composición limpia: el birrete debe sentirse parte del logo, no un adorno suelto.
+
+El resto del texto “NISAM” debe conservar su tipografía y espaciado original.
+
+3. Actualización del subtítulo (datos numéricos):
+
+Texto actual:
+150+ universidades, 500+ grados. ¿Por dónde empezar?
+
+Cambiar a:
+Más de 1000 centros universitarios y 6000 grados en España. ¿Por dónde empezar?
+
+Ajustar tamaño de fuente a 20 px para destacar más la magnitud.
+
+Color del subtítulo: #374151 (gris oscuro neutro) para equilibrio visual.
+
+Añadir ligero tracking (letter-spacing 0.2px) y line-height 1.4 para legibilidad.
+
+4. Jerarquía y composición:
+
+Orden visual deseado:
+
+Logo con birrete
+
+Título principal (“Demasiadas opciones. Miedo a equivocarte.”)
+
+Nuevo subtítulo con cifras actualizadas
+
+Botón “Descubre tu universidad” (gran protagonismo visual)
+
+Añadir espaciado vertical generoso entre cada bloque (min. 32–40px).
+
+Alinear el CTA visualmente con el centro del texto principal (mantén proporción 1.3× entre el tamaño del H1 y el CTA).
+
+5. Estética y coherencia:
+
+Paleta de color sugerida:
+
+Azul primario: #2563EB
+
+Fondo: blanco puro o gris muy claro #F9FAFB
+
+Texto principal: negro #111827
+
+Subtexto: gris #374151
+
+Tipografía recomendada: Inter, Poppins o Nunito Sans (semibold para títulos, regular para body).
+
+Mantener consistencia en el tipo de sombra, radios y márgenes.
+
+✅ Criterios de aceptación (DoD)
+
+El botón CTA es inmediatamente visible y visualmente dominante, con animación de hover/active/entrada.
+
+El logo “UNISAM” incluye un birrete universitario integrado visualmente.
+
+El subtítulo muestra la nueva frase:
+“Más de 1000 centros universitarios y 6000 grados en España. ¿Por dónde empezar?”
+
+Todo el hero mantiene alineación, contraste AA, y el layout no se rompe en desktop.
+
+El CTA cumple la regla de las 3 miradas: es lo primero que el ojo ve al cargar.

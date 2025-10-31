@@ -51,29 +51,40 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
-          <div className="inline-flex items-center gap-2 bg-destructive/10 text-destructive px-4 py-2 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 bg-destructive/10 text-destructive px-4 py-2 rounded-full mb-8">
             <AlertCircle className="h-5 w-5" />
             <span className="font-medium">El dilema de cada estudiante</span>
           </div>
           
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight" data-testid="text-problema-title">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-10 leading-tight" data-testid="text-problema-title">
             Demasiadas opciones.
             <br />
             <span className="text-muted-foreground">Miedo a equivocarte.</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            150+ universidades, 500+ grados. ¿Por dónde empezar?
+          <p 
+            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4]"
+            style={{ 
+              color: '#374151',
+              letterSpacing: '0.2px'
+            }}
+          >
+            Más de 1000 centros universitarios y 6000 grados en España. ¿Por dónde empezar?
           </p>
 
-          <button
-            onClick={() => scrollToSection('solucion')}
-            className="text-primary font-semibold hover:underline flex items-center gap-2 mx-auto"
-            data-testid="button-ver-solucion"
-          >
-            Ver la solución
-            <ArrowRight className="h-5 w-5" />
-          </button>
+          <Link href="/test">
+            <button
+              className="hero-cta-button text-[22px] font-semibold px-8 py-6 rounded-xl text-white transition-all duration-300 flex items-center gap-3 mx-auto"
+              style={{
+                backgroundColor: '#2563EB',
+                boxShadow: '0px 4px 12px rgba(37, 99, 235, 0.4)',
+              }}
+              data-testid="button-hero-cta-main"
+            >
+              Descubre tu universidad
+              <ArrowRight className="h-6 w-6" />
+            </button>
+          </Link>
         </div>
       </section>
 

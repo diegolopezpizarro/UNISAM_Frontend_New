@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
+import { Menu, X, ChevronDown, Moon, Sun, GraduationCap } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
@@ -21,10 +21,11 @@ export function Navbar() {
           <div className="flex items-center gap-8">
             <Link href="/">
               <span
-                className="text-xl font-bold text-foreground hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer"
+                className="text-xl font-bold text-foreground hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer inline-flex items-center gap-1.5"
                 data-testid="link-home"
               >
-                UNISAM
+                <GraduationCap className="h-5 w-5" strokeWidth={2.5} />
+                <span>UNISAM</span>
               </span>
             </Link>
 
