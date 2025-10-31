@@ -294,6 +294,21 @@
     transition: transform 150ms ease-out;
   }
 
+  /* Forzar colores específicos del birrete (override currentColor inheritance) */
+  .logo-birrete path[fill="#243A73"],
+  .logo-birrete rect[fill="#243A73"] {
+    fill: #243A73 !important;
+  }
+
+  .logo-birrete path[fill="#1B2A52"] {
+    fill: #1B2A52 !important;
+  }
+
+  .logo-birrete path[stroke="#1B2A52"],
+  .logo-birrete line[stroke="#1B2A52"] {
+    stroke: #1B2A52 !important;
+  }
+
   .logo-container:hover .logo-birrete {
     transform: rotate(-6deg) !important;
   }
