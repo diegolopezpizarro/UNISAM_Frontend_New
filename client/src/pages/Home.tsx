@@ -53,7 +53,7 @@ export default function Home() {
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
           <div className="inline-flex items-center gap-2 bg-primary/5 text-primary px-5 py-2.5 rounded-full mb-8 border border-primary/10 shadow-sm backdrop-blur-sm">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
-            <span className="font-semibold text-sm tracking-wide">El dilema universitario</span>
+            <span className="font-semibold text-sm tracking-wide">Tu futuro universitario empieza aquí</span>
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-10 leading-tight" data-testid="text-problema-title">
@@ -96,7 +96,7 @@ export default function Home() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
               <Sparkles className="h-5 w-5" />
-              <span className="font-medium">Tu camino claro en 2 minutos</span>
+              <span className="font-medium">Tu camino claro en menos de 7 minutos</span>
             </div>
             
             <h2 className="text-3xl md:text-5xl font-bold mb-6">
@@ -139,7 +139,7 @@ export default function Home() {
 
                 <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                   <Clock className="h-4 w-4" />
-                  <span>Tiempo estimado: menos de 2 minutos</span>
+                  <span>Tiempo estimado: menos de 7 minutos</span>
                 </div>
               </CardContent>
             </Card>
@@ -159,7 +159,7 @@ export default function Home() {
             <StepItem
               icon={CheckCircle2}
               title="Haz el test"
-              description="Solo 2 minutos"
+              description="Menos de 7 minutos"
               stepNumber={1}
             />
             <StepItem
@@ -279,7 +279,7 @@ export default function Home() {
                 Descubre tu universidad ideal
               </h3>
               <p className="text-muted-foreground text-lg">
-                Resultados personalizados en menos de 2 minutos
+                Resultados personalizados en menos de 7 minutos
               </p>
               <Link href="/test">
                 <ButtonPrimary className="text-xl px-12 py-4 shadow-2xl" data-testid="button-cta-final">
@@ -298,7 +298,7 @@ export default function Home() {
                 </span>
                 <span className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-green-600" />
-                  2 minutos
+                  menos de 7 minutos
                 </span>
               </div>
             </div>

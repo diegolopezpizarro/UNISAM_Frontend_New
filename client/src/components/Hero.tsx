@@ -16,7 +16,7 @@ export function Hero() {
       />
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight" data-testid="text-hero-title">
-          Encuentra tu universidad ideal en 2 minutos
+          Encuentra tu universidad ideal en menos de 7 minutos
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
           Test gratuito con resultados personalizados

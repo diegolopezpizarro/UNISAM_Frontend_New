@@ -21,31 +21,26 @@ export function Navbar() {
           <div className="flex items-center gap-8">
             <Link href="/">
               <span
-                className="text-2xl font-extrabold text-foreground hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer inline-flex items-center tracking-tight"
+                className="text-2xl font-extrabold text-foreground hover-elevate px-2 py-1 rounded-md transition-all cursor-pointer inline-flex items-center tracking-tight gap-2"
                 data-testid="link-home"
               >
-                <span className="relative inline-block">
-                  <svg
-                    className="absolute -top-0.5 -left-1 w-4 h-4"
-                    style={{ 
-                      transform: 'rotate(-18deg)',
-                      transformOrigin: 'top left',
-                      color: 'currentColor'
-                    }}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
-                    <path d="M22 10v6"></path>
-                    <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
-                  </svg>
-                  <span className="text-primary">U</span>
-                </span>
-                <span>NISAM</span>
+                <svg
+                  className="w-5 h-5 flex-shrink-0"
+                  style={{ 
+                    color: 'currentColor'
+                  }}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+                  <path d="M22 10v6"></path>
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                </svg>
+                <span><span className="text-primary">U</span>NISAM</span>
               </span>
             </Link>
 
