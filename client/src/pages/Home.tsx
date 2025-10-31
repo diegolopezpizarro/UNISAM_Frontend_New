@@ -50,7 +50,7 @@ export default function Home() {
           </h1>
           
           <p 
-            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4]"
+            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4] text-[#0a0a0a]"
             style={{ 
               color: '#374151',
               letterSpacing: '0.2px'
@@ -73,7 +73,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
       {/* BEAT 2: TU CAMINO CLARO - Hero limpio */}
       <section 
         id="solucion" 
@@ -140,7 +139,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
       {/* Franja de 4 pasos - Cómo funciona */}
       <section className="py-16 bg-card border-y">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
@@ -199,7 +197,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* BEAT 3: CONFIANZA (18-26s) - Social proof */}
       <section 
         id="confianza" 
@@ -243,7 +240,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Pre-CTA: "¿Listo para tu match?" */}
       <section className="py-8 bg-gradient-to-b from-primary/5 to-background">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -252,7 +248,6 @@ export default function Home() {
           </h2>
         </div>
       </section>
-
       {/* BEAT 4: RESULTADO + CTA (26-40s) - Preview de resultados */}
       <section 
         id="resultado" 
@@ -327,7 +322,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Sección de confianza adicional - KPIs */}
       <section className="py-12 bg-card border-y">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
