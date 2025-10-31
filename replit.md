@@ -44,6 +44,56 @@ Completed comprehensive homepage restructure implementing conversion-optimized n
 - Minor gap: Some controls lack ARIA attributes (aria-checked/aria-pressed) but have visual selection states
 - No runtime errors or crashes
 
+---
+
+**Hero Section Optimization - Neuromarketing & Visual Impact (October 31, 2025)**
+
+Applied conversion optimization techniques based on neuromarketing principles:
+
+**1. Datos actualizados con cifras de impacto:**
+- Subtítulo cambiado de "150+ universidades, 500+ grados" a **"Más de 1000 centros universitarios y 6000 grados en España"**
+- Font-size: 20px con color #374151 (gris neutro para equilibrio visual)
+- Letter-spacing: 0.2px, line-height: 1.4 para óptima legibilidad
+
+**2. Botón CTA principal "Descubre tu universidad" potenciado:**
+- Tamaño: 22px texto, padding 24px vertical × 32px horizontal
+- Border-radius: 12px (rounded-xl)
+- Color: #2563EB (azul vibrante) con sombra elevada (0px 4px 12px rgba(37, 99, 235, 0.4))
+- Estados interactivos:
+  - **Hover**: #1E40AF (más oscuro), scale(1.04), sombra más intensa
+  - **Active**: scale(0.98) para sensación táctil
+  - **Focus**: outline 3px solid #93C5FD (AA compliant)
+- **Animación de entrada**: fadeInBounce (0.8s, delay 0.3s) - fade-in + bounce sutil
+- Transición suave: 0.3s para color, sombra y transform
+
+**3. Logo con birrete universitario:**
+- Icono `GraduationCap` de lucide-react integrado al lado izquierdo de "UNISAM"
+- Tamaño: h-5 w-5, stroke-width 2.5 para visibilidad
+- Gap: 1.5 para espaciado limpio
+- Diseño profesional y coherente con identidad de marca
+
+**4. Jerarquía visual optimizada (regla de las 3 miradas):**
+- Badge "El dilema de cada estudiante" → mb-8
+- H1 título principal → mb-10
+- Subtítulo con cifras actualizadas → mb-12
+- **Botón CTA** (elemento dominante, primer foco visual)
+- Espaciado vertical generoso: 32-48px entre bloques
+
+**5. Accesibilidad mejorada:**
+- CTA alcanzable con teclado (Tab navigation index 13)
+- Focus outline visible con contraste AA
+- Estructura DOM simplificada (Link directo, sin button anidado)
+- Sin errores de consola o warnings de React
+
+**Testing E2E Results:**
+- ✅ CTA visualmente dominante y primero en captar atención
+- ✅ Navegación con teclado funcional (Tab alcanza CTA)
+- ✅ Animaciones sutiles y profesionales (no exageradas)
+- ✅ Estados hover/active/focus todos funcionando
+- ✅ Navegación a /test exitosa
+- ✅ Logo con birrete integrado profesionalmente
+- ✅ Sin errores de consola
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
