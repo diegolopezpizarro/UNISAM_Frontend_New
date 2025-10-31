@@ -4,6 +4,12 @@
 
 /* LIGHT MODE */
 :root {
+  /* Design Tokens - UNISAM System */
+  --color-cta: 217 91% 53%; /* Primary CTA color */
+  --color-accent: 142 76% 45%; /* Success/Match accent */
+  --color-bg: 240 8% 97%; /* Neutral background #F7F8FA */
+  --color-problem: 0 84% 50%; /* Problem/warning */
+  
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
 
@@ -14,7 +20,7 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 0 0% 100%;
+  --background: 240 8% 97%;
 
   --foreground: 240 5% 6%;
 
@@ -208,6 +214,10 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {

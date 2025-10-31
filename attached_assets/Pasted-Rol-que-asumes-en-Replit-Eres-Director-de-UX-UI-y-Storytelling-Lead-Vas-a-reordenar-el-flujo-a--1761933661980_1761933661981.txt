@@ -1,0 +1,111 @@
+Rol que asumes (en Replit):
+Eres Director de UX/UI y Storytelling Lead. Vas a reordenar el flujo, añadir demo del post-click y normalizar el sistema visual (tokens). Entregas un MVP navegable del nuevo flujo.
+
+Objetivo de rediseño:
+Maximizar retención y intención de clic con una narrativa en 4 beats + vista previa de resultados (qué pasa después de hacer clic).
+
+Arquitectura de flujo (4 beats, 35–45 s):
+
+Problema (0–6 s):
+
+Mensaje: “Demasiadas opciones, miedo a equivocarte.”
+
+Visual: collage de opciones difuminadas → foco en una sola idea.
+
+Solución (6–18 s):
+
+“Haz el test (≤2 min) → recibe tu match.”
+
+Muestra progress bar (paso 1/8 → 5/8), 1 pregunta ejemplo y micro-interacción (ripple/scale).
+
+Confianza (18–26 s):
+
+Métrica social + (si aplica) logos o breve testimonio.
+
+Copy ≤10 palabras.
+
+Resultado + CTA (26–40 s):
+
+Mock de resultados: 3 tarjetas con % de match y 1–2 atributos (costo/becas).
+
+CTA final: “Descubre tu universidad” + micro-beneficio “Resultados en <2 min”.
+
+Cambios estructurales requeridos:
+
+CTA persistente (sticky) durante todo el flujo.
+
+Pre-CTA antes del cierre: “¿Listo para tu match?” (0.8–1.2 s).
+
+Post-click preview real (mock navegable o imagen interactiva) de la pantalla de resultados.
+
+Scroll por secciones (step-by-step) con easing suave; evita scroll continuo largo.
+
+Una idea por sección y transiciones que guían la mirada (pan/zoom leve a títulos/CTA).
+
+Sistema visual (definir tokens en Replit):
+
+Colores (CSS vars/Tailwind config):
+
+--color-cta (primario), --color-accent, --color-bg (fondo neutro #F7F8FA aprox).
+
+Tipografía:
+
+Body 18–20 px; H1 48; H2 32; line-height 1.5; ancho de línea 60–80 chars.
+
+Componentes:
+
+ButtonPrimary (min-height 48 px, padding 16–20 px, hover/active/focus),
+
+CardResult (radius 12 px, shadow sutil, imagen/emoji opcional, badge % match),
+
+StepItem (icono consistente + 1 línea copy ≤6 palabras),
+
+ProgressBar (8 pasos, con labels mínimos).
+
+Accesibilidad: contraste AA mínimo; foco visible en todos los interactivos.
+
+Storytelling y neuromarketing (obligatorio):
+
+Promesa cuantificada (“2 minutos”).
+
+Anticipación: progress bar + ejemplo de pregunta.
+
+Recompensa: vista previa de resultados con % de match.
+
+Señales sociales: métrica corta + 1 testimonio breve.
+
+Emoción/claridad: metáfora visual “del ruido a la claridad” (difuminado → nítido).
+
+Instrucciones técnicas (Replit):
+
+Si usas React + Tailwind (recomendado), crea componentes:
+
+components/ButtonPrimary.jsx
+
+components/ProgressBar.jsx
+
+components/StepItem.jsx
+
+components/CardResult.jsx
+
+Implementa ruta o sección “/demo-resultado” (mock) para el post-click.
+
+Añade anclas de sección (#problema, #solucion, #confianza, #resultado) y scroll suave entre ellas.
+
+No rompas SEO básico: <h1> único en hero, <h2> por sección, atributos alt en imágenes.
+
+Criterios de aceptación (DoD):
+
+Flujo presente en 4 beats en orden, con CTA sticky en todo momento.
+
+Pre-CTA visible antes del final y CTA final con micro-beneficio.
+
+Progress bar funcional (aunque sea simulado) y mock de resultados con % match.
+
+Sistema visual consistente (tokens de color, tipografía y componentes).
+
+Accesibilidad AA (contraste, focus states, semántica).
+
+Sin scroll continuo largo: navegación por secciones con transiciones suaves.
+
+Checklist de QA (marca al terminar):

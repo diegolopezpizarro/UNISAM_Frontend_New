@@ -1,217 +1,318 @@
-import { Hero } from "@/components/Hero";
-import { BenefitCard } from "@/components/BenefitCard";
-import { Testimonial } from "@/components/Testimonial";
-import { KPIBar } from "@/components/KPIBar";
-import { PostCard } from "@/components/PostCard";
-import { Target, Euro, Zap, CheckCircle2, TrendingUp, Users } from "lucide-react";
+import { ButtonPrimary } from "@/components/ButtonPrimary";
+import { CardResult } from "@/components/CardResult";
+import { StepItem } from "@/components/StepItem";
+import { ProgressBarDemo } from "@/components/ProgressBarDemo";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { 
+  ArrowRight, 
+  CheckCircle2, 
+  TrendingUp, 
+  Target, 
+  Users,
+  AlertCircle,
+  Sparkles,
+  Clock
+} from "lucide-react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import campusImage from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
 import femaleAvatar from "@assets/generated_images/Female_student_testimonial_portrait_6c28e50e.png";
-import maleAvatar from "@assets/generated_images/Male_student_testimonial_portrait_da9fa038.png";
-import libraryImage from "@assets/generated_images/University_library_study_space_1aceafac.png";
 
 export default function Home() {
-  const blogPosts = [
-    {
-      id: "1",
-      title: "Cómo elegir la universidad adecuada: 7 factores clave",
-      slug: "como-elegir-universidad",
-      description: "Descubre los aspectos más importantes a considerar al seleccionar tu futura universidad.",
-      category: "Guías",
-      date: "15 Mar 2024",
-      readTime: "5 min",
-      coverImage: libraryImage,
-    },
-    {
-      id: "2",
-      title: "Becas universitarias en España: Guía completa 2024",
-      slug: "becas-universitarias-espana",
-      description: "Todo lo que necesitas saber sobre becas, ayudas y financiación para tu carrera universitaria.",
-      category: "Becas",
-      date: "10 Mar 2024",
-      readTime: "8 min",
-    },
-    {
-      id: "3",
-      title: "Las mejores ciudades universitarias de España",
-      slug: "mejores-ciudades-universitarias",
-      description: "Exploramos las ciudades españolas con mejor ambiente estudiantil y calidad de vida.",
-      category: "Ciudades",
-      date: "5 Mar 2024",
-      readTime: "6 min",
-    },
-  ];
+  const [currentProgress, setCurrentProgress] = useState(1);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentProgress((prev) => (prev === 8 ? 1 : prev + 1));
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
     <div className="flex flex-col">
-      <Hero />
-
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Cómo funciona
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              En 3 pasos simples
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <CheckCircle2 className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Haz el test</h3>
-              <p className="text-muted-foreground">
-                Solo 2 minutos
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <TrendingUp className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Recibe tu match</h3>
-              <p className="text-muted-foreground">
-                Tu % personalizado
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <Target className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Decide con claridad</h3>
-              <p className="text-muted-foreground">
-                Compara y elige
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24 bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Por qué UNISAM
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Diseñado para facilitar una de las decisiones más importantes de tu vida
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <BenefitCard
-              icon={Target}
-              title="Matching personalizado"
-              description="Algoritmo inteligente que analiza tus preferencias y te conecta con las opciones perfectas"
-            />
-            <BenefitCard
-              icon={Euro}
-              title="Becas y finanzas integradas"
-              description="Información clara sobre costes, becas disponibles y opciones de financiación"
-            />
-            <BenefitCard
-              icon={Zap}
-              title="UX rápida y clara"
-              description="Proceso simple de 8 minutos que te ahorra semanas de investigación"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-8 bg-primary/5 border-y">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-2xl md:text-3xl font-bold text-foreground">
-            <Users className="inline-block h-8 w-8 mr-2 text-primary" />
-            +12.000 estudiantes confían en UNISAM
-          </p>
-        </div>
-      </section>
-
-      <KPIBar />
-
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Lo que dicen nuestros usuarios
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Miles de estudiantes ya han encontrado su camino con UNISAM
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Testimonial
-              name="María García"
-              city="Madrid"
-              text="Encontré mi universidad perfecta en minutos"
-              rating={5}
-              avatarUrl={femaleAvatar}
-            />
-            <Testimonial
-              name="Carlos Ruiz"
-              city="Barcelona"
-              text="Me ahorró semanas de dudas y comparaciones"
-              rating={5}
-              avatarUrl={maleAvatar}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24 bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Recursos útiles
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Lee nuestras guías para tomar las mejores decisiones sobre tu futuro
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogPosts.map((post) => (
-              <PostCard key={post.id} post={post} />
+      {/* BEAT 1: PROBLEMA (0-6s) */}
+      <section 
+        id="problema" 
+        className="relative min-h-[80vh] flex items-center justify-center bg-gradient-to-b from-background to-card overflow-hidden"
+      >
+        {/* Visual: collage difuminado de opciones */}
+        <div className="absolute inset-0 opacity-20 blur-sm">
+          <div className="grid grid-cols-3 gap-4 p-8">
+            {[...Array(9)].map((_, i) => (
+              <div key={i} className="bg-muted h-32 rounded-lg animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
             ))}
           </div>
-          <div className="text-center mt-8">
-            <Link href="/blog">
-              <Button variant="outline" size="lg" data-testid="button-view-blog">
-                Ver todos los artículos
-              </Button>
-            </Link>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+          <div className="inline-flex items-center gap-2 bg-destructive/10 text-destructive px-4 py-2 rounded-full mb-6">
+            <AlertCircle className="h-5 w-5" />
+            <span className="font-medium">El dilema de cada estudiante</span>
+          </div>
+          
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight" data-testid="text-problema-title">
+            Demasiadas opciones.
+            <br />
+            <span className="text-muted-foreground">Miedo a equivocarte.</span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+            150+ universidades, 500+ grados. ¿Por dónde empezar?
+          </p>
+
+          <button
+            onClick={() => scrollToSection('solucion')}
+            className="text-primary font-semibold hover:underline flex items-center gap-2 mx-auto"
+            data-testid="button-ver-solucion"
+          >
+            Ver la solución
+            <ArrowRight className="h-5 w-5" />
+          </button>
+        </div>
+      </section>
+
+      {/* BEAT 2: SOLUCIÓN (6-18s) - Demo del test */}
+      <section 
+        id="solucion" 
+        className="py-20 md:py-32 bg-background"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
+              <Sparkles className="h-5 w-5" />
+              <span className="font-medium">Tu camino claro en 2 minutos</span>
+            </div>
+            
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">
+              Haz el test → Recibe tu match
+            </h2>
+            
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
+              Responde 8 preguntas simples y descubre tus mejores opciones
+            </p>
+          </div>
+
+          {/* Demo interactiva del test */}
+          <div className="max-w-2xl mx-auto">
+            <Card className="p-8 shadow-xl border-2 border-primary/20">
+              <CardContent className="space-y-8 p-0">
+                <ProgressBarDemo currentStep={currentProgress} totalSteps={8} />
+                
+                <div className="space-y-4">
+                  <h3 className="text-xl font-semibold">
+                    ¿Qué tipo de ambiente universitario prefieres?
+                  </h3>
+                  
+                  <div className="space-y-3">
+                    {[
+                      "Ciudad grande con muchas oportunidades",
+                      "Campus universitario tradicional",
+                      "Ciudad mediana con buen equilibrio",
+                      "Cerca de casa"
+                    ].map((option, idx) => (
+                      <button
+                        key={idx}
+                        className="w-full text-left p-4 rounded-lg border-2 border-border hover:border-primary hover:bg-primary/5 transition-all hover-elevate"
+                        data-testid={`demo-option-${idx}`}
+                      >
+                        <span className="font-medium">{option}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="h-4 w-4" />
+                  <span>Tiempo estimado: menos de 2 minutos</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="text-center mt-8">
+              <Link href="/test">
+                <ButtonPrimary className="text-lg px-8" data-testid="button-iniciar-test">
+                  Iniciar mi test ahora
+                  <ArrowRight className="h-5 w-5" />
+                </ButtonPrimary>
+              </Link>
+            </div>
+          </div>
+
+          {/* Mini pasos */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+            <StepItem
+              icon={CheckCircle2}
+              title="Haz el test"
+              description="Solo 2 minutos"
+              stepNumber={1}
+            />
+            <StepItem
+              icon={TrendingUp}
+              title="Recibe tu match"
+              description="Tu % personalizado"
+              stepNumber={2}
+            />
+            <StepItem
+              icon={Target}
+              title="Decide con claridad"
+              description="Compara y elige"
+              stepNumber={3}
+            />
           </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Nuestra metodología
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Nuestro algoritmo analiza múltiples factores para ofrecerte los resultados más precisos: tus intereses académicos, preferencias de estilo de vida, presupuesto, ubicación preferida y objetivos profesionales.
-          </p>
-          <Link href="/metodologia">
-            <Button variant="outline" size="lg" data-testid="button-view-methodology">
-              Conoce más sobre nuestra metodología
-            </Button>
-          </Link>
+      {/* BEAT 3: CONFIANZA (18-26s) - Social proof */}
+      <section 
+        id="confianza" 
+        className="py-16 md:py-24 bg-primary/5 border-y"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <p className="text-3xl md:text-4xl font-bold text-foreground mb-8">
+              <Users className="inline-block h-10 w-10 mr-3 text-primary" />
+              +12.000 estudiantes confían en UNISAM
+            </p>
+          </div>
+
+          {/* Testimonio ultra breve */}
+          <div className="max-w-2xl mx-auto">
+            <Card className="p-6 shadow-lg">
+              <CardContent className="p-0">
+                <div className="flex items-start gap-4">
+                  <img 
+                    src={femaleAvatar} 
+                    alt="María García"
+                    className="w-16 h-16 rounded-full object-cover"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="font-semibold">María García</span>
+                      <span className="text-sm text-muted-foreground">• Madrid</span>
+                      <div className="flex gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <span key={i} className="text-yellow-500">★</span>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-lg italic">
+                      "Encontré mi universidad perfecta en minutos"
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            ¿Listo para encontrar tu universidad ideal?
+      {/* Pre-CTA: "¿Listo para tu match?" */}
+      <section className="py-8 bg-gradient-to-b from-primary/5 to-background">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+            ¿Listo para tu match?
           </h2>
-          <p className="text-lg mb-8 opacity-90">
-            Únete a miles de estudiantes que ya han descubierto su camino
-          </p>
-          <Link href="/test">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 h-auto" data-testid="button-cta-final">
-              Comenzar el test ahora
-            </Button>
-          </Link>
+        </div>
+      </section>
+
+      {/* BEAT 4: RESULTADO + CTA (26-40s) - Preview de resultados */}
+      <section 
+        id="resultado" 
+        className="py-20 md:py-32 bg-background"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">
+              Así se verán tus resultados
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Recibe un % de match personalizado con cada universidad
+            </p>
+          </div>
+
+          {/* Mock de resultados con CardResult */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <CardResult
+              universityName="Universidad Complutense Madrid"
+              matchPercentage={94}
+              location="Madrid"
+              cost="1.500€/año"
+              scholarships="Disponibles"
+              imageUrl={campusImage}
+            />
+            <CardResult
+              universityName="Universidad de Barcelona"
+              matchPercentage={89}
+              location="Barcelona"
+              cost="1.800€/año"
+              scholarships="Becas 70%"
+            />
+            <CardResult
+              universityName="Universidad de Valencia"
+              matchPercentage={87}
+              location="Valencia"
+              cost="1.200€/año"
+              scholarships="Disponibles"
+            />
+          </div>
+
+          {/* CTA Final con micro-beneficio */}
+          <div className="text-center space-y-6">
+            <div className="inline-flex flex-col items-center gap-4 p-8 bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl border-2 border-primary/20">
+              <h3 className="text-2xl md:text-3xl font-bold">
+                Descubre tu universidad ideal
+              </h3>
+              <p className="text-muted-foreground text-lg">
+                Resultados personalizados en menos de 2 minutos
+              </p>
+              <Link href="/test">
+                <ButtonPrimary className="text-xl px-12 py-4 shadow-2xl" data-testid="button-cta-final">
+                  Comenzar test gratuito
+                  <ArrowRight className="h-6 w-6" />
+                </ButtonPrimary>
+              </Link>
+              <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  Gratis siempre
+                </span>
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  Sin registro
+                </span>
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  2 minutos
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sección de confianza adicional - KPIs */}
+      <section className="py-12 bg-card border-y">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { label: "Estudiantes", value: "+12.000", icon: Users },
+              { label: "Universidades", value: "150+", icon: Target },
+              { label: "Grados", value: "500+", icon: TrendingUp },
+              { label: "Valoración", value: "4.8/5", icon: Sparkles },
+            ].map((kpi, index) => (
+              <div key={index} className="text-center" data-testid={`kpi-${kpi.label.toLowerCase()}`}>
+                <kpi.icon className="h-8 w-8 mx-auto mb-2 text-primary" />
+                <p className="text-2xl md:text-3xl font-bold mb-1">{kpi.value}</p>
+                <p className="text-sm text-muted-foreground">{kpi.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
