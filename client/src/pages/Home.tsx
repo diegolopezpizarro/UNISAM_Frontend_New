@@ -50,7 +50,7 @@ export default function Home() {
           </h1>
           
           <p 
-            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4] text-[#267508]"
+            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4] text-[#016e17]"
             style={{ 
               color: '#374151',
               letterSpacing: '0.2px'
