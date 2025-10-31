@@ -1,0 +1,96 @@
+RESTAURAR SECCIÓN “TU CAMINO CLARO EN MENOS DE 7 MINUTOS” (HERO + 4 PASOS)
+
+Objetivo
+• Volver al diseño anterior: bloque hero centrado, limpio y corto; botón principal destacado; línea de tiempo estimado; y debajo una franja con 4 pasos (Haz el test → Recibe tu % → Compara → Decide).
+• Eliminar por completo cualquier contenido del cuestionario dentro del hero (nada de “Pregunta 1 de 8”, opciones de ciudad, etc.).
+• Alinear visualmente con el botón azul superior “Descubre tu universidad” y con el resto del grid de la home.
+
+Acciones de limpieza (obligatorias)
+
+Localiza todos los nodos/textos sueltos en esa zona (por ejemplo: “Pregunta 1 de 8…”, “Ciudad grande…”, “Iniciar mi test ahora”, repeticiones de “Haz el test”, “Recibe tu match”, etc.) y elimínalos.
+
+Asegúrate de que todo el hero esté dentro de un único contenedor central (máx. ancho 1024–1200 px) y que no queden elementos flotando fuera del contenedor.
+
+Revisa que no existan márgenes negativos ni estilos inline que rompan el flujo.
+
+Restituye el espaciado vertical estándar de la home: separación superior respecto al navbar ~56–72 px y separación con la sección siguiente ~64–80 px.
+
+Contenido EXACTO a mostrar (copia final)
+• Título (H2, 32–36 px desktop / 24–28 px móvil, bold):
+“Tu camino claro en menos de 7 minutos”
+• Subtítulo (16–18 px desktop / 15–16 px móvil, color gris medio):
+“Responde 8 preguntas simples y descubre tus mejores opciones universitarias.”
+• Apoyo (15–16 px, gris medio):
+“Recibe tu match personalizado, compara universidades y elige con claridad.”
+• Línea de tiempo (13–14 px, gris más claro, con emoji opcional):
+“⏱ Tiempo estimado: menos de 7 minutos”
+• CTA principal (botón grande, relleno):
+Etiqueta: “Descubre tu universidad →”
+Acción: abre/dirige al test de compatibilidad.
+• CTA secundario (texto enlace, opcional, debajo del principal, 14–15 px):
+“Conoce nuestra metodología” (link a /metodologia)
+
+Jerarquía y estilos (recrear como antes)
+• Alineación: todo centrado en desktop y móvil.
+• Ancho de texto: limitar a 680–760 px para legibilidad.
+• Colorimetría:
+– Título: #0F172A o negro puro según paleta.
+– Subtítulo y apoyo: #4B5563–#6B7280 (grises medios).
+– Tiempo estimado: #9CA3AF (gris claro).
+• Botón principal: azul de marca UNISAM (mismo tono que el CTA del header), radio 10–12 px, altura mínima ~48–52 px, sombra suave.
+• Hover: elevar 2–4 px + sombra sutil; focus con outline accesible.
+• Espaciados del hero:
+– Título → subtítulo: 12–16 px
+– Subtítulo → apoyo: 8–12 px
+– Apoyo → CTA: 16–20 px
+– CTA → tiempo estimado: 12–16 px
+
+Restaurar franja “Cómo funciona” (debajo del hero)
+• Mostrar una fila de 4 pasos con icono + título corto.
+• Estilo: tarjetas o ítems sin borde, icono simple, texto centrado.
+• Espaciado superior de la franja respecto al hero: 40–56 px.
+• Copia EXACTA de los 4 pasos (cada título en 14–16 px, semibold; descripción en 13–14 px, gris medio):
+
+Haz el test
+“8 preguntas claras y rápidas.”
+
+Recibe tu %
+“Un match personalizado para ti.”
+
+Compara
+“Explora opciones con criterios clave.”
+
+Decide
+“Elige con seguridad y claridad.”
+
+Comportamiento responsive (requerido)
+• En móvil: el hero conserva la misma jerarquía; botón ocupa 100% del ancho del texto; la franja de 4 pasos se apila en 2×2 o en lista vertical con buen espacio.
+• Títulos escalan a 24–28 px; subtítulo a 15–16 px.
+• Asegurar 24 px mínimos de padding lateral en móvil.
+
+Accesibilidad y micro-interacciones
+• Botón con aria-label: “Iniciar test de compatibilidad universitaria”.
+• Contraste mínimo WCAG AA en todos los textos.
+• Focus visible en el CTA y enlaces.
+• Animación de entrada suave (fade-in/slide-up 150–250 ms) para título y CTA, sin parpadeo ni reflow.
+
+Restricciones (muy importante)
+• No mostrar dentro del hero ninguna parte del cuestionario (nada de “Pregunta 1 de 8”, ni opciones de “Ciudad grande / Campus / Mediana / Cerca de casa”).
+• No duplicar el CTA. Debe haber un solo botón principal en el hero.
+• No alterar el CTA del header; solo alinear visualmente el hero con él.
+• No cambiar la tipografía global del sitio: reutiliza la misma familia y pesos.
+
+Criterios de aceptación (checklist)
+[ ] El hero muestra solo: título, subtítulo, apoyo, CTA principal y línea de tiempo.
+[ ] No existe ningún texto roto o repetido fuera del contenedor.
+[ ] La franja de 4 pasos reaparece debajo, con los textos exactos indicados.
+[ ] El espaciado vertical vuelve al patrón de la home (sin huecos enormes ni pegotes).
+[ ] En móvil, todo es legible, centrado y el CTA ocupa ancho suficiente.
+[ ] El botón principal coincide en color y estilo con el de la cabecera.
+[ ] El tiempo estimado se ve discreto y alineado al centro.
+[ ] No se muestran preguntas ni opciones del test en el hero.
+
+Notas finales
+• Si encuentras estilos inline que estén forzando posiciones raras, elimínalos y usa las clases utilitarias del proyecto.
+• Mantén el ancho máximo de texto y el contenedor para evitar líneas demasiado largas.
+• Asegúrate de que, tras los cambios, la sección “+12.000 estudiantes confían en UNISAM” quede inmediatamente después de la franja de 4 pasos, sin texto basura entre medio.
