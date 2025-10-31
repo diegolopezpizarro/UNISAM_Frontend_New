@@ -108,16 +108,15 @@ export default function Home() {
           </p>
 
           {/* CTA Principal */}
-          <div className="mb-4">
-            <Link href="/test">
-              <button
-                className="inline-flex items-center justify-center gap-3 text-lg md:text-xl font-semibold px-8 py-4 bg-primary text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover-elevate active-elevate-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
-                aria-label="Iniciar test de compatibilidad universitaria"
-                data-testid="button-camino-claro-cta"
-              >
-                Descubre tu universidad
-                <ArrowRight className="h-5 w-5" />
-              </button>
+          <div className="mb-4 w-full max-w-md mx-auto">
+            <Link 
+              href="/test"
+              className="flex items-center justify-center gap-3 text-lg md:text-xl font-semibold px-8 py-4 bg-primary text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover-elevate active-elevate-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 no-underline w-full"
+              aria-label="Iniciar test de compatibilidad universitaria"
+              data-testid="button-camino-claro-cta"
+            >
+              Descubre tu universidad
+              <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
 
