@@ -312,8 +312,8 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { label: "Estudiantes", value: "+12.000", icon: Users },
-              { label: "Universidades", value: "150+", icon: Target },
-              { label: "Grados", value: "500+", icon: TrendingUp },
+              { label: "Universidades", value: "+1000", icon: Target },
+              { label: "Grados", value: "+6000", icon: TrendingUp },
               { label: "Valoración", value: "4.8/5", icon: Sparkles },
             ].map((kpi, index) => (
               <div key={index} className="text-center" data-testid={`kpi-${kpi.label.toLowerCase()}`}>

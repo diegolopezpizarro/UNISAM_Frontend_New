@@ -3,8 +3,8 @@ import { Users, GraduationCap, Building2, Star } from "lucide-react";
 export function KPIBar() {
   const kpis = [
     { icon: Users, label: "Estudiantes", value: "+12,000" },
-    { icon: GraduationCap, label: "Grados", value: "500+" },
-    { icon: Building2, label: "Universidades", value: "150+" },
+    { icon: GraduationCap, label: "Grados", value: "+6000" },
+    { icon: Building2, label: "Universidades", value: "+1000" },
     { icon: Star, label: "Valoración", value: "4.8/5" },
   ];
 

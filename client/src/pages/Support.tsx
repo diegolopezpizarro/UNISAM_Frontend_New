@@ -16,7 +16,7 @@ export default function Support() {
   const faqs = [
     {
       question: "¿Cómo funciona el test de compatibilidad?",
-      answer: "Nuestro test analiza tus preferencias académicas, de estilo de vida y objetivos profesionales en aproximadamente 8 minutos. Utilizamos un algoritmo inteligente que compara tus respuestas con las características de más de 150 universidades para ofrecerte un porcentaje de compatibilidad personalizado.",
+      answer: "Nuestro test analiza tus preferencias académicas, de estilo de vida y objetivos profesionales en aproximadamente 8 minutos. Utilizamos un algoritmo inteligente que compara tus respuestas con las características de más de 1000 universidades para ofrecerte un porcentaje de compatibilidad personalizado.",
     },
     {
       question: "¿Es gratuito usar UNISAM?",
