@@ -25,20 +25,67 @@ export function Navbar() {
                 data-testid="link-home"
               >
                 <span className="relative inline-flex items-center">
-                  <span className="text-primary relative">
+                  <span className="text-primary relative inline-block">
                     U
                     <svg
-                      className="logo-birrete absolute -top-1 -right-1 w-4 h-4 text-primary"
-                      viewBox="0 0 24 24"
+                      className="logo-birrete absolute"
+                      style={{
+                        left: '0.5px',
+                        top: '-3px',
+                        width: '14px',
+                        height: '14px',
+                        transform: 'rotate(-16deg)',
+                        transformOrigin: 'bottom right'
+                      }}
+                      viewBox="0 0 40 40"
                       fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      xmlns="http://www.w3.org/2000/svg"
                     >
-                      <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
-                      <path d="M22 10v6"></path>
-                      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+                      <defs>
+                        <filter id="birreteShadow" x="-50%" y="-50%" width="200%" height="200%">
+                          <feDropShadow dx="-1" dy="2" stdDeviation="2.6" floodOpacity="0.20" />
+                        </filter>
+                      </defs>
+                      
+                      {/* Ala superior del birrete (perspectiva trapezoidal) */}
+                      <path
+                        d="M 8 15 L 32 13 L 30 18 L 10 20 Z"
+                        fill="#243A73"
+                        filter="url(#birreteShadow)"
+                      />
+                      
+                      {/* Gorro (parte superior) - color más oscuro para volumen */}
+                      <rect
+                        x="13"
+                        y="20"
+                        width="14"
+                        height="6"
+                        rx="0.5"
+                        fill="#243A73"
+                      />
+                      
+                      {/* Banda (base) - ligeramente curva, color más claro */}
+                      <path
+                        d="M 12 26 Q 20 26.5 28 26 L 28 28 Q 20 28.5 12 28 Z"
+                        fill="#1B2A52"
+                      />
+                      
+                      {/* Cuerda de la borla - arco leve */}
+                      <path
+                        d="M 10 18 Q 6 22 5 28"
+                        stroke="#1B2A52"
+                        strokeWidth="1.2"
+                        fill="none"
+                      />
+                      
+                      {/* Borla - hilos simplificados */}
+                      <g>
+                        <line x1="5" y1="28" x2="4" y2="33" stroke="#1B2A52" strokeWidth="1" />
+                        <line x1="5" y1="28" x2="5" y2="34" stroke="#1B2A52" strokeWidth="1" />
+                        <line x1="5" y1="28" x2="6" y2="33" stroke="#1B2A52" strokeWidth="1" />
+                        <line x1="5" y1="28" x2="3" y2="32" stroke="#1B2A52" strokeWidth="0.8" />
+                        <line x1="5" y1="28" x2="7" y2="32" stroke="#1B2A52" strokeWidth="0.8" />
+                      </g>
                     </svg>
                   </span>
                   <span>NISAM</span>

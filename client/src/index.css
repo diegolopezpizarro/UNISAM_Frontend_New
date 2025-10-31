@@ -289,14 +289,13 @@
     transition: transform 200ms ease-out;
   }
 
-  /* Logo birrete hover animation */
+  /* Logo birrete hover animation - desde -16° base rota +10° hasta -6° */
   .logo-birrete {
     transition: transform 150ms ease-out;
-    transform-origin: center;
   }
 
   .logo-container:hover .logo-birrete {
-    transform: rotate(10deg);
+    transform: rotate(-6deg) !important;
   }
 
   /* Typography scale for accessibility and readability */
