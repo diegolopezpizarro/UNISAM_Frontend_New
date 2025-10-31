@@ -72,18 +72,17 @@ export default function Home() {
             Más de 1000 centros universitarios y 6000 grados en España. ¿Por dónde empezar?
           </p>
 
-          <Link href="/test">
-            <button
-              className="hero-cta-button text-[22px] font-semibold px-8 py-6 rounded-xl text-white transition-all duration-300 flex items-center gap-3 mx-auto"
-              style={{
-                backgroundColor: '#2563EB',
-                boxShadow: '0px 4px 12px rgba(37, 99, 235, 0.4)',
-              }}
-              data-testid="button-hero-cta-main"
-            >
-              Descubre tu universidad
-              <ArrowRight className="h-6 w-6" />
-            </button>
+          <Link 
+            href="/test"
+            className="hero-cta-button text-[22px] font-semibold px-8 py-6 rounded-xl text-white transition-all duration-300 inline-flex items-center gap-3 no-underline cursor-pointer"
+            style={{
+              backgroundColor: '#2563EB',
+              boxShadow: '0px 4px 12px rgba(37, 99, 235, 0.4)',
+            }}
+            data-testid="button-hero-cta-main"
+          >
+            Descubre tu universidad
+            <ArrowRight className="h-6 w-6" />
           </Link>
         </div>
       </section>
