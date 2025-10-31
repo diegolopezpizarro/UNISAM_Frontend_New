@@ -98,11 +98,11 @@ export default function About() {
                 <p className="text-sm text-muted-foreground">Estudiantes ayudados</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary mb-2">150+</p>
+                <p className="text-3xl font-bold text-primary mb-2">+1000</p>
                 <p className="text-sm text-muted-foreground">Universidades</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary mb-2">500+</p>
+                <p className="text-3xl font-bold text-primary mb-2">+6000</p>
                 <p className="text-sm text-muted-foreground">Grados disponibles</p>
               </div>
               <div>
