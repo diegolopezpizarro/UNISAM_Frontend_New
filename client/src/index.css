@@ -9,6 +9,7 @@
   --color-accent: 142 76% 45%; /* Success/Match accent */
   --color-bg: 240 8% 97%; /* Neutral background #F7F8FA */
   --color-problem: 0 84% 50%; /* Problem/warning */
+  --color-warm-accent: 16 90% 58%; /* Coral/Orange warm accent for emphasis */
   
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -226,7 +227,7 @@
     line-height: 1.5;
   }
 
-  /* Hero CTA Animation */
+  /* Hero CTA Animations */
   @keyframes fadeInBounce {
     0% {
       opacity: 0;
@@ -242,24 +243,60 @@
     }
   }
 
+  @keyframes ctaPulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  /* Birrete rotation animation */
+  @keyframes birreteRotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(10deg);
+    }
+  }
+
   .hero-cta-button {
     animation: fadeInBounce 0.8s ease-out 0.3s both;
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  /* Auto pulse every 6s respecting prefers-reduced-motion - pauses on hover */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-cta-button:not(:hover) {
+      animation: fadeInBounce 0.8s ease-out 0.3s both, 
+                 ctaPulse 1s ease-in-out 6s infinite;
+    }
   }
 
   .hero-cta-button:hover {
-    background-color: #1E40AF !important;
-    transform: scale(1.04);
-    box-shadow: 0px 6px 16px rgba(37, 99, 235, 0.5) !important;
+    transform: scale(1.02);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    animation: none;
   }
 
-  .hero-cta-button:active {
-    transform: scale(0.98);
-    box-shadow: 0px 2px 8px rgba(37, 99, 235, 0.3) !important;
+  .hero-cta-button:hover .cta-arrow {
+    transform: translateX(6px);
   }
 
-  .hero-cta-button:focus {
-    outline: 3px solid #93C5FD;
-    outline-offset: 2px;
+  .cta-arrow {
+    transition: transform 200ms ease-out;
+  }
+
+  /* Logo birrete hover animation */
+  .logo-birrete {
+    transition: transform 150ms ease-out;
+    transform-origin: center;
+  }
+
+  .logo-container:hover .logo-birrete {
+    transform: rotate(10deg);
   }
 
   /* Typography scale for accessibility and readability */

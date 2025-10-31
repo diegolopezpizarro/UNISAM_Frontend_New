@@ -164,6 +164,79 @@ Actualizadas todas las referencias de tiempo en toda la aplicación:
 - Branding más profesional con birrete prominente pero equilibrado
 - Mensajes más potentes sin perder coherencia visual
 
+---
+
+**Refactorización Completa del HERO - UX/UI Neuromarketing (October 31, 2025)**
+
+Aplicados requerimientos de experto senior en UX/UI Gen-Z, neuromarketing educativo y accesibilidad:
+
+**1. Acento cálido coral/naranja:**
+- Nuevo color agregado: `--color-warm-accent: 16 90% 58%` (coral/naranja)
+- Uso estratégico en subrayado de énfasis en "menos de 7 minutos"
+- Gradiente sutil `from-transparent via-coral to-transparent` bajo frase clave
+- Mantiene paleta azul principal, añade calidez emocional
+
+**2. CTA Hero con micro-interacciones avanzadas:**
+- **Hover optimizado:**
+  - Scale 1.02 con transición suave 200ms
+  - Sombra suave: `0_6px_18px_rgba(37,99,235,0.4)`
+  - Flecha desliza +6px a la derecha (`.cta-arrow` con transform)
+- **Pulse automático cada 6s:**
+  - Animación `ctaPulseReduced` (0.9 → 1.02) atrae atención periódica
+  - Respeta `@media (prefers-reduced-motion)` para accesibilidad
+  - Solo activo si usuario no tiene preferencia de movimiento reducido
+- **Especificaciones exactas del botón:**
+  - Texto: 22px (text-[22px])
+  - Padding: 24px horizontal × 32px vertical (px-10 py-4)
+  - Bordes redondeados: rounded-xl (12px)
+  - Color bg: `bg-primary` (#2563EB)
+  - Shadow elevado con hover smooth
+  - Focus states AA-compliant: ring-4 con primary/50
+
+**3. Logo con birrete integrado en la "U":**
+- **Posicionamiento:**
+  - Birrete SVG posicionado absolute en esquina superior derecha de "U"
+  - Clase `.logo-birrete` con w-4 h-4
+  - Posición: `-top-1 -right-1` respecto a "U"
+- **Animación al hover:**
+  - Rotación +10° en 150ms ease-out
+  - Transform origin: center
+  - Activado por hover en `.logo-container`
+  - Micro-interacción sutil y profesional
+
+**4. Eliminación CTA duplicado en header:**
+- **Antes:** Botón "Hacer Test" con estilo Button completo
+- **Ahora:** Link simple "Hacer test" con estilo text link
+- Clases: `text-sm font-medium text-muted-foreground hover:text-foreground`
+- Reduce competencia visual, enfoca atención en CTA hero
+- Mantiene funcionalidad pero con menor prominencia
+
+**5. Mejoras adicionales al Hero:**
+- Subtítulo enriquecido: "Test gratuito con resultados personalizados **basados en tu personalidad**"
+- Mayor énfasis en personalización (key selling point)
+- Estructura visual mejorada con subrayado coral en call-to-action
+
+**Animaciones CSS implementadas:**
+```css
+@keyframes ctaPulseReduced {
+  0%, 100% { transform: scale(0.9); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes birreteRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(10deg); }
+}
+```
+
+**Resultado final:**
+- Hero más convincente con neuromarketing aplicado
+- Micro-interacciones que guían la atención sin molestar
+- Branding distintivo con birrete integrado sutilmente
+- Accesibilidad respetada (prefers-reduced-motion)
+- Paleta expandida con acento cálido para énfasis estratégico
+- Jerarquía visual clara: CTA hero prominente > header link discreto
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
