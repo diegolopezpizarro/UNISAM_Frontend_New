@@ -139,10 +139,10 @@ Ajustes finales para mejorar experiencia y comunicación:
 **1. Logo con birrete optimizado:**
 - **Birrete separado de la U**: Movido fuera de la letra como elemento independiente
 - **Posición**: A la izquierda del texto, con gap-2 para separación limpia
-- **Tamaño optimizado**: w-5 h-5 (más grande y visible)
+- **Tamaño prominente**: w-10 h-10 (el doble del tamaño inicial para mayor visibilidad)
 - **Rotación eliminada**: Birrete recto para mayor profesionalismo
 - Mantiene currentColor para adaptación light/dark
-- Diseño equilibrado: ni muy llamativo ni muy discreto
+- Diseño equilibrado: prominente pero profesional
 
 **2. Badge hero más potente:**
 - Cambiado de "El dilema universitario" a **"Tu futuro universitario empieza aquí"**

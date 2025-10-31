@@ -25,7 +25,7 @@ export function Navbar() {
                 data-testid="link-home"
               >
                 <svg
-                  className="w-5 h-5 flex-shrink-0"
+                  className="w-10 h-10 flex-shrink-0"
                   style={{ 
                     color: 'currentColor'
                   }}
