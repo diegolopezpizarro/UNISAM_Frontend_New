@@ -1,0 +1,79 @@
+Rol que asumes (en Replit):
+Eres un Lead Front-End con dominio de UX/UI, accesibilidad (WCAG AA), neuromarketing visual y microcopy. Entregas cambios rápidos y seguros sin romper el layout actual.
+
+Contexto del proyecto:
+UNISAM (plataforma para descubrir tu universidad ideal mediante un test). Objetivo clave: aumentar el CTR del CTA principal “Descubre tu universidad” y mejorar legibilidad/claridad en desktop (1280–1440 px). Versión web (16:9), compatibilidad tablet.
+
+Alcance de Quick Wins (no modificar arquitectura):
+
+Hook inicial (Hero, 0–3 s):
+
+Sustituye el titular por: “Encuentra tu universidad ideal en 2 minutos”.
+
+Subtítulo breve: “Test gratuito con resultados personalizados.”
+
+Mantén una sola idea por bloque de texto (≤10 palabras).
+
+CTA primario (persistente):
+
+Texto del botón: “Descubre tu universidad” (máx. 3–4 palabras).
+
+Sticky (siempre visible) en la parte superior derecha en desktop.
+
+Estados: hover (elevación + scale 1.02), active (scale 0.98), focus (outline visible).
+
+Tipografía y legibilidad:
+
+Body: 18–20 px, H1: 44–56 px, H2: 28–32 px, line-height 1.5.
+
+Ancho de línea: 60–80 caracteres.
+
+Contraste mínimo AA para texto sobre fondos (≥4.5:1).
+
+Carga cognitiva (una idea por pantalla):
+
+Reduce frases >10 palabras.
+
+En secciones con listas/tablas densas, aplica blur o atenúa el fondo y destaca 1–2 ítems clave.
+
+Sección “Cómo funciona” (microestructura):
+
+En 3 pasos con iconos consistentes:
+
+Haz el test · 2) Recibe tu match · 3) Decide con claridad.
+
+Máx. 6 palabras por paso.
+
+Prueba social breve:
+
+Insertar un bloque simple: “+12.000 estudiantes confían en UNISAM” (o métrica disponible).
+
+Opcional: 1 testimonio ultra breve (≤10 palabras).
+
+Higiene visual:
+
+Oculta elementos distractores propios de grabación (barras del navegador, marcadores) mediante cropping o máscaras.
+
+Mantén paleta consistente (primario CTA, acento, fondo neutro).
+
+Tecnología esperada (Replit):
+
+HTML + CSS + JS o React con Tailwind CDN. No cambies el stack, solo implementa los cambios de UI/UX.
+
+No alteres rutas ni API.
+
+Criterios de aceptación (DoD):
+
+El CTA “Descubre tu universidad” es visible en todo momento (sticky) y cumple AA/AAA en contraste.
+
+El hook muestra la promesa “en 2 minutos” y es legible a 100% zoom en 1440 px.
+
+Ningún bloque de texto supera 10 palabras por frase clave.
+
+“Cómo funciona” muestra exactamente 3 pasos con iconos del mismo estilo.
+
+Hay al menos 1 métrica social visible.
+
+No se rompe el responsive básico (desktop/tablet).
+
+Checklist de QA (marca al terminar):

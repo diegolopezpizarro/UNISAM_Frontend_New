@@ -16,15 +16,15 @@ export function Hero() {
       />
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight" data-testid="text-hero-title">
-          Tu camino claro hacia la universidad ideal
+          Encuentra tu universidad ideal en 2 minutos
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-          En 8 minutos descubre tu % de match y ahorra semanas de dudas
+          Test gratuito con resultados personalizados
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href="/test">
             <Button size="lg" className="text-lg px-8 py-6 h-auto" data-testid="button-hero-cta-primary">
-              Descubre tu Universidad
+              Descubre tu universidad
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>

@@ -53,35 +53,35 @@ export default function Home() {
               Cómo funciona
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Encontrar tu universidad ideal es más fácil de lo que piensas
+              En 3 pasos simples
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <span className="text-2xl font-bold">1</span>
+                <CheckCircle2 className="h-8 w-8" />
               </div>
               <h3 className="text-xl font-semibold mb-2">Haz el test</h3>
               <p className="text-muted-foreground">
-                Responde preguntas sobre tus intereses, preferencias y objetivos en 8 minutos
+                Solo 2 minutos
               </p>
             </div>
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <span className="text-2xl font-bold">2</span>
+                <TrendingUp className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Recibe tu % de match</h3>
+              <h3 className="text-xl font-semibold mb-2">Recibe tu match</h3>
               <p className="text-muted-foreground">
-                Obtén resultados personalizados con porcentajes de compatibilidad reales
+                Tu % personalizado
               </p>
             </div>
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <span className="text-2xl font-bold">3</span>
+                <Target className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Compara y guarda</h3>
+              <h3 className="text-xl font-semibold mb-2">Decide con claridad</h3>
               <p className="text-muted-foreground">
-                Compara hasta 3 opciones, guarda tus favoritas y toma la mejor decisión
+                Compara y elige
               </p>
             </div>
           </div>
@@ -118,6 +118,15 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="py-8 bg-primary/5 border-y">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-2xl md:text-3xl font-bold text-foreground">
+            <Users className="inline-block h-8 w-8 mr-2 text-primary" />
+            +12.000 estudiantes confían en UNISAM
+          </p>
+        </div>
+      </section>
+
       <KPIBar />
 
       <section className="py-16 md:py-24 bg-background">
@@ -134,14 +143,14 @@ export default function Home() {
             <Testimonial
               name="María García"
               city="Madrid"
-              text="UNISAM me ayudó a encontrar la universidad perfecta en solo 10 minutos. El test es muy completo y los resultados fueron super precisos."
+              text="Encontré mi universidad perfecta en minutos"
               rating={5}
               avatarUrl={femaleAvatar}
             />
             <Testimonial
               name="Carlos Ruiz"
               city="Barcelona"
-              text="Increíble herramienta. Me ahorró muchísimo tiempo comparando opciones y pude tomar una decisión informada sobre mi futuro."
+              text="Me ahorró semanas de dudas y comparaciones"
               rating={5}
               avatarUrl={maleAvatar}
             />
