@@ -51,9 +51,9 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
-          <div className="inline-flex items-center gap-2 bg-destructive/10 text-destructive px-4 py-2 rounded-full mb-8">
-            <AlertCircle className="h-5 w-5" />
-            <span className="font-medium">El dilema de cada estudiante</span>
+          <div className="inline-flex items-center gap-2 bg-primary/5 text-primary px-5 py-2.5 rounded-full mb-8 border border-primary/10 shadow-sm backdrop-blur-sm">
+            <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+            <span className="font-semibold text-sm tracking-wide">El dilema universitario</span>
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-10 leading-tight" data-testid="text-problema-title">

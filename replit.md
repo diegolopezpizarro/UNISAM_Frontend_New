@@ -94,6 +94,42 @@ Applied conversion optimization techniques based on neuromarketing principles:
 - ✅ Logo con birrete integrado profesionalmente
 - ✅ Sin errores de consola
 
+---
+
+**Refinamiento de Branding - Logo y Badge (October 31, 2025)**
+
+Optimización de identidad visual para mayor profesionalismo y coherencia:
+
+**1. Logo UNISAM rediseñado:**
+- **Birrete SVG minimalista** sobre la "U":
+  - SVG custom con currentColor (adaptación automática light/dark)
+  - Tamaño: w-4 h-4 (~0.85em del texto)
+  - Posición: absolute sobre esquina superior izquierda de "U"
+  - Rotación: -7° para dinamismo visual
+  - strokeWidth: 2.5 para claridad óptima
+- **Tipografía premium**:
+  - text-2xl font-extrabold (upgrade desde xl/bold)
+  - tracking-tight para aspecto más refinado
+  - "U" destacada en color primario (azul)
+  - Resto en foreground para coherencia
+- Mantiene hover-elevate para feedback interactivo
+
+**2. Badge del hero refinado:**
+- **Eliminado**: badge rojo alarmista (bg-destructive/10)
+- **Nuevo diseño elegante**:
+  - bg-primary/5 con border-primary/10 (azul suave)
+  - Punto animado (animate-pulse) como indicador de actividad
+  - shadow-sm backdrop-blur-sm para profundidad sutil
+  - Texto: "El dilema universitario" (más conciso)
+  - font-semibold text-sm tracking-wide
+  - Sin icono AlertCircle (reducción de alarma visual)
+
+**3. Impacto:**
+- Paleta coherente 100% azul (eliminación de rojo)
+- Mayor profesionalismo y confianza educativa
+- Adaptación perfecta a light/dark mode
+- Branding más memorable y reconocible
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
