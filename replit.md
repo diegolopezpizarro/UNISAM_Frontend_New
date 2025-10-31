@@ -10,6 +10,40 @@ UNISAM is a web application designed to help Spanish students (ages 16-21) disco
 
 **North Star Metric**: Maximize clicks and completions of the compatibility test from the Hero section.
 
+## Recent Changes (October 31, 2025)
+
+**Homepage Redesign - 4-Beat Storytelling Narrative**
+
+Completed comprehensive homepage restructure implementing conversion-optimized narrative flow:
+
+**1. System Enhancements:**
+- Created CSS token system (`--color-cta`, `--color-accent`, `--spacing-section`, typography tokens)
+- Implemented smooth scroll behavior (`html { scroll-behavior: smooth }`)
+- Added section anchors (#problema, #solucion, #confianza, #resultado)
+
+**2. New Components Created:**
+- `ButtonPrimary`: Primary CTA button with min-h-48px, AA-compliant focus states (ring-2 ring-offset-2)
+- `CardResult`: University result card with match %, badges, GraduationCap icon fallback (no emoji)
+- `StepItem`: Step component for "Cómo funciona" with lucide icons + ultra-brief text (≤6 words)
+- `ProgressBarDemo`: Custom animated progress bar (replaced Radix Progress to fix React hook errors)
+
+**3. 4-Beat Narrative Structure (35-45s total experience):**
+- **Beat 1 - Problema (0-6s)**: Visual difuminado + "Demasiadas opciones, miedo a equivocarte" → Emotional hook
+- **Beat 2 - Solución (6-18s)**: Interactive test demo with ProgressBarDemo (8 steps), sample question with radio buttons → Product demonstration
+- **Beat 3 - Confianza (18-26s)**: Social proof "+12.000 estudiantes confían en UNISAM" + ultra-brief testimonial → Trust building
+- **Beat 4 - Resultado + CTA (26-40s)**: 3 mock CardResult with % match, Pre-CTA "¿Listo para tu match?", final CTA with micro-benefit "Resultados en <2 min" → Value visualization + conversion
+
+**4. Accessibility & UX:**
+- Typography scale: body 18-20px, H1 44-56px, H2 30-32px
+- All interactive elements have `data-testid` attributes
+- Focus states with ≥4.5:1 contrast ratio (AA compliant)
+- Sticky CTA (CTASticky) rendered globally in App.tsx
+
+**Testing Results:**
+- E2E test passed: All 4 beats functional, navigation to /test works, results page verified
+- Minor gap: Some controls lack ARIA attributes (aria-checked/aria-pressed) but have visual selection states
+- No runtime errors or crashes
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -88,7 +122,11 @@ Preferred communication style: Simple, everyday language.
 - Legal pages (privacy, terms, cookies)
 
 **Interactive Components**:
-- **CTASticky**: Persistent call-to-action button optimized for desktop and mobile
+- **CTASticky**: Persistent call-to-action button optimized for desktop and mobile (rendered globally in App.tsx)
+- **ButtonPrimary**: Custom primary button with AA-compliant focus states and min-h-48px
+- **CardResult**: University match result card with percentage badge, location/cost badges, and icon fallback
+- **StepItem**: Step indicator component for process flows with icon + title + brief description
+- **ProgressBarDemo**: Custom animated progress bar for test demo (replaced Radix to avoid hook errors)
 - **Chatbot**: Mock conversational interface with button trigger and modal
 - **CompareDrawer**: Side panel for comparing up to 3 options
 - **FiltersBar**: Filterable tags with mobile sheet interface
