@@ -26,9 +26,10 @@ export function Navbar() {
               >
                 <span className="relative inline-block">
                   <svg
-                    className="absolute -top-1.5 -left-0.5 w-4 h-4"
+                    className="absolute -top-0.5 -left-1 w-4 h-4"
                     style={{ 
-                      transform: 'rotate(-7deg)',
+                      transform: 'rotate(-18deg)',
+                      transformOrigin: 'top left',
                       color: 'currentColor'
                     }}
                     viewBox="0 0 24 24"
