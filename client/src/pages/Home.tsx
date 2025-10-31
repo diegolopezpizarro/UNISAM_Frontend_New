@@ -50,11 +50,11 @@ export default function Home() {
           </h1>
           
           <p 
-            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4] text-[#016e17]"
+            className="text-[20px] mb-12 max-w-3xl mx-auto leading-[1.4] text-emerald-700 dark:text-emerald-400 font-medium"
             style={{ 
-              color: '#374151',
               letterSpacing: '0.2px'
             }}
+            data-testid="text-hero-descripcion"
           >
             Más de 1000 centros universitarios y 6000 grados en España. ¿Por dónde empezar?
           </p>
