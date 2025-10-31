@@ -1,8 +1,5 @@
 import { ButtonPrimary } from "@/components/ButtonPrimary";
 import { CardResult } from "@/components/CardResult";
-import { StepItem } from "@/components/StepItem";
-import { ProgressBarDemo } from "@/components/ProgressBarDemo";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
   ArrowRight, 
@@ -10,24 +7,14 @@ import {
   TrendingUp, 
   Target, 
   Users,
-  AlertCircle,
   Sparkles,
   Clock
 } from "lucide-react";
 import { Link } from "wouter";
-import { useEffect, useState } from "react";
 import campusImage from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
 import femaleAvatar from "@assets/generated_images/Female_student_testimonial_portrait_6c28e50e.png";
 
 export default function Home() {
-  const [currentProgress, setCurrentProgress] = useState(1);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentProgress((prev) => (prev === 8 ? 1 : prev + 1));
-    }, 2000);
-    return () => clearInterval(timer);
-  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -87,93 +74,129 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BEAT 2: SOLUCIÓN (6-18s) - Demo del test */}
+      {/* BEAT 2: TU CAMINO CLARO - Hero limpio */}
       <section 
         id="solucion" 
         className="py-20 md:py-32 bg-background"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
-              <Sparkles className="h-5 w-5" />
-              <span className="font-medium">Tu camino claro en menos de 7 minutos</span>
-            </div>
-            
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">
-              Haz el test → Recibe tu match
-            </h2>
-            
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
-              Responde 8 preguntas simples y descubre tus mejores opciones
-            </p>
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
+          {/* Título principal */}
+          <h2 
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4"
+            style={{ color: '#0F172A' }}
+            data-testid="text-camino-claro-title"
+          >
+            Tu camino claro en menos de 7 minutos
+          </h2>
+          
+          {/* Subtítulo */}
+          <p 
+            className="text-base md:text-lg mb-3 max-w-3xl mx-auto"
+            style={{ color: '#4B5563' }}
+            data-testid="text-camino-claro-subtitle"
+          >
+            Responde 8 preguntas simples y descubre tus mejores opciones universitarias.
+          </p>
+          
+          {/* Texto de apoyo */}
+          <p 
+            className="text-base md:text-lg mb-6 max-w-3xl mx-auto"
+            style={{ color: '#6B7280' }}
+            data-testid="text-camino-claro-support"
+          >
+            Recibe tu match personalizado, compara universidades y elige con claridad.
+          </p>
+
+          {/* CTA Principal */}
+          <div className="mb-4">
+            <Link href="/test">
+              <button
+                className="inline-flex items-center justify-center gap-3 text-lg md:text-xl font-semibold px-8 py-4 bg-primary text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover-elevate active-elevate-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
+                aria-label="Iniciar test de compatibilidad universitaria"
+                data-testid="button-camino-claro-cta"
+              >
+                Descubre tu universidad
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </Link>
           </div>
 
-          {/* Demo interactiva del test */}
-          <div className="max-w-2xl mx-auto">
-            <Card className="p-8 shadow-xl border-2 border-primary/20">
-              <CardContent className="space-y-8 p-0">
-                <ProgressBarDemo currentStep={currentProgress} totalSteps={8} />
-                
-                <div className="space-y-4">
-                  <h3 className="text-xl font-semibold">
-                    ¿Qué tipo de ambiente universitario prefieres?
-                  </h3>
-                  
-                  <div className="space-y-3">
-                    {[
-                      "Ciudad grande con muchas oportunidades",
-                      "Campus universitario tradicional",
-                      "Ciudad mediana con buen equilibrio",
-                      "Cerca de casa"
-                    ].map((option, idx) => (
-                      <button
-                        key={idx}
-                        className="w-full text-left p-4 rounded-lg border-2 border-border hover:border-primary hover:bg-primary/5 transition-all hover-elevate"
-                        data-testid={`demo-option-${idx}`}
-                      >
-                        <span className="font-medium">{option}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+          {/* Tiempo estimado */}
+          <p 
+            className="text-sm mb-3 flex items-center justify-center gap-2"
+            style={{ color: '#9CA3AF' }}
+            data-testid="text-tiempo-estimado"
+          >
+            <Clock className="h-4 w-4" />
+            Tiempo estimado: menos de 7 minutos
+          </p>
 
-                <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="h-4 w-4" />
-                  <span>Tiempo estimado: menos de 7 minutos</span>
-                </div>
-              </CardContent>
-            </Card>
+          {/* CTA Secundario opcional */}
+          <Link 
+            href="/metodologia"
+            className="text-sm text-primary hover:underline"
+            data-testid="link-metodologia"
+          >
+            Conoce nuestra metodología
+          </Link>
+        </div>
+      </section>
 
-            <div className="text-center mt-8">
-              <Link href="/test">
-                <ButtonPrimary className="text-lg px-8" data-testid="button-iniciar-test">
-                  Iniciar mi test ahora
-                  <ArrowRight className="h-5 w-5" />
-                </ButtonPrimary>
-              </Link>
+      {/* Franja de 4 pasos - Cómo funciona */}
+      <section className="py-16 bg-card border-y">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Paso 1 */}
+            <div className="text-center" data-testid="step-haz-test">
+              <div className="mb-4 flex justify-center">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <CheckCircle2 className="h-6 w-6 text-primary" />
+                </div>
+              </div>
+              <h3 className="text-base md:text-lg font-semibold mb-2">Haz el test</h3>
+              <p className="text-sm" style={{ color: '#6B7280' }}>
+                8 preguntas claras y rápidas.
+              </p>
             </div>
-          </div>
 
-          {/* Mini pasos */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
-            <StepItem
-              icon={CheckCircle2}
-              title="Haz el test"
-              description="Menos de 7 minutos"
-              stepNumber={1}
-            />
-            <StepItem
-              icon={TrendingUp}
-              title="Recibe tu match"
-              description="Tu % personalizado"
-              stepNumber={2}
-            />
-            <StepItem
-              icon={Target}
-              title="Decide con claridad"
-              description="Compara y elige"
-              stepNumber={3}
-            />
+            {/* Paso 2 */}
+            <div className="text-center" data-testid="step-recibe-match">
+              <div className="mb-4 flex justify-center">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                </div>
+              </div>
+              <h3 className="text-base md:text-lg font-semibold mb-2">Recibe tu %</h3>
+              <p className="text-sm" style={{ color: '#6B7280' }}>
+                Un match personalizado para ti.
+              </p>
+            </div>
+
+            {/* Paso 3 */}
+            <div className="text-center" data-testid="step-compara">
+              <div className="mb-4 flex justify-center">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Target className="h-6 w-6 text-primary" />
+                </div>
+              </div>
+              <h3 className="text-base md:text-lg font-semibold mb-2">Compara</h3>
+              <p className="text-sm" style={{ color: '#6B7280' }}>
+                Explora opciones con criterios clave.
+              </p>
+            </div>
+
+            {/* Paso 4 */}
+            <div className="text-center" data-testid="step-decide">
+              <div className="mb-4 flex justify-center">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Sparkles className="h-6 w-6 text-primary" />
+                </div>
+              </div>
+              <h3 className="text-base md:text-lg font-semibold mb-2">Decide</h3>
+              <p className="text-sm" style={{ color: '#6B7280' }}>
+                Elige con seguridad y claridad.
+              </p>
+            </div>
           </div>
         </div>
       </section>
