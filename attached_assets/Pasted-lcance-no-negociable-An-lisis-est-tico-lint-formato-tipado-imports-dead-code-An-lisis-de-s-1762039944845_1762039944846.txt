@@ -1,0 +1,132 @@
+lcance (no negociable)
+
+Análisis estático: lint, formato, tipado, imports, dead code.
+
+Análisis de seguridad base: dependencias y patrones peligrosos (Node y Python).
+
+Pruebas: unitarias y e2e (si existen); si no, generar smoke tests mínimos.
+
+Rendimiento y UX: evaluar rutas públicas críticas (home, blog, universidades, metodología).
+
+Accesibilidad: errores WCAG críticos.
+
+Crawl dinámico: detectar enlaces rotos, rutas 404, problemas de SSR/CSR y datos hardcodeados.
+
+Integridad funcional: confirmar que el sitio puede ejecutar todas las acciones críticas (cargar contenido desde BD si ya existe admin/CMS, listar universidades/grados/blog, mostrar/ocultar bloques de “Metodología”, “Nosotros”, CTAs, etc.). Si algo está hardcodeado y debe venir de BD, reporta y propone plan de migración.
+
+Política de correcciones (Auto-Fix Seguro)
+
+Sí aplicar automáticamente: Prettier, ESLint --fix, Black/Isort, orden de imports, typos de tipado (sin romper APIs), npm audit fix (sin --force), pip-audit (solo reporte).
+
+Pedir confirmación antes de aplicar: bump mayor de dependencias, cambios de API públicas, refactors de componentes críticos, npm audit fix --force.
+
+Nunca tocar estructura visual o branding sin que haya un bug/rotura funcional.
+
+Mantén commits pequeños y atómicos con mensajes claros. Crea rama chore/analisis-autofix-<fecha>.
+
+Checklist de herramientas (ejecútalas tú; si falta alguna, instálala localmente en el proyecto)
+
+JS/TS: ESLint, Prettier, TypeScript (tsc), npm audit.
+
+Python: Black, Isort, Flake8, MyPy, Bandit, pip-audit, PyTest.
+
+Dinámico/UX: Playwright (smoke crawl), Lighthouse (home), Pa11y (accesibilidad básica).
+
+Opcional seguridad dinámica: OWASP ZAP baseline (si el entorno lo permite).
+Si una herramienta no está disponible en Replit, indica la alternativa (por ejemplo, correrla local/CI) y continúa con el resto.
+
+Rutas y áreas mínimas a evaluar
+
+/ (home), /blog, /metodologia, /about o /nosotros, /universities, detalle de universidad /universities/:slug, detalle de grado /degrees/:slug (si existe).
+
+Leer sitemap.xml si está disponible y crawlear al menos 30 URLs.
+
+Criterios de éxito (debe cumplirse todo)
+
+Build y dev server arrancan sin errores; no hay 404 no esperados en rutas core.
+
+Linter 0 errores (warnings tolerables justificados).
+
+Typecheck sin fallos (TS y/o MyPy); si no se puede, mapea deuda técnica y crea issues.
+
+Accesibilidad: sin errores críticos (contraste, labels, headings, alt-text, foco).
+
+Rendimiento: Lighthouse JSON con métricas y recomendaciones claras.
+
+Seguridad: inventario de vulnerabilidades con severidad y plan (quick-wins aplicados).
+
+Datos: confirmar si el contenido usa BD (no hardcode) en universidades/grados/blog; si detectas hardcode, documenta y propone plan de desacople (endpoints/queries, mapeo de campos, migración).
+
+Reportes generados en una carpeta reports/<fecha_hora> con:
+
+eslint_errors.txt, prettier_errors.txt, tsc_errors.txt
+
+flake8_report.txt, mypy_report.txt, bandit_report.json, pip_audit.json
+
+npm_audit_report.json
+
+lighthouse_home.json, playwright_crawl.json, pa11y_*.json
+
+README.txt con priorización de fixes (P0/P1/P2), estimación y next steps
+
+Commits con los auto-fix seguros aplicados y un CHANGELOG.md resumido.
+
+Modo de trabajo (loop iterativo guiado por resultados)
+
+Detecta stack (Node/Python) y dependencias.
+
+Ejecuta herramientas en modo reporte, guarda todo en reports/.
+
+Aplica auto-fix seguro (formato/lint/pequeños type-fixes).
+
+Re-ejecuta las herramientas clave; compara resultados (¿mejoró?).
+
+Para hallazgos P0 (bloqueantes):
+
+Fallos de build/start, rutas core caídas, dependencias con critical, errores de tipado que rompan build.
+
+Propón fix, solicita confirmación si implica riesgo alto y, si la das, aplícalo.
+
+Para P1: arréglalos si son de bajo riesgo (lint/format, imports, pequeños refactors seguros).
+
+Para P2 (mejoras), solo documenta con una propuesta concreta y difiere su ejecución.
+
+Repite hasta que el checklist de Criterios de éxito esté en verde.
+
+Entrega: carpeta reports/…, CHANGELOG.md, lista de commits y Resumen ejecutivo (máx. 15 líneas) + tabla de deuda técnica.
+
+Validaciones funcionales mínimas
+
+La página carga y renderiza sin errores de consola graves.
+
+Los botones/CTAs principales funcionan y navegan a sus destinos.
+
+Las secciones “Metodología”, “Nosotros”, “Blog”, “Universidades” existen y son accesibles.
+
+Si hay Admin/CMS o planes de migrarlo: verifica qué está hardcodeado y qué sale de BD; si falta BD en blog/degrees, propón tablas y endpoints (sin implementarlos todavía, solo diagnóstico + plan).
+
+Restricciones
+
+No cambiar estilos/branding salvo que cause un bug real.
+
+No introducir dependencias pesadas sin justificar.
+
+No forzar actualizaciones “major” sin aprobación explícita.
+
+Salidas esperadas (archivos clave)
+
+reports/<fecha>/… (todos los JSON/TXT)
+
+CHANGELOG.md (qué cambió y por qué)
+
+TECH_DEBT.md (deuda técnica priorizada con próximos pasos)
+
+Lista de issues/tareas generadas (si usas el gestor integrado, enlázalas).
+
+Al terminar
+
+Confirma con una lista de verificación que todos los Criterios de éxito están OK.
+
+Si quedan P0/P1 abiertos, presenta plan corto con pasos y estimaciones.
+
+Pide mi confirmación para ejecutar cualquier cambio de alto riesgo (majors, refactors profundos).
