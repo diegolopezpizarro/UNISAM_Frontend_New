@@ -1,6 +1,4 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GraduationCap, Building2, UserPlus } from "lucide-react";
 import { useLocation } from "wouter";
 
@@ -40,83 +38,83 @@ export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
         <div className="grid gap-4 py-4">
           <button
             onClick={handleStudentRegister}
-            className="text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+            className="text-left w-full rounded-xl border bg-card border-card-border text-card-foreground shadow-sm hover-elevate transition-all"
             data-testid="card-student-register"
           >
-            <Card className="hover-elevate transition-all h-full">
-              <CardHeader>
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10">
-                    <UserPlus className="h-6 w-6 text-primary" />
+            <div className="flex flex-col space-y-1.5 p-6">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-lg bg-primary/10">
+                  <UserPlus className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <div className="text-lg font-semibold leading-none tracking-tight">
+                    Registrarme como estudiante
                   </div>
-                  <div className="flex-1">
-                    <CardTitle className="text-lg">Registrarme como estudiante</CardTitle>
-                    <CardDescription className="mt-1.5">
-                      Crea tu cuenta, realiza el test de compatibilidad y descubre tu universidad ideal
-                    </CardDescription>
+                  <div className="text-sm text-muted-foreground mt-1.5">
+                    Crea tu cuenta, realiza el test de compatibilidad y descubre tu universidad ideal
                   </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <div className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md text-center font-medium">
-                  Crear cuenta de estudiante
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+            <div className="p-6 pt-0">
+              <div className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md text-center font-medium">
+                Crear cuenta de estudiante
+              </div>
+            </div>
           </button>
 
           <button
             onClick={handleStudentLogin}
-            className="text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+            className="text-left w-full rounded-xl border bg-card border-card-border text-card-foreground shadow-sm hover-elevate transition-all"
             data-testid="card-student-login"
           >
-            <Card className="hover-elevate transition-all h-full">
-              <CardHeader>
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10">
-                    <GraduationCap className="h-6 w-6 text-primary" />
+            <div className="flex flex-col space-y-1.5 p-6">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-lg bg-primary/10">
+                  <GraduationCap className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <div className="text-lg font-semibold leading-none tracking-tight">
+                    Iniciar sesión como estudiante
                   </div>
-                  <div className="flex-1">
-                    <CardTitle className="text-lg">Iniciar sesión como estudiante</CardTitle>
-                    <CardDescription className="mt-1.5">
-                      Accede a tus resultados, favoritos y mensajes con universidades
-                    </CardDescription>
+                  <div className="text-sm text-muted-foreground mt-1.5">
+                    Accede a tus resultados, favoritos y mensajes con universidades
                   </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <div className="w-full px-4 py-2 border border-input bg-background rounded-md text-center font-medium">
-                  Acceder con mi cuenta
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+            <div className="p-6 pt-0">
+              <div className="w-full px-4 py-2 border border-input bg-background rounded-md text-center font-medium">
+                Acceder con mi cuenta
+              </div>
+            </div>
           </button>
 
           <button
             onClick={handleUniversityAccess}
-            className="text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+            className="text-left w-full rounded-xl border bg-card border-card-border text-card-foreground shadow-sm hover-elevate transition-all"
             data-testid="card-university-access"
           >
-            <Card className="hover-elevate transition-all h-full">
-              <CardHeader>
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-secondary/10">
-                    <Building2 className="h-6 w-6 text-secondary-foreground" />
+            <div className="flex flex-col space-y-1.5 p-6">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-lg bg-secondary/10">
+                  <Building2 className="h-6 w-6 text-secondary-foreground" />
+                </div>
+                <div className="flex-1">
+                  <div className="text-lg font-semibold leading-none tracking-tight">
+                    Acceso universitario
                   </div>
-                  <div className="flex-1">
-                    <CardTitle className="text-lg">Acceso universitario</CardTitle>
-                    <CardDescription className="mt-1.5">
-                      Portal CRM para gestionar leads y conversaciones con estudiantes
-                    </CardDescription>
+                  <div className="text-sm text-muted-foreground mt-1.5">
+                    Portal CRM para gestionar leads y conversaciones con estudiantes
                   </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <div className="w-full px-4 py-2 bg-secondary text-secondary-foreground rounded-md text-center font-medium">
-                  Acceder como universidad
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+            <div className="p-6 pt-0">
+              <div className="w-full px-4 py-2 bg-secondary text-secondary-foreground rounded-md text-center font-medium">
+                Acceder como universidad
+              </div>
+            </div>
           </button>
         </div>
       </DialogContent>
