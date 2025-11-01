@@ -8,16 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Calendar, Heart, Send, User as UserIcon, LogIn } from "lucide-react";
 import type { TestResult, Favorite, UniversityLead } from "@shared/schema";
 import { Link } from "wouter";
-import { useEffect } from "react";
 
 export default function Account() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      window.location.href = "/api/login";
-    }
-  }, [authLoading, isAuthenticated]);
 
   const { data: testResults, isLoading: testResultsLoading } = useQuery<TestResult[]>({
     queryKey: ["/api/test-results"],
