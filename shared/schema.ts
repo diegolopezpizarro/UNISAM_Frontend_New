@@ -157,6 +157,47 @@ export const insertUniversityMemberSchema = createInsertSchema(universityMembers
 export type InsertUniversityMember = z.infer<typeof insertUniversityMemberSchema>;
 export type UniversityMember = typeof universityMembers.$inferSelect;
 
+// Admins table - platform administrators with full system access
+export const admins = pgTable("admins", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  username: varchar("username").notNull().unique(),
+  passwordHash: varchar("password_hash").notNull(),
+  email: varchar("email"),
+  createdAt: timestamp("created_at").defaultNow(),
+  lastLoginAt: timestamp("last_login_at"),
+});
+
+export const insertAdminSchema = createInsertSchema(admins).omit({
+  id: true,
+  createdAt: true,
+  lastLoginAt: true,
+});
+
+export type InsertAdmin = z.infer<typeof insertAdminSchema>;
+export type Admin = typeof admins.$inferSelect;
+
+// Invitation codes table - codes for universities to register (linked to exact university name)
+export const invitationCodes = pgTable("invitation_codes", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  code: varchar("code").notNull().unique(),
+  universityName: varchar("university_name").notNull(), // Exact name that must match during registration
+  used: boolean("used").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  usedAt: timestamp("used_at"),
+  usedByEmail: varchar("used_by_email"), // Email of university that used this code
+});
+
+export const insertInvitationCodeSchema = createInsertSchema(invitationCodes).omit({
+  id: true,
+  createdAt: true,
+  used: true,
+  usedAt: true,
+  usedByEmail: true,
+});
+
+export type InsertInvitationCode = z.infer<typeof insertInvitationCodeSchema>;
+export type InvitationCode = typeof invitationCodes.$inferSelect;
+
 // Conversations table - chat threads between students and universities
 export const conversations = pgTable("conversations", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),

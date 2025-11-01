@@ -129,8 +129,9 @@ export default function UniversityLogin() {
                         <FormControl>
                           <Input
                             placeholder="Universidad de Madrid"
-                            autoComplete="organization"
+                            autoComplete="off"
                             data-testid="input-university-name"
+                            readOnly={false}
                             {...field}
                           />
                         </FormControl>
@@ -148,8 +149,9 @@ export default function UniversityLogin() {
                           <Input
                             type="email"
                             placeholder="admin@universidad.es"
-                            autoComplete="email"
+                            autoComplete="off"
                             data-testid="input-register-email"
+                            readOnly={false}
                             {...field}
                           />
                         </FormControl>
