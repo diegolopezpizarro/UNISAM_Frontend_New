@@ -6,7 +6,13 @@ import {
   insertTestResultSchema,
   insertFavoriteSchema,
   insertUniversityLeadSchema,
+  insertConversationSchema,
+  insertMessageSchema,
+  insertNotificationSchema,
+  insertUniversityMemberSchema,
 } from "@shared/schema";
+import { requireAuth, requireStudent, requireUniversityMember } from "./middleware/roleAuth";
+import argon2 from "argon2";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Replit Auth (Google, Apple, GitHub, X/Twitter, Email/Password)
@@ -174,6 +180,521 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching leads:", error);
       res.status(500).json({ message: "Failed to fetch leads" });
+    }
+  });
+
+  // ============ MESSAGING ENDPOINTS ============
+
+  // Helper function to get authenticated user ID safely
+  const getAuthenticatedUserId = (req: any): string => {
+    // For Replit Auth users (students)
+    if (req.user.claims && req.user.claims.sub) {
+      return req.user.claims.sub;
+    }
+    // For university members (direct user.id)
+    if (req.user.id) {
+      return req.user.id.toString();
+    }
+    throw new Error("Unable to determine user ID");
+  };
+
+  // Helper to check if user is participant in conversation
+  const isUserParticipant = async (conversationId: number, userId: string): Promise<boolean> => {
+    const participants = await storage.getConversationParticipants(conversationId);
+    return participants.some(p => p.userId === userId);
+  };
+
+  // Create new conversation (protected - students only)
+  app.post("/api/conversations", requireStudent, async (req: any, res: Response) => {
+    try {
+      const userId = getAuthenticatedUserId(req);
+      
+      // Force studentId to be the authenticated user - prevent impersonation
+      const conversationData = {
+        studentId: userId,
+        universityId: req.body.universityId,
+        subject: req.body.subject,
+      };
+      
+      const validatedData = insertConversationSchema.parse(conversationData);
+
+      // Create conversation
+      const conversation = await storage.createConversation(validatedData);
+
+      // Add student as participant
+      await storage.addParticipant({
+        conversationId: conversation.id,
+        userId: conversation.studentId,
+        role: "student",
+      });
+
+      // Create lead if not exists
+      const existingLeads = await storage.getUserLeads(conversation.studentId);
+      const leadExists = existingLeads.some(
+        (lead) => lead.universityId === conversation.universityId.toString()
+      );
+
+      if (!leadExists) {
+        await storage.createLead({
+          userId: conversation.studentId,
+          universityId: conversation.universityId.toString(),
+        });
+      }
+
+      res.status(201).json(conversation);
+    } catch (error: any) {
+      console.error("Error creating conversation:", error);
+      res.status(400).json({ message: error.message || "Failed to create conversation" });
+    }
+  });
+
+  // List user's conversations (protected - students only, university members use /api/universidad/conversations)
+  app.get("/api/conversations", requireStudent, async (req: any, res: Response) => {
+    try {
+      const userId = getAuthenticatedUserId(req);
+      const conversations = await storage.getUserConversations(userId);
+      res.json(conversations);
+    } catch (error) {
+      console.error("Error fetching conversations:", error);
+      res.status(500).json({ message: "Failed to fetch conversations" });
+    }
+  });
+
+  // Get conversation details (protected)
+  app.get("/api/conversations/:id", requireAuth, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const userId = getAuthenticatedUserId(req);
+
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid conversation ID" });
+      }
+
+      // Verify user is a participant
+      const isParticipant = await isUserParticipant(id, userId);
+      if (!isParticipant) {
+        return res.status(403).json({ message: "Access denied: You are not a participant in this conversation" });
+      }
+
+      const conversation = await storage.getConversation(id);
+
+      if (!conversation) {
+        return res.status(404).json({ message: "Conversation not found" });
+      }
+
+      res.json(conversation);
+    } catch (error) {
+      console.error("Error fetching conversation:", error);
+      res.status(500).json({ message: "Failed to fetch conversation" });
+    }
+  });
+
+  // Get messages in conversation (protected)
+  app.get("/api/conversations/:id/messages", requireAuth, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const userId = getAuthenticatedUserId(req);
+
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid conversation ID" });
+      }
+
+      // Verify user is a participant
+      const isParticipant = await isUserParticipant(id, userId);
+      if (!isParticipant) {
+        return res.status(403).json({ message: "Access denied: You are not a participant in this conversation" });
+      }
+
+      const messages = await storage.getConversationMessages(id);
+      res.json(messages);
+    } catch (error) {
+      console.error("Error fetching messages:", error);
+      res.status(500).json({ message: "Failed to fetch messages" });
+    }
+  });
+
+  // Send message in conversation (protected)
+  app.post("/api/conversations/:id/messages", requireAuth, async (req: any, res: Response) => {
+    try {
+      const conversationId = parseInt(req.params.id);
+      const userId = getAuthenticatedUserId(req);
+      const user = req.user;
+
+      if (isNaN(conversationId)) {
+        return res.status(400).json({ message: "Invalid conversation ID" });
+      }
+
+      // Verify user is a participant
+      const isParticipant = await isUserParticipant(conversationId, userId);
+      if (!isParticipant) {
+        return res.status(403).json({ message: "Access denied: You are not a participant in this conversation" });
+      }
+
+      const conversation = await storage.getConversation(conversationId);
+      if (!conversation) {
+        return res.status(404).json({ message: "Conversation not found" });
+      }
+
+      // Determine sender role
+      let senderRole = "student";
+      if (user.role === "university_admin" || user.role === "university_agent") {
+        senderRole = "university_member";
+      }
+
+      // Force senderId to be the authenticated user - prevent impersonation
+      const validatedData = insertMessageSchema.parse({
+        conversationId,
+        senderId: userId,
+        senderRole,
+        body: req.body.body,
+        attachments: req.body.attachments,
+      });
+
+      const message = await storage.createMessage(validatedData);
+
+      // Update conversation's last message timestamp
+      await storage.updateConversationLastMessage(conversationId);
+
+      // Create notification for other participants
+      const participants = await storage.getConversationParticipants(conversationId);
+      for (const participant of participants) {
+        if (participant.userId !== userId) {
+          await storage.createNotification({
+            userId: participant.userId,
+            type: "new_message",
+            payload: {
+              conversationId,
+              messageId: message.id,
+              senderName: user.firstName || user.email,
+            },
+          });
+        }
+      }
+
+      res.status(201).json(message);
+    } catch (error: any) {
+      console.error("Error sending message:", error);
+      res.status(400).json({ message: error.message || "Failed to send message" });
+    }
+  });
+
+  // Mark message as read (protected)
+  app.post("/api/messages/:id/read", requireAuth, async (req: any, res: Response) => {
+    try {
+      const messageId = parseInt(req.params.id);
+      const userId = getAuthenticatedUserId(req);
+
+      if (isNaN(messageId)) {
+        return res.status(400).json({ message: "Invalid message ID" });
+      }
+
+      await storage.markMessageAsRead(messageId, userId);
+      res.json({ message: "Message marked as read" });
+    } catch (error) {
+      console.error("Error marking message as read:", error);
+      res.status(500).json({ message: "Failed to mark message as read" });
+    }
+  });
+
+  // ============ NOTIFICATIONS ENDPOINTS ============
+
+  // List user's notifications (protected)
+  app.get("/api/notifications", requireAuth, async (req: any, res: Response) => {
+    try {
+      const userId = getAuthenticatedUserId(req);
+      const notifications = await storage.getUserNotifications(userId);
+      res.json(notifications);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      res.status(500).json({ message: "Failed to fetch notifications" });
+    }
+  });
+
+  // Mark notification as read (protected)
+  app.post("/api/notifications/:id/read", requireAuth, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const userId = getAuthenticatedUserId(req);
+
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid notification ID" });
+      }
+
+      // SECURITY: Storage layer verifies notification belongs to user
+      await storage.markNotificationAsRead(id, userId);
+      res.json({ message: "Notification marked as read" });
+    } catch (error) {
+      console.error("Error marking notification as read:", error);
+      res.status(500).json({ message: "Failed to mark notification as read" });
+    }
+  });
+
+  // Get unread notification count (protected)
+  app.get("/api/notifications/unread-count", requireAuth, async (req: any, res: Response) => {
+    try {
+      const userId = getAuthenticatedUserId(req);
+      const count = await storage.getUnreadNotificationCount(userId);
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching unread notification count:", error);
+      res.status(500).json({ message: "Failed to fetch unread count" });
+    }
+  });
+
+  // ============ UNIVERSITY AUTH ENDPOINTS ============
+
+  // Register university member
+  // SECURITY: Requires invitation code to prevent unauthorized self-provisioning
+  app.post("/api/universidad/register", async (req: Request, res: Response) => {
+    try {
+      const { universityId, email, password, firstName, lastName, role, invitationCode } = req.body;
+
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+      }
+
+      // SECURITY CHECK: Validate invitation code
+      // For MVP: Use environment variable. In production: Use database tokens with expiration
+      const validInvitationCode = process.env.UNIVERSITY_INVITATION_CODE || "UNISAM2025";
+      if (invitationCode !== validInvitationCode) {
+        return res.status(403).json({ 
+          message: "Invalid invitation code. Contact your university administrator for access." 
+        });
+      }
+
+      // Check if member already exists
+      const existingMember = await storage.getUniversityMemberByEmail(email);
+      if (existingMember) {
+        return res.status(400).json({ message: "Email already registered" });
+      }
+
+      // Hash password with argon2
+      const passwordHash = await argon2.hash(password);
+
+      const validatedData = insertUniversityMemberSchema.parse({
+        universityId: parseInt(universityId),
+        email,
+        passwordHash,
+        firstName,
+        lastName,
+        role: role || "agent",
+      });
+
+      const member = await storage.createUniversityMember(validatedData);
+
+      // Don't return password hash
+      const { passwordHash: _, ...memberData } = member;
+      res.status(201).json(memberData);
+    } catch (error: any) {
+      console.error("Error registering university member:", error);
+      res.status(400).json({ message: error.message || "Failed to register member" });
+    }
+  });
+
+  // Login university member (PUBLIC)
+  app.post("/api/universidad/login", async (req: Request, res: Response) => {
+    try {
+      const { email, password } = req.body;
+
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+      }
+
+      const member = await storage.getUniversityMemberByEmail(email);
+      if (!member) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      // Verify password with argon2
+      const isValid = await argon2.verify(member.passwordHash, password);
+      if (!isValid) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      // Update last login
+      await storage.updateLastLogin(member.id);
+
+      // Create session using passport's req.login()
+      const userForSession = {
+        id: member.id.toString(),
+        email: member.email,
+        firstName: member.firstName,
+        lastName: member.lastName,
+        role: member.role === "admin" ? "university_admin" : "university_agent",
+        universityProfileId: member.universityId,
+      };
+
+      req.login(userForSession, (err) => {
+        if (err) {
+          console.error("Error creating session:", err);
+          return res.status(500).json({ message: "Failed to create session" });
+        }
+
+        const { passwordHash: _, ...memberData } = member;
+        res.json(memberData);
+      });
+    } catch (error: any) {
+      console.error("Error logging in university member:", error);
+      res.status(500).json({ message: error.message || "Failed to login" });
+    }
+  });
+
+  // Logout university member (protected)
+  app.get("/api/universidad/logout", requireUniversityMember, async (req: Request, res: Response) => {
+    try {
+      req.logout((err) => {
+        if (err) {
+          console.error("Error logging out:", err);
+          return res.status(500).json({ message: "Failed to logout" });
+        }
+        res.json({ message: "Logged out successfully" });
+      });
+    } catch (error) {
+      console.error("Error logging out:", error);
+      res.status(500).json({ message: "Failed to logout" });
+    }
+  });
+
+  // ============ UNIVERSITY CRM ENDPOINTS ============
+
+  // List all leads for member's university (protected)
+  app.get("/api/universidad/leads", requireUniversityMember, async (req: any, res: Response) => {
+    try {
+      const user = req.user;
+      const member = await storage.getUniversityMemberByEmail(user.email);
+
+      if (!member) {
+        return res.status(404).json({ message: "University member not found" });
+      }
+
+      // Get all leads for this university
+      const allLeads = await storage.getUserLeads("");
+      const universityLeads = allLeads.filter(
+        (lead) => lead.universityId === member.universityId.toString()
+      );
+
+      res.json(universityLeads);
+    } catch (error) {
+      console.error("Error fetching university leads:", error);
+      res.status(500).json({ message: "Failed to fetch leads" });
+    }
+  });
+
+  // List conversations for member's university (protected)
+  app.get("/api/universidad/conversations", requireUniversityMember, async (req: any, res: Response) => {
+    try {
+      const user = req.user;
+      const member = await storage.getUniversityMemberByEmail(user.email);
+
+      if (!member) {
+        return res.status(404).json({ message: "University member not found" });
+      }
+
+      const conversations = await storage.getUniversityConversations(member.universityId);
+      res.json(conversations);
+    } catch (error) {
+      console.error("Error fetching university conversations:", error);
+      res.status(500).json({ message: "Failed to fetch conversations" });
+    }
+  });
+
+  // Get conversation details for university member (protected)
+  app.get("/api/universidad/conversations/:id", requireUniversityMember, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid conversation ID" });
+      }
+
+      const member = await storage.getUniversityMemberByEmail(user.email);
+      if (!member) {
+        return res.status(404).json({ message: "University member not found" });
+      }
+
+      const conversation = await storage.getConversation(id);
+      if (!conversation) {
+        return res.status(404).json({ message: "Conversation not found" });
+      }
+
+      // Ensure conversation belongs to member's university
+      if (conversation.universityId !== member.universityId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      res.json(conversation);
+    } catch (error) {
+      console.error("Error fetching conversation:", error);
+      res.status(500).json({ message: "Failed to fetch conversation" });
+    }
+  });
+
+  // Send message as university member (protected)
+  app.post("/api/universidad/conversations/:id/messages", requireUniversityMember, async (req: any, res: Response) => {
+    try {
+      const conversationId = parseInt(req.params.id);
+      const user = req.user;
+
+      if (isNaN(conversationId)) {
+        return res.status(400).json({ message: "Invalid conversation ID" });
+      }
+
+      const member = await storage.getUniversityMemberByEmail(user.email);
+      if (!member) {
+        return res.status(404).json({ message: "University member not found" });
+      }
+
+      const conversation = await storage.getConversation(conversationId);
+      if (!conversation) {
+        return res.status(404).json({ message: "Conversation not found" });
+      }
+
+      // Ensure conversation belongs to member's university
+      if (conversation.universityId !== member.universityId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      // Add university member as participant if not already
+      const participants = await storage.getConversationParticipants(conversationId);
+      const memberParticipant = participants.find((p) => p.userId === member.id.toString());
+
+      if (!memberParticipant) {
+        await storage.addParticipant({
+          conversationId,
+          userId: member.id.toString(),
+          role: "university_member",
+        });
+      }
+
+      const validatedData = insertMessageSchema.parse({
+        conversationId,
+        senderId: member.id.toString(),
+        senderRole: "university_member",
+        body: req.body.body,
+        attachments: req.body.attachments,
+      });
+
+      const message = await storage.createMessage(validatedData);
+
+      // Update conversation's last message timestamp
+      await storage.updateConversationLastMessage(conversationId);
+
+      // Create notification for student
+      await storage.createNotification({
+        userId: conversation.studentId,
+        type: "new_message",
+        payload: {
+          conversationId,
+          messageId: message.id,
+          senderName: member.firstName || member.email,
+        },
+      });
+
+      res.status(201).json(message);
+    } catch (error: any) {
+      console.error("Error sending message:", error);
+      res.status(400).json({ message: error.message || "Failed to send message" });
     }
   });
 

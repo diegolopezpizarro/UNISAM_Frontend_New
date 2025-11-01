@@ -19,10 +19,6 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const { user, isAuthenticated, isLoading } = useAuth();
 
-  const handleLogin = () => {
-    window.location.href = "/api/login";
-  };
-
   const handleLogout = () => {
     window.location.href = "/api/logout";
   };
@@ -230,8 +226,8 @@ export function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button variant="ghost" onClick={handleLogin} disabled={isLoading} data-testid="button-login">
-                Iniciar sesión
+              <Button variant="ghost" asChild disabled={isLoading} data-testid="button-login">
+                <a href="/api/login">Iniciar sesión</a>
               </Button>
             )}
             
@@ -344,16 +340,14 @@ export function Navbar() {
                 </button>
               </>
             ) : (
-              <button
+              <a
+                href="/api/login"
                 className="block py-2 text-sm font-medium text-left w-full"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleLogin();
-                }}
+                onClick={() => setMobileMenuOpen(false)}
                 data-testid="button-mobile-login"
               >
                 Iniciar sesión
-              </button>
+              </a>
             )}
             <div className="pt-2">
               <Link href="/test">

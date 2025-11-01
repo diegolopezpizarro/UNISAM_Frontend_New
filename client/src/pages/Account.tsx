@@ -38,10 +38,6 @@ export default function Account() {
     return "U";
   };
 
-  const handleLogin = () => {
-    window.location.href = "/api/login";
-  };
-
   if (authLoading) {
     return (
       <div className="min-h-screen bg-background py-12">
@@ -67,8 +63,8 @@ export default function Account() {
                 Necesitas una cuenta para ver tu dashboard personal
               </p>
             </div>
-            <Button onClick={handleLogin} className="w-full" data-testid="button-login-page">
-              Iniciar sesión
+            <Button asChild className="w-full" data-testid="button-login-page">
+              <a href="/api/login">Iniciar sesión</a>
             </Button>
             <p className="text-sm text-muted-foreground mt-4">
               Puedes iniciar sesión con Google, Apple, GitHub, X/Twitter o Email
@@ -144,33 +140,37 @@ export default function Account() {
                       </Badge>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
-                      {latestTest.answers && typeof latestTest.answers === 'object' && (
-                        <>
-                          {(latestTest.answers as any).interests && (
-                            <div>
-                              <p className="text-muted-foreground mb-1">Intereses:</p>
-                              <div className="flex flex-wrap gap-1">
-                                {((latestTest.answers as any).interests as string[]).slice(0, 2).map((interest: string) => (
-                                  <Badge key={interest} variant="outline" className="text-xs">
-                                    {interest}
-                                  </Badge>
-                                ))}
-                                {((latestTest.answers as any).interests as string[]).length > 2 && (
-                                  <Badge variant="outline" className="text-xs">
-                                    +{((latestTest.answers as any).interests as string[]).length - 2}
-                                  </Badge>
-                                )}
+                      {(() => {
+                        if (!latestTest.answers || typeof latestTest.answers !== 'object') return null;
+                        const answers = latestTest.answers as Record<string, any>;
+                        return (
+                          <>
+                            {Array.isArray(answers.interests) && answers.interests.length > 0 && (
+                              <div>
+                                <p className="text-muted-foreground mb-1">Intereses:</p>
+                                <div className="flex flex-wrap gap-1">
+                                  {answers.interests.slice(0, 2).map((interest: string) => (
+                                    <Badge key={interest} variant="outline" className="text-xs">
+                                      {interest}
+                                    </Badge>
+                                  ))}
+                                  {answers.interests.length > 2 && (
+                                    <Badge variant="outline" className="text-xs">
+                                      +{answers.interests.length - 2}
+                                    </Badge>
+                                  )}
+                                </div>
                               </div>
-                            </div>
-                          )}
-                          {(latestTest.answers as any).budget && (
-                            <div>
-                              <p className="text-muted-foreground mb-1">Presupuesto:</p>
-                              <p className="font-medium">{(latestTest.answers as any).budget}€/año</p>
-                            </div>
-                          )}
-                        </>
-                      )}
+                            )}
+                            {answers.budget && (
+                              <div>
+                                <p className="text-muted-foreground mb-1">Presupuesto:</p>
+                                <p className="font-medium">{answers.budget}€/año</p>
+                              </div>
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
                   </div>
                   <Link href="/test">

@@ -7,6 +7,7 @@ import {
   jsonb,
   index,
   integer,
+  boolean,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -29,6 +30,8 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  role: varchar("role").notNull().default("student"), // student, university_admin, university_agent
+  universityProfileId: integer("university_profile_id"), // For university members
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -104,3 +107,167 @@ export const insertUniversityLeadSchema = createInsertSchema(universityLeads, {
 
 export type InsertUniversityLead = z.infer<typeof insertUniversityLeadSchema>;
 export type UniversityLead = typeof universityLeads.$inferSelect;
+
+// University profiles table - information about universities
+export const universityProfiles = pgTable("university_profiles", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: varchar("name").notNull(),
+  slug: varchar("slug").notNull().unique(),
+  contactEmail: varchar("contact_email"),
+  phone: varchar("phone"),
+  branding: jsonb("branding"), // Logo, colors, etc.
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertUniversityProfileSchema = createInsertSchema(universityProfiles, {
+  branding: z.any().optional(),
+}).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertUniversityProfile = z.infer<typeof insertUniversityProfileSchema>;
+export type UniversityProfile = typeof universityProfiles.$inferSelect;
+
+// University members table - staff who manage university accounts
+export const universityMembers = pgTable("university_members", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  universityId: integer("university_id")
+    .notNull()
+    .references(() => universityProfiles.id, { onDelete: "cascade" }),
+  email: varchar("email").notNull().unique(),
+  passwordHash: varchar("password_hash").notNull(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  role: varchar("role").notNull().default("agent"), // admin, agent
+  lastLoginAt: timestamp("last_login_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertUniversityMemberSchema = createInsertSchema(universityMembers).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  lastLoginAt: true,
+});
+
+export type InsertUniversityMember = z.infer<typeof insertUniversityMemberSchema>;
+export type UniversityMember = typeof universityMembers.$inferSelect;
+
+// Conversations table - chat threads between students and universities
+export const conversations = pgTable("conversations", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  studentId: varchar("student_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  universityId: integer("university_id")
+    .notNull()
+    .references(() => universityProfiles.id, { onDelete: "cascade" }),
+  subject: varchar("subject"),
+  status: varchar("status").notNull().default("active"), // active, resolved, closed
+  lastMessageAt: timestamp("last_message_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertConversationSchema = createInsertSchema(conversations).omit({
+  id: true,
+  createdAt: true,
+  lastMessageAt: true,
+  status: true,
+});
+
+export type InsertConversation = z.infer<typeof insertConversationSchema>;
+export type Conversation = typeof conversations.$inferSelect;
+
+// Conversation participants table - tracks who's in each conversation
+export const conversationParticipants = pgTable("conversation_participants", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  conversationId: integer("conversation_id")
+    .notNull()
+    .references(() => conversations.id, { onDelete: "cascade" }),
+  userId: varchar("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  role: varchar("role").notNull(), // student, university_member
+  joinedAt: timestamp("joined_at").defaultNow(),
+  leftAt: timestamp("left_at"),
+});
+
+export const insertConversationParticipantSchema = createInsertSchema(conversationParticipants).omit({
+  id: true,
+  joinedAt: true,
+});
+
+export type InsertConversationParticipant = z.infer<typeof insertConversationParticipantSchema>;
+export type ConversationParticipant = typeof conversationParticipants.$inferSelect;
+
+// Messages table - individual messages in conversations
+export const messages = pgTable("messages", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  conversationId: integer("conversation_id")
+    .notNull()
+    .references(() => conversations.id, { onDelete: "cascade" }),
+  senderId: varchar("sender_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  senderRole: varchar("sender_role").notNull(), // student, university_member
+  body: text("body").notNull(),
+  attachments: jsonb("attachments"), // Array of file URLs
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertMessageSchema = createInsertSchema(messages, {
+  attachments: z.any().optional(),
+}).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertMessage = z.infer<typeof insertMessageSchema>;
+export type Message = typeof messages.$inferSelect;
+
+// Message reads table - tracks who has read which messages
+export const messageReads = pgTable("message_reads", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  messageId: integer("message_id")
+    .notNull()
+    .references(() => messages.id, { onDelete: "cascade" }),
+  userId: varchar("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  readAt: timestamp("read_at").defaultNow(),
+});
+
+export const insertMessageReadSchema = createInsertSchema(messageReads).omit({
+  id: true,
+  readAt: true,
+});
+
+export type InsertMessageRead = z.infer<typeof insertMessageReadSchema>;
+export type MessageRead = typeof messageReads.$inferSelect;
+
+// Notifications table - system notifications for users
+export const notifications = pgTable("notifications", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: varchar("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  type: varchar("type").notNull(), // new_message, lead_update, etc.
+  payload: jsonb("payload").notNull(), // Contains notification data
+  isRead: boolean("is_read").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertNotificationSchema = createInsertSchema(notifications, {
+  payload: z.any(),
+}).omit({
+  id: true,
+  createdAt: true,
+  isRead: true,
+});
+
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type Notification = typeof notifications.$inferSelect;
