@@ -1,20 +1,25 @@
-import { useRoute, Link } from "wouter";
+import { useRoute, Link, useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Gallery } from "@/components/Gallery";
 import { Testimonial } from "@/components/Testimonial";
-import { MapPin, Euro, GraduationCap, Globe, Calendar, Users, Home, Award } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { MapPin, Euro, GraduationCap, Globe, Calendar, Users, Home, Award, MessageCircle } from "lucide-react";
 import modernCampus from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
 import historicCampus from "@assets/generated_images/Historic_university_building_facade_2d6aa889.png";
 import library from "@assets/generated_images/University_library_study_space_1aceafac.png";
 import heroImage from "@assets/generated_images/Hero_students_collaboration_campus_d79539e6.png";
 import femaleAvatar from "@assets/generated_images/Female_student_testimonial_portrait_6c28e50e.png";
 
-export default function UniversityDetail() {
-  const [, params] = useRoute("/universidad/:slug");
-
-  const university = {
+// University data catalog - TODO: Replace with API call when backend is ready
+const UNIVERSITIES: Record<string, any> = {
+  ucm: {
+    id: 1,
+    slug: "ucm",
     name: "Universidad Complutense de Madrid",
     type: "pública",
     city: "Madrid",
@@ -48,6 +53,84 @@ export default function UniversityDetail() {
         rating: 4,
       },
     ],
+  },
+};
+
+export default function UniversityDetail() {
+  const [, params] = useRoute("/universidad/:slug");
+  const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
+  const [, setLocation] = useLocation();
+
+  // Get university data from slug - dynamically selects the correct university
+  const slug = params?.slug || "ucm";
+  const university = UNIVERSITIES[slug];
+
+  // Handle university not found
+  if (!university) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="p-8 text-center">
+            <h1 className="text-2xl font-bold mb-2">Universidad no encontrada</h1>
+            <p className="text-muted-foreground mb-6">
+              No pudimos encontrar información sobre esta universidad
+            </p>
+            <Button asChild>
+              <Link href="/universidades">
+                <span className="cursor-pointer">Ver todas las universidades</span>
+              </Link>
+            </Button>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  // Contact university mutation
+  const contactUniversityMutation = useMutation({
+    mutationFn: async () => {
+      // Create a lead (expects string universityId - uses slug)
+      const leadRes = await apiRequest("POST", "/api/leads", {
+        universityId: university.slug,
+      });
+      const lead = await leadRes.json();
+
+      // Create a conversation (expects integer universityId - uses database ID)
+      const convRes = await apiRequest("POST", "/api/conversations", {
+        universityId: university.id,
+        subject: `Consulta sobre ${university.name}`,
+      });
+      const conversation = await convRes.json();
+
+      return { lead, conversation };
+    },
+    onSuccess: () => {
+      toast({
+        title: "¡Contacto iniciado!",
+        description: "Ya puedes conversar con la universidad en tu bandeja de mensajes",
+      });
+      setLocation("/mensajes");
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message || "No se pudo contactar con la universidad",
+      });
+    },
+  });
+
+  const handleContact = () => {
+    if (!isAuthenticated) {
+      toast({
+        title: "Inicia sesión",
+        description: "Debes iniciar sesión para contactar con universidades",
+      });
+      window.location.href = "/api/login";
+      return;
+    }
+    contactUniversityMutation.mutate();
   };
 
   return (
@@ -80,8 +163,17 @@ export default function UniversityDetail() {
               </div>
             </div>
             <div className="flex flex-col gap-2">
+              <Button
+                onClick={handleContact}
+                disabled={contactUniversityMutation.isPending}
+                className="w-full md:w-auto"
+                data-testid="button-contact-university"
+              >
+                <MessageCircle className="h-4 w-4 mr-2" />
+                {contactUniversityMutation.isPending ? "Contactando..." : "Contactar universidad"}
+              </Button>
               <Link href="/test">
-                <Button className="w-full md:w-auto" data-testid="button-take-test">
+                <Button variant="outline" className="w-full md:w-auto" data-testid="button-take-test">
                   Hacer Test para ver tu ajuste
                 </Button>
               </Link>

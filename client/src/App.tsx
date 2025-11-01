@@ -22,6 +22,9 @@ import About from "@/pages/About";
 import Support from "@/pages/Support";
 import Account from "@/pages/Account";
 import Messages from "@/pages/Messages";
+import UniversityLogin from "@/pages/UniversityLogin";
+import UniversityDashboard from "@/pages/UniversityDashboard";
+import UniversityConversations from "@/pages/UniversityConversations";
 import LegalPrivacy from "@/pages/LegalPrivacy";
 import LegalTerms from "@/pages/LegalTerms";
 import LegalCookies from "@/pages/LegalCookies";
@@ -46,6 +49,9 @@ function Router() {
           <Route path="/soporte" component={Support} />
           <Route path="/cuenta" component={Account} />
           <Route path="/mensajes" component={Messages} />
+          <Route path="/universidad/login" component={UniversityLogin} />
+          <Route path="/universidad/dashboard" component={UniversityDashboard} />
+          <Route path="/universidad/conversaciones" component={UniversityConversations} />
           <Route path="/legal/privacidad" component={LegalPrivacy} />
           <Route path="/legal/terminos" component={LegalTerms} />
           <Route path="/legal/cookies" component={LegalCookies} />
