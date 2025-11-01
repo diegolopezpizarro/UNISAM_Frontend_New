@@ -21,39 +21,7 @@ export default function UniversityDetail() {
     queryKey: [`/api/universities/${slug}`],
   });
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center py-16">
-            <p className="text-xl text-muted-foreground">Cargando universidad...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!university) {
-    return (
-      <div className="min-h-screen bg-background py-12">
-        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="p-8 text-center">
-            <h1 className="text-2xl font-bold mb-2">Universidad no encontrada</h1>
-            <p className="text-muted-foreground mb-6">
-              No pudimos encontrar información sobre esta universidad
-            </p>
-            <Button asChild>
-              <Link href="/universidades">
-                <span className="cursor-pointer">Ver todas las universidades</span>
-              </Link>
-            </Button>
-          </Card>
-        </div>
-      </div>
-    );
-  }
-
-  // Contact university mutation
+  // Contact university mutation - MUST be defined before any conditional returns
   const contactUniversityMutation = useMutation({
     mutationFn: async () => {
       // Create a lead (expects string universityId - uses slug)
@@ -99,6 +67,39 @@ export default function UniversityDetail() {
     contactUniversityMutation.mutate();
   };
 
+  // Check loading and not found states AFTER all hooks are defined
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando universidad...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!university) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="p-8 text-center">
+            <h1 className="text-2xl font-bold mb-2">Universidad no encontrada</h1>
+            <p className="text-muted-foreground mb-6">
+              No pudimos encontrar información sobre esta universidad
+            </p>
+            <Button asChild>
+              <Link href="/universidades">
+                <span className="cursor-pointer">Ver todas las universidades</span>
+              </Link>
+            </Button>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <div className="bg-card border-b">
@@ -117,16 +118,20 @@ export default function UniversityDetail() {
               </h1>
               <div className="flex flex-wrap gap-2 mb-4">
                 <Badge data-testid="badge-type">{university.type}</Badge>
-                {university.modalities.map((mod) => (
+                {university.modalities && university.modalities.length > 0 && university.modalities.map((mod) => (
                   <Badge key={mod} variant="secondary" data-testid={`badge-modality-${mod.toLowerCase()}`}>
                     {mod}
                   </Badge>
                 ))}
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <MapPin className="h-4 w-4" />
-                <span data-testid="text-location">{university.city}, {university.neighborhood}</span>
-              </div>
+              {(university.city || university.neighborhood) && (
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <MapPin className="h-4 w-4" />
+                  <span data-testid="text-location">
+                    {[university.city, university.neighborhood].filter(Boolean).join(", ")}
+                  </span>
+                </div>
+              )}
             </div>
             <div className="flex flex-col gap-2">
               <Button
@@ -154,109 +159,137 @@ export default function UniversityDetail() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Galería</h2>
-              <Gallery images={university.images} />
-            </section>
+            {university.images && university.images.length > 0 && (
+              <section>
+                <h2 className="text-2xl font-bold mb-4">Galería</h2>
+                <Gallery images={university.images} />
+              </section>
+            )}
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Sobre la universidad</h2>
-              <p className="text-muted-foreground leading-relaxed" data-testid="text-description">
-                {university.description}
-              </p>
-            </section>
+            {university.description && (
+              <section>
+                <h2 className="text-2xl font-bold mb-4">Sobre la universidad</h2>
+                <p className="text-muted-foreground leading-relaxed" data-testid="text-description">
+                  {university.description}
+                </p>
+              </section>
+            )}
 
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Becas y financiación</h2>
-              <Card className="p-6">
-                <ul className="space-y-2">
-                  {university.scholarships.map((scholarship, index) => (
-                    <li key={index} className="flex items-start gap-2" data-testid={`text-scholarship-${index}`}>
-                      <Award className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                      <span>{scholarship}</span>
-                    </li>
+            {university.scholarships && university.scholarships.length > 0 && (
+              <section>
+                <h2 className="text-2xl font-bold mb-4">Becas y financiación</h2>
+                <Card className="p-6">
+                  <ul className="space-y-2">
+                    {university.scholarships.map((scholarship, index) => (
+                      <li key={index} className="flex items-start gap-2" data-testid={`text-scholarship-${index}`}>
+                        <Award className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                        <span>{scholarship}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </section>
+            )}
+
+            {university.reviews && university.reviews.length > 0 && (
+              <section>
+                <h2 className="text-2xl font-bold mb-4">Opiniones de estudiantes</h2>
+                <div className="space-y-4">
+                  {university.reviews.map((review, index) => (
+                    <Testimonial key={index} {...review} />
                   ))}
-                </ul>
-              </Card>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Opiniones de estudiantes</h2>
-              <div className="space-y-4">
-                {university.reviews.map((review, index) => (
-                  <Testimonial key={index} {...review} />
-                ))}
-              </div>
-            </section>
+                </div>
+              </section>
+            )}
           </div>
 
           <div className="lg:col-span-1">
             <Card className="p-6 sticky top-24">
               <h3 className="text-xl font-semibold mb-6">Datos clave</h3>
               <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Euro className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Precio anual</p>
-                    <p className="font-semibold" data-testid="text-price">{university.estimatedPrice}</p>
+                {university.estimatedPrice && (
+                  <div className="flex items-start gap-3">
+                    <Euro className="h-5 w-5 text-muted-foreground mt-0.5" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Precio anual</p>
+                      <p className="font-semibold" data-testid="text-price">{university.estimatedPrice}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <GraduationCap className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Nota de corte</p>
-                    <p className="font-semibold" data-testid="text-grade">{university.gradeRequirement}</p>
+                )}
+                {university.gradeRequirement && (
+                  <div className="flex items-start gap-3">
+                    <GraduationCap className="h-5 w-5 text-muted-foreground mt-0.5" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Nota de corte</p>
+                      <p className="font-semibold" data-testid="text-grade">{university.gradeRequirement}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Globe className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Idiomas</p>
-                    <p className="font-semibold" data-testid="text-languages">{university.languages.join(", ")}</p>
+                )}
+                {university.languages && university.languages.length > 0 && (
+                  <div className="flex items-start gap-3">
+                    <Globe className="h-5 w-5 text-muted-foreground mt-0.5" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Idiomas</p>
+                      <p className="font-semibold" data-testid="text-languages">{university.languages.join(", ")}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Fundada</p>
-                    <p className="font-semibold" data-testid="text-founded">{university.foundedYear}</p>
+                )}
+                {university.foundedYear && (
+                  <div className="flex items-start gap-3">
+                    <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Fundada</p>
+                      <p className="font-semibold" data-testid="text-founded">{university.foundedYear}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Users className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Estudiantes</p>
-                    <p className="font-semibold" data-testid="text-students">{university.students.toLocaleString()}</p>
+                )}
+                {university.students != null && (
+                  <div className="flex items-start gap-3">
+                    <Users className="h-5 w-5 text-muted-foreground mt-0.5" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Estudiantes</p>
+                      <p className="font-semibold" data-testid="text-students">{university.students.toLocaleString()}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Award className="h-5 w-5 text-muted-foreground mt-0.5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Ranking</p>
-                    <p className="font-semibold" data-testid="text-ranking">{university.ranking}</p>
+                )}
+                {university.ranking && (
+                  <div className="flex items-start gap-3">
+                    <Award className="h-5 w-5 text-muted-foreground mt-0.5" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Ranking</p>
+                      <p className="font-semibold" data-testid="text-ranking">{university.ranking}</p>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
-              <div className="mt-6 pt-6 border-t space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Programa Erasmus+</span>
-                  <Badge variant={university.erasmus ? "default" : "secondary"} data-testid="badge-erasmus">
-                    {university.erasmus ? "Sí" : "No"}
-                  </Badge>
+              {(university.erasmus != null || university.housing != null || university.sports != null) && (
+                <div className="mt-6 pt-6 border-t space-y-2">
+                  {university.erasmus != null && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Programa Erasmus+</span>
+                      <Badge variant={university.erasmus ? "default" : "secondary"} data-testid="badge-erasmus">
+                        {university.erasmus ? "Sí" : "No"}
+                      </Badge>
+                    </div>
+                  )}
+                  {university.housing != null && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Alojamiento</span>
+                      <Badge variant={university.housing ? "default" : "secondary"} data-testid="badge-housing">
+                        {university.housing ? "Disponible" : "No"}
+                      </Badge>
+                    </div>
+                  )}
+                  {university.sports != null && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Instalaciones deportivas</span>
+                      <Badge variant={university.sports ? "default" : "secondary"} data-testid="badge-sports">
+                        {university.sports ? "Sí" : "No"}
+                      </Badge>
+                    </div>
+                  )}
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Alojamiento</span>
-                  <Badge variant={university.housing ? "default" : "secondary"} data-testid="badge-housing">
-                    {university.housing ? "Disponible" : "No"}
-                  </Badge>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Instalaciones deportivas</span>
-                  <Badge variant={university.sports ? "default" : "secondary"} data-testid="badge-sports">
-                    {university.sports ? "Sí" : "No"}
-                  </Badge>
-                </div>
-              </div>
+              )}
             </Card>
           </div>
         </div>
