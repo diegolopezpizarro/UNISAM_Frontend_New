@@ -1,5 +1,5 @@
 import { useRoute, Link, useLocation } from "wouter";
-import { useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,52 +9,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { MapPin, Euro, GraduationCap, Globe, Calendar, Users, Home, Award, MessageCircle } from "lucide-react";
-import modernCampus from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
-import historicCampus from "@assets/generated_images/Historic_university_building_facade_2d6aa889.png";
-import library from "@assets/generated_images/University_library_study_space_1aceafac.png";
-import heroImage from "@assets/generated_images/Hero_students_collaboration_campus_d79539e6.png";
-import femaleAvatar from "@assets/generated_images/Female_student_testimonial_portrait_6c28e50e.png";
-
-// University data catalog - TODO: Replace with API call when backend is ready
-const UNIVERSITIES: Record<string, any> = {
-  ucm: {
-    id: 1,
-    slug: "ucm",
-    name: "Universidad Complutense de Madrid",
-    type: "pública",
-    city: "Madrid",
-    neighborhood: "Ciudad Universitaria",
-    description: "La Universidad Complutense de Madrid es una de las universidades más antiguas y prestigiosas de España, con una rica historia que se remonta al siglo XIII. Ofrece una amplia variedad de programas académicos y cuenta con instalaciones de primer nivel.",
-    images: [modernCampus, historicCampus, library, heroImage],
-    estimatedPrice: "1.500€/año",
-    gradeRequirement: "8.5",
-    modalities: ["Presencial", "Semipresencial"],
-    languages: ["Español", "Inglés"],
-    programs: 80,
-    students: 76000,
-    foundedYear: 1293,
-    erasmus: true,
-    housing: true,
-    sports: true,
-    ranking: "Top 10 España",
-    scholarships: ["Beca General del Ministerio", "Becas propias UCM", "Ayudas al estudio"],
-    reviews: [
-      {
-        name: "Ana Martínez",
-        city: "Madrid",
-        text: "Excelente universidad con profesores muy preparados. Las instalaciones son modernas y el ambiente estudiantil es increíble.",
-        rating: 5,
-        avatarUrl: femaleAvatar,
-      },
-      {
-        name: "David López",
-        city: "Toledo",
-        text: "Gran experiencia universitaria. La oferta de grados es muy amplia y hay muchas oportunidades de prácticas.",
-        rating: 4,
-      },
-    ],
-  },
-};
 
 export default function UniversityDetail() {
   const [, params] = useRoute("/universidad/:slug");
@@ -62,11 +16,23 @@ export default function UniversityDetail() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
 
-  // Get university data from slug - dynamically selects the correct university
-  const slug = params?.slug || "ucm";
-  const university = UNIVERSITIES[slug];
+  const slug = params?.slug || "";
+  const { data: university, isLoading } = useQuery({
+    queryKey: [`/api/universities/${slug}`],
+  });
 
-  // Handle university not found
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando universidad...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!university) {
     return (
       <div className="min-h-screen bg-background py-12">

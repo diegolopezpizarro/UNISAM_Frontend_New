@@ -113,14 +113,37 @@ export const universityProfiles = pgTable("university_profiles", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   name: varchar("name").notNull(),
   slug: varchar("slug").notNull().unique(),
+  type: varchar("type"), // publica, privada
+  shortDescription: text("short_description"),
+  longDescription: text("long_description"),
+  campuses: jsonb("campuses"), // Array of campus objects with city, province, lat, lon
+  officialWebsite: varchar("official_website"),
   contactEmail: varchar("contact_email"),
   phone: varchar("phone"),
+  accreditations: text("accreditations").array(),
+  languages: text("languages").array(),
+  costs: jsonb("costs"), // Object with precioCredito, tasas, etc.
+  scholarships: jsonb("scholarships"), // Scholarship information
+  images: text("images").array(),
+  seoTitle: varchar("seo_title"),
+  seoDescription: text("seo_description"),
+  ogImage: varchar("og_image"),
+  status: varchar("status").notNull().default("draft"), // draft, published, archived
+  publishAt: timestamp("publish_at"),
   branding: jsonb("branding"), // Logo, colors, etc.
+  createdBy: varchar("created_by"),
+  updatedBy: varchar("updated_by"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export const insertUniversityProfileSchema = createInsertSchema(universityProfiles, {
+  campuses: z.any().optional(),
+  accreditations: z.array(z.string()).optional(),
+  languages: z.array(z.string()).optional(),
+  costs: z.any().optional(),
+  scholarships: z.any().optional(),
+  images: z.array(z.string()).optional(),
   branding: z.any().optional(),
 }).omit({
   id: true,
@@ -312,3 +335,178 @@ export const insertNotificationSchema = createInsertSchema(notifications, {
 
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Notification = typeof notifications.$inferSelect;
+
+// Tags table - categorization and filtering system
+export const tags = pgTable("tags", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  slug: varchar("slug").notNull().unique(),
+  name: varchar("name").notNull(),
+  type: varchar("type").notNull(), // global, university, blog, degree
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertTagSchema = createInsertSchema(tags).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertTag = z.infer<typeof insertTagSchema>;
+export type Tag = typeof tags.$inferSelect;
+
+// Blog posts table - CMS for blog content
+export const blogPosts = pgTable("blog_posts", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  slug: varchar("slug").notNull().unique(),
+  title: varchar("title").notNull(),
+  summary: text("summary"),
+  body: text("body").notNull(), // MDX content
+  author: varchar("author"),
+  category: varchar("category"),
+  tags: text("tags").array(),
+  coverImage: varchar("cover_image"),
+  publishedAt: timestamp("published_at"),
+  canonical: varchar("canonical"),
+  seoTitle: varchar("seo_title"),
+  seoDescription: text("seo_description"),
+  ogImage: varchar("og_image"),
+  status: varchar("status").notNull().default("draft"), // draft, published, archived
+  publishAt: timestamp("publish_at"),
+  createdBy: varchar("created_by"),
+  updatedBy: varchar("updated_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertBlogPostSchema = createInsertSchema(blogPosts, {
+  tags: z.array(z.string()).optional(),
+}).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
+export type BlogPost = typeof blogPosts.$inferSelect;
+
+// Degrees table - CMS for degree/course information
+export const degrees = pgTable("degrees", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  slug: varchar("slug").notNull().unique(),
+  universityId: integer("university_id")
+    .references(() => universityProfiles.id, { onDelete: "cascade" }),
+  name: varchar("name").notNull(),
+  branch: varchar("branch"), // Engineering, Health, Business, etc.
+  modality: varchar("modality"), // presencial, online, mixta
+  campus: varchar("campus"),
+  duration: varchar("duration"), // e.g., "4 años"
+  ects: integer("ects"),
+  language: varchar("language"),
+  pricePerCredit: varchar("price_per_credit"),
+  requirements: text("requirements"),
+  spots: integer("spots"),
+  outcomes: text("outcomes"), // Salidas profesionales
+  syllabusUrl: varchar("syllabus_url"),
+  description: text("description"),
+  accreditations: text("accreditations").array(),
+  images: text("images").array(),
+  tags: text("tags").array(),
+  seoTitle: varchar("seo_title"),
+  seoDescription: text("seo_description"),
+  ogImage: varchar("og_image"),
+  status: varchar("status").notNull().default("draft"),
+  publishAt: timestamp("publish_at"),
+  createdBy: varchar("created_by"),
+  updatedBy: varchar("updated_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertDegreeSchema = createInsertSchema(degrees, {
+  accreditations: z.array(z.string()).optional(),
+  images: z.array(z.string()).optional(),
+  tags: z.array(z.string()).optional(),
+}).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertDegree = z.infer<typeof insertDegreeSchema>;
+export type Degree = typeof degrees.$inferSelect;
+
+// Content pages table - CMS for static pages (About, Methodology, etc.)
+export const contentPages = pgTable("content_pages", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  slug: varchar("slug").notNull().unique(),
+  title: varchar("title").notNull(),
+  subtitle: varchar("subtitle"),
+  bodyMdx: text("body_mdx").notNull(),
+  heroImage: varchar("hero_image"),
+  ctaText: varchar("cta_text"),
+  ctaLink: varchar("cta_link"),
+  seoTitle: varchar("seo_title"),
+  seoDescription: text("seo_description"),
+  ogImage: varchar("og_image"),
+  status: varchar("status").notNull().default("draft"),
+  publishAt: timestamp("publish_at"),
+  createdBy: varchar("created_by"),
+  updatedBy: varchar("updated_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertContentPageSchema = createInsertSchema(contentPages).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertContentPage = z.infer<typeof insertContentPageSchema>;
+export type ContentPage = typeof contentPages.$inferSelect;
+
+// Media assets table - CMS media library
+export const mediaAssets = pgTable("media_assets", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  path: varchar("path").notNull(),
+  alt: varchar("alt"),
+  width: integer("width"),
+  height: integer("height"),
+  size: integer("size"), // File size in bytes
+  variants: jsonb("variants"), // Thumbnails, etc.
+  tags: text("tags").array(),
+  folder: varchar("folder"),
+  createdBy: varchar("created_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertMediaAssetSchema = createInsertSchema(mediaAssets, {
+  variants: z.any().optional(),
+  tags: z.array(z.string()).optional(),
+}).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertMediaAsset = z.infer<typeof insertMediaAssetSchema>;
+export type MediaAsset = typeof mediaAssets.$inferSelect;
+
+// Audit log table - tracks all admin actions for security and version control
+export const auditLog = pgTable("audit_log", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  resourceType: varchar("resource_type").notNull(), // university, degree, blog_post, etc.
+  resourceId: varchar("resource_id").notNull(),
+  action: varchar("action").notNull(), // create, update, publish, archive, delete
+  diffs: jsonb("diffs"), // Changes made (old vs new values)
+  actor: varchar("actor").notNull(), // Admin username/ID who made the change
+  timestamp: timestamp("timestamp").defaultNow(),
+});
+
+export const insertAuditLogSchema = createInsertSchema(auditLog, {
+  diffs: z.any().optional(),
+}).omit({
+  id: true,
+  timestamp: true,
+});
+
+export type InsertAuditLog = z.infer<typeof insertAuditLogSchema>;
+export type AuditLog = typeof auditLog.$inferSelect;

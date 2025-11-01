@@ -1,84 +1,28 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { UniversityCard } from "@/components/UniversityCard";
 import { FiltersBar } from "@/components/FiltersBar";
-import modernCampus from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
-import historicCampus from "@assets/generated_images/Historic_university_building_facade_2d6aa889.png";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
 export default function Universities() {
   const [filters, setFilters] = useState<string[]>([]);
 
-  const universities = [
-    {
-      id: "1",
-      name: "Universidad Complutense de Madrid",
-      slug: "complutense-madrid",
-      type: "pública" as const,
-      city: "Madrid",
-      imageUrl: modernCampus,
-      estimatedPrice: "1.500€/año",
-      gradeRequirement: "8.5",
-      modalities: ["Presencial", "Semipresencial"],
-      languages: ["Español", "Inglés"],
-    },
-    {
-      id: "2",
-      name: "Universidad de Barcelona",
-      slug: "barcelona",
-      type: "pública" as const,
-      city: "Barcelona",
-      imageUrl: historicCampus,
-      estimatedPrice: "1.800€/año",
-      gradeRequirement: "8.8",
-      modalities: ["Presencial"],
-      languages: ["Español", "Catalán", "Inglés"],
-    },
-    {
-      id: "3",
-      name: "Universidad Carlos III de Madrid",
-      slug: "carlos-iii",
-      type: "pública" as const,
-      city: "Madrid",
-      estimatedPrice: "1.600€/año",
-      gradeRequirement: "9.0",
-      modalities: ["Presencial"],
-      languages: ["Español", "Inglés"],
-    },
-    {
-      id: "4",
-      name: "Universidad Politécnica de Valencia",
-      slug: "upv",
-      type: "pública" as const,
-      city: "Valencia",
-      estimatedPrice: "1.400€/año",
-      gradeRequirement: "8.2",
-      modalities: ["Presencial", "Semipresencial"],
-      languages: ["Español", "Valenciano"],
-    },
-    {
-      id: "5",
-      name: "IE University",
-      slug: "ie-university",
-      type: "privada" as const,
-      city: "Madrid",
-      estimatedPrice: "25.000€/año",
-      gradeRequirement: "8.0",
-      modalities: ["Presencial", "Online"],
-      languages: ["Inglés", "Español"],
-    },
-    {
-      id: "6",
-      name: "Universidad de Salamanca",
-      slug: "salamanca",
-      type: "pública" as const,
-      city: "Salamanca",
-      estimatedPrice: "1.300€/año",
-      gradeRequirement: "7.5",
-      modalities: ["Presencial"],
-      languages: ["Español"],
-    },
-  ];
+  const { data: universities = [], isLoading } = useQuery({
+    queryKey: ['/api/universities'],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando universidades...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background py-12">
@@ -117,7 +61,7 @@ export default function Universities() {
         {universities.length === 0 && (
           <div className="text-center py-16">
             <p className="text-xl text-muted-foreground mb-4">
-              No se encontraron universidades con estos filtros
+              No hay universidades publicadas aún
             </p>
             <Button variant="outline" onClick={() => setFilters([])} data-testid="button-clear-filters">
               Limpiar filtros

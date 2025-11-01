@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { DegreeCard } from "@/components/DegreeCard";
 import { FiltersBar } from "@/components/FiltersBar";
 import { Link } from "wouter";
@@ -7,74 +8,21 @@ import { Button } from "@/components/ui/button";
 export default function Degrees() {
   const [filters, setFilters] = useState<string[]>([]);
 
-  const degrees = [
-    {
-      id: "1",
-      name: "Grado en Ingeniería Informática",
-      slug: "ingenieria-informatica-ucm",
-      university: "Universidad Complutense de Madrid",
-      universitySlug: "complutense-madrid",
-      category: "Ingeniería y Tecnología",
-      duration: "4 años",
-      estimatedPrice: "1.500€/año",
-      gradeRequirement: "9.2",
-    },
-    {
-      id: "2",
-      name: "Grado en Administración y Dirección de Empresas",
-      slug: "ade-ub",
-      university: "Universidad de Barcelona",
-      universitySlug: "barcelona",
-      category: "Ciencias Sociales y Jurídicas",
-      duration: "4 años",
-      estimatedPrice: "1.800€/año",
-      gradeRequirement: "8.5",
-    },
-    {
-      id: "3",
-      name: "Grado en Medicina",
-      slug: "medicina-ucm",
-      university: "Universidad Complutense de Madrid",
-      universitySlug: "complutense-madrid",
-      category: "Ciencias de la Salud",
-      duration: "6 años",
-      estimatedPrice: "2.000€/año",
-      gradeRequirement: "12.5",
-    },
-    {
-      id: "4",
-      name: "Grado en Diseño Gráfico",
-      slug: "diseno-grafico-upv",
-      university: "Universidad Politécnica de Valencia",
-      universitySlug: "upv",
-      category: "Arte y Diseño",
-      duration: "4 años",
-      estimatedPrice: "1.400€/año",
-      gradeRequirement: "7.8",
-    },
-    {
-      id: "5",
-      name: "Grado en Derecho",
-      slug: "derecho-uc3m",
-      university: "Universidad Carlos III de Madrid",
-      universitySlug: "carlos-iii",
-      category: "Ciencias Sociales y Jurídicas",
-      duration: "4 años",
-      estimatedPrice: "1.600€/año",
-      gradeRequirement: "10.0",
-    },
-    {
-      id: "6",
-      name: "Grado en Psicología",
-      slug: "psicologia-usal",
-      university: "Universidad de Salamanca",
-      universitySlug: "salamanca",
-      category: "Ciencias de la Salud",
-      duration: "4 años",
-      estimatedPrice: "1.300€/año",
-      gradeRequirement: "8.9",
-    },
-  ];
+  const { data: degrees = [], isLoading } = useQuery({
+    queryKey: ['/api/degrees'],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando grados...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background py-12">
@@ -113,7 +61,7 @@ export default function Degrees() {
         {degrees.length === 0 && (
           <div className="text-center py-16">
             <p className="text-xl text-muted-foreground mb-4">
-              No se encontraron grados con estos filtros
+              No hay grados publicados aún
             </p>
             <Button variant="outline" onClick={() => setFilters([])} data-testid="button-clear-filters">
               Limpiar filtros

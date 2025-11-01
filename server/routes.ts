@@ -10,6 +10,10 @@ import {
   insertMessageSchema,
   insertNotificationSchema,
   insertUniversityMemberSchema,
+  insertBlogPostSchema,
+  insertDegreeSchema,
+  insertContentPageSchema,
+  insertUniversityProfileSchema,
 } from "@shared/schema";
 import { requireAuth, requireStudent, requireUniversityMember, requireAdmin } from "./middleware/roleAuth";
 import argon2 from "argon2";
@@ -1091,6 +1095,664 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Error sending message:", error);
       res.status(400).json({ message: error.message || "Failed to send message" });
+    }
+  });
+
+  // ============ ADMIN CMS ENDPOINTS ============
+
+  // -------- BLOG POSTS (ADMIN) --------
+
+  // List blog posts (admin)
+  app.get("/api/admin/blog-posts", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { status, category, search, limit, offset } = req.query;
+      
+      const filters: any = {};
+      if (status) filters.status = status as string;
+      if (category) filters.category = category as string;
+      if (search) filters.search = search as string;
+      if (limit) filters.limit = parseInt(limit as string);
+      if (offset) filters.offset = parseInt(offset as string);
+
+      const posts = await storage.getBlogPosts(filters);
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching blog posts:", error);
+      res.status(500).json({ message: "Failed to fetch blog posts" });
+    }
+  });
+
+  // Create blog post (admin)
+  app.post("/api/admin/blog-posts", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const user = req.user;
+      const validation = insertBlogPostSchema.safeParse({
+        ...req.body,
+        createdBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const post = await storage.createBlogPost(validation.data);
+      res.status(201).json(post);
+    } catch (error: any) {
+      console.error("Error creating blog post:", error);
+      res.status(400).json({ message: error.message || "Failed to create blog post" });
+    }
+  });
+
+  // Get one blog post by ID (admin)
+  app.get("/api/admin/blog-posts/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid blog post ID" });
+      }
+
+      const post = await storage.getBlogPost(id);
+      
+      if (!post) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+
+      res.json(post);
+    } catch (error) {
+      console.error("Error fetching blog post:", error);
+      res.status(500).json({ message: "Failed to fetch blog post" });
+    }
+  });
+
+  // Update blog post (admin)
+  app.patch("/api/admin/blog-posts/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid blog post ID" });
+      }
+
+      const validation = insertBlogPostSchema.partial().safeParse({
+        ...req.body,
+        updatedBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const post = await storage.updateBlogPost(id, validation.data);
+      
+      if (!post) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+
+      res.json(post);
+    } catch (error: any) {
+      console.error("Error updating blog post:", error);
+      res.status(400).json({ message: error.message || "Failed to update blog post" });
+    }
+  });
+
+  // Soft delete blog post (admin)
+  app.delete("/api/admin/blog-posts/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid blog post ID" });
+      }
+
+      // Soft delete by changing status to archived
+      const post = await storage.updateBlogPost(id, { 
+        status: "archived",
+        updatedBy: user.username,
+      });
+      
+      if (!post) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+
+      res.json({ message: "Blog post archived successfully" });
+    } catch (error) {
+      console.error("Error archiving blog post:", error);
+      res.status(500).json({ message: "Failed to archive blog post" });
+    }
+  });
+
+  // -------- DEGREES (ADMIN) --------
+
+  // List degrees (admin)
+  app.get("/api/admin/degrees", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { status, universityId, modality, branch, search, limit, offset } = req.query;
+      
+      const filters: any = {};
+      if (status) filters.status = status as string;
+      if (universityId) filters.universityId = parseInt(universityId as string);
+      if (modality) filters.modality = modality as string;
+      if (branch) filters.branch = branch as string;
+      if (search) filters.search = search as string;
+      if (limit) filters.limit = parseInt(limit as string);
+      if (offset) filters.offset = parseInt(offset as string);
+
+      const degrees = await storage.getDegrees(filters);
+      res.json(degrees);
+    } catch (error) {
+      console.error("Error fetching degrees:", error);
+      res.status(500).json({ message: "Failed to fetch degrees" });
+    }
+  });
+
+  // Create degree (admin)
+  app.post("/api/admin/degrees", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const user = req.user;
+      const validation = insertDegreeSchema.safeParse({
+        ...req.body,
+        createdBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const degree = await storage.createDegree(validation.data);
+      res.status(201).json(degree);
+    } catch (error: any) {
+      console.error("Error creating degree:", error);
+      res.status(400).json({ message: error.message || "Failed to create degree" });
+    }
+  });
+
+  // Get one degree by ID (admin)
+  app.get("/api/admin/degrees/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid degree ID" });
+      }
+
+      const degree = await storage.getDegree(id);
+      
+      if (!degree) {
+        return res.status(404).json({ message: "Degree not found" });
+      }
+
+      res.json(degree);
+    } catch (error) {
+      console.error("Error fetching degree:", error);
+      res.status(500).json({ message: "Failed to fetch degree" });
+    }
+  });
+
+  // Update degree (admin)
+  app.patch("/api/admin/degrees/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid degree ID" });
+      }
+
+      const validation = insertDegreeSchema.partial().safeParse({
+        ...req.body,
+        updatedBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const degree = await storage.updateDegree(id, validation.data);
+      
+      if (!degree) {
+        return res.status(404).json({ message: "Degree not found" });
+      }
+
+      res.json(degree);
+    } catch (error: any) {
+      console.error("Error updating degree:", error);
+      res.status(400).json({ message: error.message || "Failed to update degree" });
+    }
+  });
+
+  // Soft delete degree (admin)
+  app.delete("/api/admin/degrees/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid degree ID" });
+      }
+
+      // Soft delete by changing status to archived
+      const degree = await storage.updateDegree(id, { 
+        status: "archived",
+        updatedBy: user.username,
+      });
+      
+      if (!degree) {
+        return res.status(404).json({ message: "Degree not found" });
+      }
+
+      res.json({ message: "Degree archived successfully" });
+    } catch (error) {
+      console.error("Error archiving degree:", error);
+      res.status(500).json({ message: "Failed to archive degree" });
+    }
+  });
+
+  // -------- CONTENT PAGES (ADMIN) --------
+
+  // List content pages (admin)
+  app.get("/api/admin/content-pages", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { status, search } = req.query;
+      
+      const filters: any = {};
+      if (status) filters.status = status as string;
+      if (search) filters.search = search as string;
+
+      const pages = await storage.getContentPages(filters);
+      res.json(pages);
+    } catch (error) {
+      console.error("Error fetching content pages:", error);
+      res.status(500).json({ message: "Failed to fetch content pages" });
+    }
+  });
+
+  // Create content page (admin)
+  app.post("/api/admin/content-pages", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const user = req.user;
+      const validation = insertContentPageSchema.safeParse({
+        ...req.body,
+        createdBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const page = await storage.createContentPage(validation.data);
+      res.status(201).json(page);
+    } catch (error: any) {
+      console.error("Error creating content page:", error);
+      res.status(400).json({ message: error.message || "Failed to create content page" });
+    }
+  });
+
+  // Get one content page by ID (admin)
+  app.get("/api/admin/content-pages/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid content page ID" });
+      }
+
+      const page = await storage.getContentPage(id);
+      
+      if (!page) {
+        return res.status(404).json({ message: "Content page not found" });
+      }
+
+      res.json(page);
+    } catch (error) {
+      console.error("Error fetching content page:", error);
+      res.status(500).json({ message: "Failed to fetch content page" });
+    }
+  });
+
+  // Update content page (admin)
+  app.patch("/api/admin/content-pages/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid content page ID" });
+      }
+
+      const validation = insertContentPageSchema.partial().safeParse({
+        ...req.body,
+        updatedBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const page = await storage.updateContentPage(id, validation.data);
+      
+      if (!page) {
+        return res.status(404).json({ message: "Content page not found" });
+      }
+
+      res.json(page);
+    } catch (error: any) {
+      console.error("Error updating content page:", error);
+      res.status(400).json({ message: error.message || "Failed to update content page" });
+    }
+  });
+
+  // Soft delete content page (admin)
+  app.delete("/api/admin/content-pages/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid content page ID" });
+      }
+
+      // Soft delete by changing status to archived
+      const page = await storage.updateContentPage(id, { 
+        status: "archived",
+        updatedBy: user.username,
+      });
+      
+      if (!page) {
+        return res.status(404).json({ message: "Content page not found" });
+      }
+
+      res.json({ message: "Content page archived successfully" });
+    } catch (error) {
+      console.error("Error archiving content page:", error);
+      res.status(500).json({ message: "Failed to archive content page" });
+    }
+  });
+
+  // -------- UNIVERSITIES (ADMIN) --------
+
+  // List universities (admin)
+  app.get("/api/admin/universities", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { status, type, search, limit, offset } = req.query;
+      
+      const filters: any = {};
+      if (status) filters.status = status as string;
+      if (type) filters.type = type as string;
+      if (search) filters.search = search as string;
+      if (limit) filters.limit = parseInt(limit as string);
+      if (offset) filters.offset = parseInt(offset as string);
+
+      const universities = await storage.getUniversities(filters);
+      res.json(universities);
+    } catch (error) {
+      console.error("Error fetching universities:", error);
+      res.status(500).json({ message: "Failed to fetch universities" });
+    }
+  });
+
+  // Create university (admin)
+  app.post("/api/admin/universities", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const user = req.user;
+      const validation = insertUniversityProfileSchema.safeParse({
+        ...req.body,
+        createdBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const university = await storage.createUniversity(validation.data);
+      res.status(201).json(university);
+    } catch (error: any) {
+      console.error("Error creating university:", error);
+      res.status(400).json({ message: error.message || "Failed to create university" });
+    }
+  });
+
+  // Get one university by ID (admin)
+  app.get("/api/admin/universities/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid university ID" });
+      }
+
+      const university = await storage.getUniversity(id);
+      
+      if (!university) {
+        return res.status(404).json({ message: "University not found" });
+      }
+
+      res.json(university);
+    } catch (error) {
+      console.error("Error fetching university:", error);
+      res.status(500).json({ message: "Failed to fetch university" });
+    }
+  });
+
+  // Update university (admin)
+  app.patch("/api/admin/universities/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid university ID" });
+      }
+
+      const validation = insertUniversityProfileSchema.partial().safeParse({
+        ...req.body,
+        updatedBy: user.username,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          errors: validation.error.errors 
+        });
+      }
+
+      const university = await storage.updateUniversity(id, validation.data);
+      
+      if (!university) {
+        return res.status(404).json({ message: "University not found" });
+      }
+
+      res.json(university);
+    } catch (error: any) {
+      console.error("Error updating university:", error);
+      res.status(400).json({ message: error.message || "Failed to update university" });
+    }
+  });
+
+  // Soft delete university (admin)
+  app.delete("/api/admin/universities/:id", requireAdmin, async (req: any, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const user = req.user;
+      
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid university ID" });
+      }
+
+      // Soft delete by changing status to archived
+      const university = await storage.updateUniversity(id, { 
+        status: "archived",
+        updatedBy: user.username,
+      });
+      
+      if (!university) {
+        return res.status(404).json({ message: "University not found" });
+      }
+
+      res.json({ message: "University archived successfully" });
+    } catch (error) {
+      console.error("Error archiving university:", error);
+      res.status(500).json({ message: "Failed to archive university" });
+    }
+  });
+
+  // ============ PUBLIC CMS ENDPOINTS (READ-ONLY, PUBLISHED CONTENT) ============
+
+  // -------- UNIVERSITIES (PUBLIC) --------
+
+  // List published universities (public)
+  app.get("/api/universities", async (req: Request, res: Response) => {
+    try {
+      const { type, search, limit, offset } = req.query;
+      
+      const filters: any = { status: "published" };
+      if (type) filters.type = type as string;
+      if (search) filters.search = search as string;
+      if (limit) filters.limit = parseInt(limit as string);
+      if (offset) filters.offset = parseInt(offset as string);
+
+      const universities = await storage.getUniversities(filters);
+      res.json(universities);
+    } catch (error) {
+      console.error("Error fetching published universities:", error);
+      res.status(500).json({ message: "Failed to fetch universities" });
+    }
+  });
+
+  // Get one published university by slug (public)
+  app.get("/api/universities/:slug", async (req: Request, res: Response) => {
+    try {
+      const { slug } = req.params;
+      const university = await storage.getUniversityBySlug(slug);
+      
+      if (!university || university.status !== "published") {
+        return res.status(404).json({ message: "University not found" });
+      }
+
+      res.json(university);
+    } catch (error) {
+      console.error("Error fetching university:", error);
+      res.status(500).json({ message: "Failed to fetch university" });
+    }
+  });
+
+  // -------- DEGREES (PUBLIC) --------
+
+  // List published degrees (public)
+  app.get("/api/degrees", async (req: Request, res: Response) => {
+    try {
+      const { universityId, modality, branch, search, limit, offset } = req.query;
+      
+      const filters: any = { status: "published" };
+      if (universityId) filters.universityId = parseInt(universityId as string);
+      if (modality) filters.modality = modality as string;
+      if (branch) filters.branch = branch as string;
+      if (search) filters.search = search as string;
+      if (limit) filters.limit = parseInt(limit as string);
+      if (offset) filters.offset = parseInt(offset as string);
+
+      const degrees = await storage.getDegrees(filters);
+      res.json(degrees);
+    } catch (error) {
+      console.error("Error fetching published degrees:", error);
+      res.status(500).json({ message: "Failed to fetch degrees" });
+    }
+  });
+
+  // Get one published degree by slug (public)
+  app.get("/api/degrees/:slug", async (req: Request, res: Response) => {
+    try {
+      const { slug } = req.params;
+      const degree = await storage.getDegreeBySlug(slug);
+      
+      if (!degree || degree.status !== "published") {
+        return res.status(404).json({ message: "Degree not found" });
+      }
+
+      res.json(degree);
+    } catch (error) {
+      console.error("Error fetching degree:", error);
+      res.status(500).json({ message: "Failed to fetch degree" });
+    }
+  });
+
+  // -------- BLOG POSTS (PUBLIC) --------
+
+  // List published blog posts (public)
+  app.get("/api/blog-posts", async (req: Request, res: Response) => {
+    try {
+      const { category, search, limit, offset } = req.query;
+      
+      const filters: any = { status: "published" };
+      if (category) filters.category = category as string;
+      if (search) filters.search = search as string;
+      if (limit) filters.limit = parseInt(limit as string);
+      if (offset) filters.offset = parseInt(offset as string);
+
+      const posts = await storage.getBlogPosts(filters);
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching published blog posts:", error);
+      res.status(500).json({ message: "Failed to fetch blog posts" });
+    }
+  });
+
+  // Get one published blog post by slug (public)
+  app.get("/api/blog-posts/:slug", async (req: Request, res: Response) => {
+    try {
+      const { slug } = req.params;
+      const post = await storage.getBlogPostBySlug(slug);
+      
+      if (!post || post.status !== "published") {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+
+      res.json(post);
+    } catch (error) {
+      console.error("Error fetching blog post:", error);
+      res.status(500).json({ message: "Failed to fetch blog post" });
+    }
+  });
+
+  // -------- CONTENT PAGES (PUBLIC) --------
+
+  // Get one published content page by slug (public)
+  app.get("/api/content-pages/:slug", async (req: Request, res: Response) => {
+    try {
+      const { slug } = req.params;
+      const page = await storage.getContentPageBySlug(slug);
+      
+      if (!page || page.status !== "published") {
+        return res.status(404).json({ message: "Content page not found" });
+      }
+
+      res.json(page);
+    } catch (error) {
+      console.error("Error fetching content page:", error);
+      res.status(500).json({ message: "Failed to fetch content page" });
     }
   });
 

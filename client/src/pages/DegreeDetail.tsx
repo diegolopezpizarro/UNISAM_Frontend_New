@@ -1,4 +1,5 @@
 import { useRoute, Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -6,38 +7,43 @@ import { Clock, Euro, GraduationCap, Building2, BookOpen } from "lucide-react";
 
 export default function DegreeDetail() {
   const [, params] = useRoute("/grado/:slug");
+  
+  const slug = params?.slug || "";
+  const { data: degree, isLoading } = useQuery({
+    queryKey: [`/api/degrees/${slug}`],
+  });
 
-  const degree = {
-    name: "Grado en Ingeniería Informática",
-    university: "Universidad Complutense de Madrid",
-    universitySlug: "complutense-madrid",
-    category: "Ingeniería y Tecnología",
-    duration: "4 años",
-    estimatedPrice: "1.500€/año",
-    gradeRequirement: "9.2",
-    description: "El Grado en Ingeniería Informática proporciona una formación sólida en fundamentos teóricos y prácticos de la informática. Los estudiantes adquieren competencias en desarrollo de software, sistemas, redes, inteligencia artificial y ciberseguridad.",
-    competencies: [
-      "Desarrollo de software y aplicaciones",
-      "Gestión de bases de datos",
-      "Administración de redes y sistemas",
-      "Inteligencia artificial y machine learning",
-      "Ciberseguridad y protección de datos",
-      "Desarrollo web y móvil",
-    ],
-    careerOpportunities: [
-      "Desarrollador de software",
-      "Ingeniero de sistemas",
-      "Analista de datos",
-      "Consultor IT",
-      "Especialista en ciberseguridad",
-      "Arquitecto de software",
-    ],
-    admission: {
-      requirements: "Bachillerato en Ciencias y Tecnología o equivalente",
-      exams: "Selectividad (EvAU) con ponderación en Matemáticas y Física",
-      deadline: "Julio 2024",
-    },
-  };
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando grado...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!degree) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="p-8 text-center">
+            <h1 className="text-2xl font-bold mb-2">Grado no encontrado</h1>
+            <p className="text-muted-foreground mb-6">
+              No pudimos encontrar información sobre este grado
+            </p>
+            <Button asChild>
+              <Link href="/grados">
+                <span className="cursor-pointer">Ver todos los grados</span>
+              </Link>
+            </Button>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">

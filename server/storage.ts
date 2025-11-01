@@ -13,6 +13,9 @@ import {
   messages,
   messageReads,
   notifications,
+  blogPosts,
+  degrees,
+  contentPages,
   type User,
   type UpsertUser,
   type TestResult,
@@ -39,9 +42,15 @@ import {
   type InsertMessageRead,
   type Notification,
   type InsertNotification,
+  type BlogPost,
+  type InsertBlogPost,
+  type Degree,
+  type InsertDegree,
+  type ContentPage,
+  type InsertContentPage,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, or, sql } from "drizzle-orm";
+import { eq, and, desc, or, sql, ilike } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (REQUIRED for Replit Auth)
@@ -111,6 +120,38 @@ export interface IStorage {
   getUserNotifications(userId: string): Promise<Notification[]>;
   markNotificationAsRead(id: number, userId: string): Promise<void>;
   getUnreadNotificationCount(userId: string): Promise<number>;
+
+  // Blog posts operations
+  createBlogPost(data: InsertBlogPost): Promise<BlogPost>;
+  updateBlogPost(id: number, data: Partial<InsertBlogPost>): Promise<BlogPost | null>;
+  getBlogPost(id: number): Promise<BlogPost | null>;
+  getBlogPostBySlug(slug: string): Promise<BlogPost | null>;
+  getBlogPosts(filters?: { status?: string; category?: string; search?: string; limit?: number; offset?: number }): Promise<BlogPost[]>;
+  deleteBlogPost(id: number): Promise<void>;
+
+  // Degrees operations
+  createDegree(data: InsertDegree): Promise<Degree>;
+  updateDegree(id: number, data: Partial<InsertDegree>): Promise<Degree | null>;
+  getDegree(id: number): Promise<Degree | null>;
+  getDegreeBySlug(slug: string): Promise<Degree | null>;
+  getDegrees(filters?: { status?: string; universityId?: number; modality?: string; branch?: string; search?: string; limit?: number; offset?: number }): Promise<Degree[]>;
+  deleteDegree(id: number): Promise<void>;
+
+  // Content pages operations
+  createContentPage(data: InsertContentPage): Promise<ContentPage>;
+  updateContentPage(id: number, data: Partial<InsertContentPage>): Promise<ContentPage | null>;
+  getContentPage(id: number): Promise<ContentPage | null>;
+  getContentPageBySlug(slug: string): Promise<ContentPage | null>;
+  getContentPages(filters?: { status?: string; search?: string }): Promise<ContentPage[]>;
+  deleteContentPage(id: number): Promise<void>;
+
+  // Universities operations (CMS extended)
+  createUniversity(data: InsertUniversityProfile): Promise<UniversityProfile>;
+  updateUniversity(id: number, data: Partial<InsertUniversityProfile>): Promise<UniversityProfile | null>;
+  getUniversity(id: number): Promise<UniversityProfile | null>;
+  getUniversityBySlug(slug: string): Promise<UniversityProfile | null>;
+  getUniversities(filters?: { status?: string; type?: string; search?: string; limit?: number; offset?: number }): Promise<UniversityProfile[]>;
+  deleteUniversity(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -498,6 +539,349 @@ export class DatabaseStorage implements IStorage {
       );
 
     return result[0]?.count || 0;
+  }
+
+  // Blog posts operations
+  async createBlogPost(data: InsertBlogPost): Promise<BlogPost> {
+    const [post] = await db
+      .insert(blogPosts)
+      .values(data)
+      .returning();
+    return post;
+  }
+
+  async updateBlogPost(id: number, data: Partial<InsertBlogPost>): Promise<BlogPost | null> {
+    const [post] = await db
+      .update(blogPosts)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(blogPosts.id, id))
+      .returning();
+    return post || null;
+  }
+
+  async getBlogPost(id: number): Promise<BlogPost | null> {
+    const [post] = await db
+      .select()
+      .from(blogPosts)
+      .where(eq(blogPosts.id, id));
+    return post || null;
+  }
+
+  async getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+    const [post] = await db
+      .select()
+      .from(blogPosts)
+      .where(eq(blogPosts.slug, slug));
+    return post || null;
+  }
+
+  async getBlogPosts(filters?: { 
+    status?: string; 
+    category?: string; 
+    search?: string; 
+    limit?: number; 
+    offset?: number 
+  }): Promise<BlogPost[]> {
+    const conditions = [];
+
+    if (filters?.status) {
+      conditions.push(eq(blogPosts.status, filters.status));
+    }
+
+    if (filters?.category) {
+      conditions.push(eq(blogPosts.category, filters.category));
+    }
+
+    if (filters?.search) {
+      conditions.push(
+        or(
+          ilike(blogPosts.title, `%${filters.search}%`),
+          ilike(blogPosts.summary, `%${filters.search}%`),
+          ilike(blogPosts.body, `%${filters.search}%`)
+        )
+      );
+    }
+
+    let query = db.select().from(blogPosts);
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    query = query.orderBy(desc(blogPosts.createdAt)) as any;
+
+    if (filters?.limit) {
+      query = query.limit(filters.limit) as any;
+    }
+
+    if (filters?.offset) {
+      query = query.offset(filters.offset) as any;
+    }
+
+    return await query;
+  }
+
+  async deleteBlogPost(id: number): Promise<void> {
+    await db
+      .update(blogPosts)
+      .set({ status: 'archived', updatedAt: new Date() })
+      .where(eq(blogPosts.id, id));
+  }
+
+  // Degrees operations
+  async createDegree(data: InsertDegree): Promise<Degree> {
+    const [degree] = await db
+      .insert(degrees)
+      .values(data)
+      .returning();
+    return degree;
+  }
+
+  async updateDegree(id: number, data: Partial<InsertDegree>): Promise<Degree | null> {
+    const [degree] = await db
+      .update(degrees)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(degrees.id, id))
+      .returning();
+    return degree || null;
+  }
+
+  async getDegree(id: number): Promise<Degree | null> {
+    const [degree] = await db
+      .select()
+      .from(degrees)
+      .where(eq(degrees.id, id));
+    return degree || null;
+  }
+
+  async getDegreeBySlug(slug: string): Promise<Degree | null> {
+    const [degree] = await db
+      .select()
+      .from(degrees)
+      .where(eq(degrees.slug, slug));
+    return degree || null;
+  }
+
+  async getDegrees(filters?: { 
+    status?: string; 
+    universityId?: number; 
+    modality?: string; 
+    branch?: string; 
+    search?: string; 
+    limit?: number; 
+    offset?: number 
+  }): Promise<Degree[]> {
+    const conditions = [];
+
+    if (filters?.status) {
+      conditions.push(eq(degrees.status, filters.status));
+    }
+
+    if (filters?.universityId) {
+      conditions.push(eq(degrees.universityId, filters.universityId));
+    }
+
+    if (filters?.modality) {
+      conditions.push(eq(degrees.modality, filters.modality));
+    }
+
+    if (filters?.branch) {
+      conditions.push(eq(degrees.branch, filters.branch));
+    }
+
+    if (filters?.search) {
+      conditions.push(
+        or(
+          ilike(degrees.name, `%${filters.search}%`),
+          ilike(degrees.description, `%${filters.search}%`),
+          ilike(degrees.outcomes, `%${filters.search}%`)
+        )
+      );
+    }
+
+    let query = db.select().from(degrees);
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    query = query.orderBy(desc(degrees.createdAt)) as any;
+
+    if (filters?.limit) {
+      query = query.limit(filters.limit) as any;
+    }
+
+    if (filters?.offset) {
+      query = query.offset(filters.offset) as any;
+    }
+
+    return await query;
+  }
+
+  async deleteDegree(id: number): Promise<void> {
+    await db
+      .update(degrees)
+      .set({ status: 'archived', updatedAt: new Date() })
+      .where(eq(degrees.id, id));
+  }
+
+  // Content pages operations
+  async createContentPage(data: InsertContentPage): Promise<ContentPage> {
+    const [page] = await db
+      .insert(contentPages)
+      .values(data)
+      .returning();
+    return page;
+  }
+
+  async updateContentPage(id: number, data: Partial<InsertContentPage>): Promise<ContentPage | null> {
+    const [page] = await db
+      .update(contentPages)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(contentPages.id, id))
+      .returning();
+    return page || null;
+  }
+
+  async getContentPage(id: number): Promise<ContentPage | null> {
+    const [page] = await db
+      .select()
+      .from(contentPages)
+      .where(eq(contentPages.id, id));
+    return page || null;
+  }
+
+  async getContentPageBySlug(slug: string): Promise<ContentPage | null> {
+    const [page] = await db
+      .select()
+      .from(contentPages)
+      .where(eq(contentPages.slug, slug));
+    return page || null;
+  }
+
+  async getContentPages(filters?: { 
+    status?: string; 
+    search?: string 
+  }): Promise<ContentPage[]> {
+    const conditions = [];
+
+    if (filters?.status) {
+      conditions.push(eq(contentPages.status, filters.status));
+    }
+
+    if (filters?.search) {
+      conditions.push(
+        or(
+          ilike(contentPages.title, `%${filters.search}%`),
+          ilike(contentPages.subtitle, `%${filters.search}%`),
+          ilike(contentPages.bodyMdx, `%${filters.search}%`)
+        )
+      );
+    }
+
+    let query = db.select().from(contentPages);
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    query = query.orderBy(desc(contentPages.createdAt)) as any;
+
+    return await query;
+  }
+
+  async deleteContentPage(id: number): Promise<void> {
+    await db
+      .update(contentPages)
+      .set({ status: 'archived', updatedAt: new Date() })
+      .where(eq(contentPages.id, id));
+  }
+
+  // Universities operations (CMS extended)
+  async createUniversity(data: InsertUniversityProfile): Promise<UniversityProfile> {
+    const [university] = await db
+      .insert(universityProfiles)
+      .values(data)
+      .returning();
+    return university;
+  }
+
+  async updateUniversity(id: number, data: Partial<InsertUniversityProfile>): Promise<UniversityProfile | null> {
+    const [university] = await db
+      .update(universityProfiles)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(universityProfiles.id, id))
+      .returning();
+    return university || null;
+  }
+
+  async getUniversity(id: number): Promise<UniversityProfile | null> {
+    const [university] = await db
+      .select()
+      .from(universityProfiles)
+      .where(eq(universityProfiles.id, id));
+    return university || null;
+  }
+
+  async getUniversityBySlug(slug: string): Promise<UniversityProfile | null> {
+    const [university] = await db
+      .select()
+      .from(universityProfiles)
+      .where(eq(universityProfiles.slug, slug));
+    return university || null;
+  }
+
+  async getUniversities(filters?: { 
+    status?: string; 
+    type?: string; 
+    search?: string; 
+    limit?: number; 
+    offset?: number 
+  }): Promise<UniversityProfile[]> {
+    const conditions = [];
+
+    if (filters?.status) {
+      conditions.push(eq(universityProfiles.status, filters.status));
+    }
+
+    if (filters?.type) {
+      conditions.push(eq(universityProfiles.type, filters.type));
+    }
+
+    if (filters?.search) {
+      conditions.push(
+        or(
+          ilike(universityProfiles.name, `%${filters.search}%`),
+          ilike(universityProfiles.shortDescription, `%${filters.search}%`),
+          ilike(universityProfiles.longDescription, `%${filters.search}%`)
+        )
+      );
+    }
+
+    let query = db.select().from(universityProfiles);
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    query = query.orderBy(desc(universityProfiles.createdAt)) as any;
+
+    if (filters?.limit) {
+      query = query.limit(filters.limit) as any;
+    }
+
+    if (filters?.offset) {
+      query = query.offset(filters.offset) as any;
+    }
+
+    return await query;
+  }
+
+  async deleteUniversity(id: number): Promise<void> {
+    await db
+      .update(universityProfiles)
+      .set({ status: 'archived', updatedAt: new Date() })
+      .where(eq(universityProfiles.id, id));
   }
 }
 

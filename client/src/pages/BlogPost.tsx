@@ -1,21 +1,57 @@
 import { useRoute, Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
-import libraryImage from "@assets/generated_images/University_library_study_space_1aceafac.png";
 
 export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
 
-  const post = {
-    title: "Cómo elegir la universidad adecuada: 7 factores clave",
-    category: "Guías",
-    date: "15 Mar 2024",
+  const slug = params?.slug || "";
+  const { data: post, isLoading } = useQuery({
+    queryKey: [`/api/blog-posts/${slug}`],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando artículo...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="p-8 text-center">
+            <h1 className="text-2xl font-bold mb-2">Artículo no encontrado</h1>
+            <p className="text-muted-foreground mb-6">
+              No pudimos encontrar este artículo
+            </p>
+            <Button asChild>
+              <Link href="/blog">
+                <span className="cursor-pointer">Volver al blog</span>
+              </Link>
+            </Button>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  const tempPost = {
+    title: post.title || "Sin título",
+    category: post.category || "General",
+    date: post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('es-ES') : "",
     readTime: "5 min",
-    coverImage: libraryImage,
-    content: `
-Elegir la universidad correcta es una de las decisiones más importantes que tomarás en tu vida. No solo afectará tu formación académica, sino también tu desarrollo personal y profesional. En esta guía, te presentamos los 7 factores clave que debes considerar.
+    coverImage: post.coverImageUrl,
+    content: post.bodyMdx || `
 
 ## 1. Calidad académica y reputación
 
@@ -86,15 +122,7 @@ Utiliza herramientas como UNISAM para comparar diferentes opciones de forma obje
     `,
   };
 
-  const tableOfContents = [
-    "Calidad académica y reputación",
-    "Oferta de programas",
-    "Ubicación y entorno",
-    "Coste y financiación",
-    "Instalaciones y recursos",
-    "Oportunidades internacionales",
-    "Red de contactos y empleabilidad",
-  ];
+  const tableOfContents: string[] = [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -106,28 +134,28 @@ Utiliza herramientas como UNISAM para comparar diferentes opciones de forma obje
               Volver al blog
             </span>
           </Link>
-          <Badge className="mb-4" data-testid="badge-category">{post.category}</Badge>
+          <Badge className="mb-4" data-testid="badge-category">{tempPost.category}</Badge>
           <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-post-title">
-            {post.title}
+            {tempPost.title}
           </h1>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1" data-testid="text-post-date">
               <Calendar className="h-4 w-4" />
-              {post.date}
+              {tempPost.date}
             </span>
             <span className="flex items-center gap-1" data-testid="text-post-readtime">
               <Clock className="h-4 w-4" />
-              {post.readTime} de lectura
+              {tempPost.readTime} de lectura
             </span>
           </div>
         </div>
       </div>
 
-      {post.coverImage && (
+      {tempPost.coverImage && (
         <div className="w-full aspect-video bg-muted max-w-4xl mx-auto">
           <img
-            src={post.coverImage}
-            alt={post.title}
+            src={tempPost.coverImage}
+            alt={tempPost.title}
             className="w-full h-full object-cover"
           />
         </div>
@@ -135,26 +163,28 @@ Utiliza herramientas como UNISAM para comparar diferentes opciones de forma obje
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <aside className="lg:col-span-1">
-            <Card className="p-6 sticky top-24">
-              <h3 className="font-semibold mb-4">Contenido</h3>
-              <nav className="space-y-2">
-                {tableOfContents.map((item, index) => (
-                  <a
-                    key={index}
-                    href={`#section-${index + 1}`}
-                    className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid={`toc-item-${index}`}
-                  >
-                    {index + 1}. {item}
-                  </a>
-                ))}
-              </nav>
-            </Card>
-          </aside>
+          {tableOfContents.length > 0 && (
+            <aside className="lg:col-span-1">
+              <Card className="p-6 sticky top-24">
+                <h3 className="font-semibold mb-4">Contenido</h3>
+                <nav className="space-y-2">
+                  {tableOfContents.map((item, index) => (
+                    <a
+                      key={index}
+                      href={`#section-${index + 1}`}
+                      className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      data-testid={`toc-item-${index}`}
+                    >
+                      {index + 1}. {item}
+                    </a>
+                  ))}
+                </nav>
+              </Card>
+            </aside>
+          )}
 
-          <article className="lg:col-span-3 prose prose-lg max-w-none">
-            <div className="space-y-6" data-testid="article-content" dangerouslySetInnerHTML={{ __html: post.content.split('\n').map(line => {
+          <article className={tableOfContents.length > 0 ? "lg:col-span-3 prose prose-lg max-w-none" : "lg:col-span-4 prose prose-lg max-w-none"}>
+            <div className="space-y-6" data-testid="article-content" dangerouslySetInnerHTML={{ __html: tempPost.content.split('\n').map((line: string) => {
               if (line.startsWith('## ')) {
                 return `<h2 class="text-2xl font-bold mt-8 mb-4">${line.substring(3)}</h2>`;
               } else if (line.startsWith('- ')) {

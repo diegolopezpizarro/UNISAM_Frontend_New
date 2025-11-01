@@ -1,15 +1,52 @@
+import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Target, Users, Lightbulb, Heart } from "lucide-react";
 
 export default function About() {
+  const { data: contentPage, isLoading } = useQuery({
+    queryKey: ['/api/content-pages/sobre-unisam'],
+  });
+
   const team = [
     { name: "Ana García", role: "CEO & Co-fundadora", initials: "AG" },
     { name: "Carlos Ruiz", role: "CTO & Co-fundador", initials: "CR" },
     { name: "María López", role: "Head of Data Science", initials: "ML" },
     { name: "David Sánchez", role: "Head of Product", initials: "DS" },
   ];
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (contentPage) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-page-title">
+              {contentPage.title}
+            </h1>
+            {contentPage.subtitle && (
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                {contentPage.subtitle}
+              </p>
+            )}
+          </div>
+          <div className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: contentPage.bodyMdx || '' }} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background py-12">

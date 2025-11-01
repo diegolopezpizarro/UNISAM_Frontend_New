@@ -1,9 +1,46 @@
+import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Brain, Database, Shield, TrendingUp } from "lucide-react";
 
 export default function Methodology() {
+  const { data: contentPage, isLoading } = useQuery({
+    queryKey: ['/api/content-pages/metodologia'],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-16">
+            <p className="text-xl text-muted-foreground">Cargando...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (contentPage) {
+    return (
+      <div className="min-h-screen bg-background py-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-page-title">
+              {contentPage.title}
+            </h1>
+            {contentPage.subtitle && (
+              <p className="text-lg text-muted-foreground">
+                {contentPage.subtitle}
+              </p>
+            )}
+          </div>
+          <div className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: contentPage.bodyMdx || '' }} />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
