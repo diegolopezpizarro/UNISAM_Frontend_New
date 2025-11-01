@@ -101,6 +101,44 @@ Implemented complete authentication system using **Replit Auth Blueprint** to en
 
 ## Recent Development History
 
+### Critical Bugfix: Invalid HTML - Nested Anchor Tags (November 1, 2025)
+**Problem:** Firefox browser crashed when navigating the site, with console showing validateDOMNesting errors about `<a>` tags appearing as descendants of other `<a>` tags.
+
+**Root Cause:** Multiple pages had invalid HTML structure where `<a>` tags were nested inside Wouter's `<Link>` components. Since `<Link>` already renders as an `<a>` tag, this created nested anchors which is invalid HTML and causes browser instability:
+```jsx
+// ❌ INVALID - causes crashes
+<Link href="/path">
+  <a>Text</a>
+</Link>
+```
+
+**Affected Files (6 total):**
+1. BlogPost.tsx - Back to blog link
+2. DegreeDetail.tsx - Back link + university link (2 instances)
+3. UniversityDetail.tsx - Back link
+4. Degrees.tsx - Test CTA link in tip banner
+5. Universities.tsx - Test CTA link in tip banner
+
+**Solution Applied:**
+- Replaced all `<a>` tags inside `<Link>` with `<span>` tags
+- Added `cursor-pointer` class to maintain visual feedback
+- Preserved all existing styles and functionality
+- Conducted full codebase audit to ensure no other instances remained
+
+**Pattern Used:**
+```jsx
+// ✅ CORRECT
+<Link href="/path">
+  <span className="...styles... cursor-pointer">Text</span>
+</Link>
+```
+
+**Verification:**
+- Browser console logs: zero validateDOMNesting warnings (verified via grep)
+- E2E test: navigation flow + login works without crashes
+- Architect review: confirmed all changes complete and correct
+- Firefox stability: fully restored
+
 ### Critical Bugfix: Firefox Crash from Redirect Loop (November 1, 2025)
 **Problem:** Users reported Firefox completely crashing when clicking "Iniciar sesión" button.
 
