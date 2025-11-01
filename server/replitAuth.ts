@@ -107,8 +107,55 @@ export async function setupAuth(app: Express) {
     }
   };
 
-  passport.serializeUser((user: Express.User, cb) => cb(null, user));
-  passport.deserializeUser((user: Express.User, cb) => cb(null, user));
+  // Serialize user for session storage
+  // Handles both Replit Auth users and university members
+  passport.serializeUser((user: any, cb) => {
+    // University members have universityProfileId
+    if (user.universityProfileId) {
+      return cb(null, {
+        type: 'university',
+        id: user.id,
+        email: user.email,
+      });
+    }
+    // Replit Auth users have claims
+    return cb(null, { type: 'replit', data: user });
+  });
+
+  // Deserialize user from session
+  passport.deserializeUser(async (serialized: any, cb) => {
+    try {
+      // Replit Auth user - return as-is
+      if (serialized.type === 'replit') {
+        return cb(null, serialized.data);
+      }
+
+      // University member - fetch from database
+      if (serialized.type === 'university') {
+        const member = await storage.getUniversityMemberByEmail(serialized.email);
+        
+        if (!member) {
+          return cb(new Error('University member not found'));
+        }
+
+        const userForSession = {
+          id: member.id.toString(),
+          email: member.email,
+          firstName: member.firstName,
+          lastName: member.lastName,
+          role: member.role === "admin" ? "university_admin" : "university_agent",
+          universityProfileId: member.universityId,
+        };
+
+        return cb(null, userForSession);
+      }
+
+      // Unknown type
+      return cb(new Error('Unknown user type'));
+    } catch (error) {
+      return cb(error);
+    }
+  });
 
   app.get("/api/login", (req, res, next) => {
     ensureStrategy(req.hostname);

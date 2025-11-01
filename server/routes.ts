@@ -471,20 +471,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Hash password with argon2
       const passwordHash = await argon2.hash(password);
 
+      // MVP: Default to university ID 1 if not provided
+      // In production: Map invitation code to specific university
+      const finalUniversityId = universityId ? parseInt(universityId) : 1;
+
       const validatedData = insertUniversityMemberSchema.parse({
-        universityId: parseInt(universityId),
+        universityId: finalUniversityId,
         email,
         passwordHash,
         firstName,
         lastName,
-        role: role || "agent",
+        role: role || "admin", // Default to admin role
       });
 
       const member = await storage.createUniversityMember(validatedData);
 
-      // Don't return password hash
-      const { passwordHash: _, ...memberData } = member;
-      res.status(201).json(memberData);
+      // Auto-login after registration - create session
+      const userForSession = {
+        id: member.id.toString(),
+        email: member.email,
+        firstName: member.firstName,
+        lastName: member.lastName,
+        role: member.role === "admin" ? "university_admin" : "university_agent",
+        universityProfileId: member.universityId,
+      };
+
+      req.login(userForSession, (err) => {
+        if (err) {
+          console.error("Error creating session after registration:", err);
+          return res.status(500).json({ message: "Registration successful but session creation failed" });
+        }
+
+        // Don't return password hash
+        const { passwordHash: _, ...memberData } = member;
+        res.status(201).json({ 
+          message: "Registration successful", 
+          universityMember: memberData 
+        });
+      });
     } catch (error: any) {
       console.error("Error registering university member:", error);
       res.status(400).json({ message: error.message || "Failed to register member" });
@@ -536,6 +560,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Error logging in university member:", error);
       res.status(500).json({ message: error.message || "Failed to login" });
+    }
+  });
+
+  // Get current university session (PUBLIC - returns null if not authenticated)
+  app.get("/api/universidad/session", async (req: any, res: Response) => {
+    try {
+      // Check if user is authenticated as university member
+      if (!req.isAuthenticated() || !req.user || !req.user.universityProfileId) {
+        return res.json(null);
+      }
+
+      const user = req.user;
+      res.json({
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        universityId: user.universityProfileId,
+        role: user.role,
+      });
+    } catch (error) {
+      console.error("Error fetching university session:", error);
+      res.status(500).json({ message: "Failed to fetch session" });
     }
   });
 
