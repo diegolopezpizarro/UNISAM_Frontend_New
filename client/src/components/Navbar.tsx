@@ -1,18 +1,42 @@
 import { Link } from "wouter";
-import { Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
+import { Menu, X, ChevronDown, Moon, Sun, LogOut, User as UserIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
+import { useAuth } from "@/hooks/useAuth";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  const handleLogin = () => {
+    window.location.href = "/api/login";
+  };
+
+  const handleLogout = () => {
+    window.location.href = "/api/logout";
+  };
+
+  const getUserInitials = () => {
+    if (!user) return "U";
+    if (user.firstName && user.lastName) {
+      return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
+    }
+    if (user.email) {
+      return user.email[0].toUpperCase();
+    }
+    return "U";
+  };
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -167,11 +191,50 @@ export function Navbar() {
                 <Moon className="h-5 w-5" />
               )}
             </Button>
-            <Link href="/cuenta">
-              <Button variant="ghost" data-testid="button-nav-account">
-                Cuenta
+            
+            {isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="rounded-full" data-testid="button-user-menu">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={user?.profileImageUrl || undefined} alt={user?.email || "User"} />
+                      <AvatarFallback>{getUserInitials()}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium" data-testid="text-user-name">
+                        {user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : "Usuario"}
+                      </p>
+                      <p className="text-xs text-muted-foreground truncate" data-testid="text-user-email">
+                        {user?.email || ""}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/cuenta">
+                      <span className="flex items-center gap-2 cursor-pointer w-full" data-testid="link-account">
+                        <UserIcon className="h-4 w-4" />
+                        Mi Cuenta
+                      </span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} data-testid="button-logout">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Cerrar sesión
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button variant="ghost" onClick={handleLogin} disabled={isLoading} data-testid="button-login">
+                Iniciar sesión
               </Button>
-            </Link>
+            )}
+            
             <Link href="/test">
               <span
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
@@ -258,15 +321,40 @@ export function Navbar() {
                 Sobre
               </span>
             </Link>
-            <Link href="/cuenta">
-              <span
-                className="block py-2 text-sm font-medium cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid="link-mobile-account"
+            {isAuthenticated ? (
+              <>
+                <Link href="/cuenta">
+                  <span
+                    className="block py-2 text-sm font-medium cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="link-mobile-account"
+                  >
+                    Mi Cuenta
+                  </span>
+                </Link>
+                <button
+                  className="block py-2 text-sm font-medium text-left w-full"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleLogout();
+                  }}
+                  data-testid="button-mobile-logout"
+                >
+                  Cerrar sesión
+                </button>
+              </>
+            ) : (
+              <button
+                className="block py-2 text-sm font-medium text-left w-full"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleLogin();
+                }}
+                data-testid="button-mobile-login"
               >
-                Cuenta
-              </span>
-            </Link>
+                Iniciar sesión
+              </button>
+            )}
             <div className="pt-2">
               <Link href="/test">
                 <Button className="w-full" data-testid="button-mobile-cta">
