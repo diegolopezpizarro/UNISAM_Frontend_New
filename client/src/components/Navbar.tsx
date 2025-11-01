@@ -6,6 +6,7 @@ import { useTheme } from "./ThemeProvider";
 import { useAuth } from "@/hooks/useAuth";
 import { NotificationBell } from "@/components/NotificationBell";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AuthDialog } from "@/components/AuthDialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,6 +18,7 @@ import {
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [authDialogOpen, setAuthDialogOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const { user, isAuthenticated, isLoading } = useAuth();
 
@@ -229,8 +231,13 @@ export function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button variant="ghost" asChild disabled={isLoading} data-testid="button-login">
-                <a href="/api/login">Iniciar sesión</a>
+              <Button 
+                variant="ghost" 
+                onClick={() => setAuthDialogOpen(true)}
+                disabled={isLoading} 
+                data-testid="button-login"
+              >
+                Iniciar sesión
               </Button>
             )}
             
@@ -343,14 +350,16 @@ export function Navbar() {
                 </button>
               </>
             ) : (
-              <a
-                href="/api/login"
+              <button
                 className="block py-2 text-sm font-medium text-left w-full"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setAuthDialogOpen(true);
+                }}
                 data-testid="button-mobile-login"
               >
                 Iniciar sesión
-              </a>
+              </button>
             )}
             <div className="pt-2">
               <Link href="/test">
@@ -362,6 +371,8 @@ export function Navbar() {
           </div>
         </div>
       )}
+      
+      <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
     </nav>
   );
 }
