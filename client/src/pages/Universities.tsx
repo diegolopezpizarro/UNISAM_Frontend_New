@@ -100,9 +100,9 @@ export default function Universities() {
           <p className="text-sm text-center">
             💡 <strong>Tip:</strong> Haz el{" "}
             <Link href="/test">
-              <a className="underline font-semibold text-primary" data-testid="link-test-cta">
+              <span className="underline font-semibold text-primary cursor-pointer" data-testid="link-test-cta">
                 Test de Compatibilidad
-              </a>
+              </span>
             </Link>{" "}
             para ver tu % de match con cada universidad
           </p>
