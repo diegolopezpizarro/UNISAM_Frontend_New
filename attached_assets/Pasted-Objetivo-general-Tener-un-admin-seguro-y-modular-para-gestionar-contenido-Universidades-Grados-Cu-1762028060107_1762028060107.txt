@@ -1,0 +1,176 @@
+Objetivo general
+
+Tener un admin seguro y modular para gestionar contenido (Universidades, Grados/Cursos, Blog, Páginas estáticas como “Metodología”, “Sobre UNISAM”, etc.) y visualizar datos operativos (usuarios, conversaciones, leads), sin tocar el código del front (no alterar estructura, componentes, TS/TSX ni estilos). Todo cambio se hace por datos.
+
+Lo que necesitas
+
+Gestión de Universidades (crear, editar, eliminar perfiles completos).
+
+Gestión de Grados/Cursos (actualmente hardcodeado — crear tabla/colección en BD).
+
+Gestión de Blog (actualmente hardcodeado — crear tabla/colección en BD).
+
+Gestión de Contenido (páginas estáticas: “Sobre UNISAM”, “Metodología”, “FAQs”, “Hero/CTA”, “Footer”).
+
+Visualización de Datos (usuarios, conversaciones, leads).
+
+Plan de implementación (entregables obligatorios)
+
+Construye un panel de administración completo con estas capacidades. Los pasos mínimos:
+
+A. Base de datos y migraciones
+
+Crear tablas/colecciones faltantes: blog_posts, degrees (grados/cursos), content_pages (bloques estáticos).
+
+Revisar/normalizar universities (si existe) y relacionarla con degrees.
+
+Añadir tablas de audit_log (quién hizo qué/cuándo), media_assets (biblioteca de imágenes), y opcional tags.
+
+Claves: id (UUID), slug (único), status (draft/review/published/archived), publish_at, created_at, updated_at, created_by, updated_by.
+
+B. AdminDashboard con pestañas y CRUD completo
+Implementar /admin con sidebar y estas secciones, todas con listado + filtros + formularios CRUD + preview + versionado + programación:
+
+Universidades
+
+Campos mínimos: nombre, tipo (pública/privada), descripciones (breve/larga), campus (ciudad/provincia/lat-lon), web oficial, contacto, acreditaciones, idiomas, costes (precio_crédito/tasas), becas, imágenes, SEO (title/description/og).
+
+Grados/Cursos (relación con Universidad)
+
+Campos mínimos: nombre, rama, modalidad (presencial/online/mixta), campus, duración, ECTS, idioma, precio_crédito, requisitos, plan de estudios (URL), salidas, descripción, acreditaciones, imágenes, SEO.
+
+Blog
+
+Título, resumen, cuerpo (MDX/Markdown con whitelist), autor, categoría, tags, cover, fecha_publicación, canonical, SEO.
+
+Contenido (páginas estáticas / bloques)
+
+“Sobre UNISAM”, “Metodología”, “FAQs”, “Hero/Home Copy”, “CTA labels”, “Footer links”. Campos: título, subtítulo, cuerpo MDX/Markdown, imagen_hero, cta_text, cta_link, SEO, status.
+
+Medios (biblioteca de imágenes)
+
+Subir/gestionar imágenes con compresión, thumbnails, alt-text, carpetas/etiquetas.
+
+Datos (Insight)
+
+Visualización de usuarios, conversaciones y leads: tablas con filtros (fecha, estado, fuente), totales y métricas básicas (alta diaria, conversión a test, lead source).
+
+Usuarios & Roles (RBAC)
+
+Roles: Owner, Admin, Editor, Author, Viewer. Permisos detallados: publicar, editar, ver, importar/exportar.
+
+Historial (Auditoría)
+
+Registro de acciones (crear, editar, publicar, archivar, borrar/soft delete, restaurar), con diff entre versiones y rollback.
+
+C. APIs backend para administración
+
+Prefijo /admin/api/ (+ JWT + refresh tokens + checks de rol).
+
+Endpoints CRUD paginados con filtros por status, tag, texto, universidad_id, fechas, etc.
+
+/preview para ver drafts (token temporal, no indexado).
+
+Webhooks para invalidar caché/ISR del front al publicar (si aplica).
+
+Rate limiting y CORS apropiado.
+
+D. Desacoplar el front de datos hardcodeados
+
+Conectar el front para leer desde BD (no desde mocks/hardcode).
+
+Mantener layout/estilos/componentes intactos; solo cambia la fuente de datos.
+
+Slugs únicos + 301 automáticas si cambia slug publicado.
+
+Requisitos de UX/UI del admin
+
+Listados: búsqueda, filtros por status/idioma/universidad/modalidad, orden por fecha, acciones masivas (cambiar status/tags).
+
+Formularios: validaciones en tiempo real, ayudas/contexto por campo, autosave, toasts de éxito/error accionables.
+
+Previsualización (draft) en /preview?token=... y guardas de publicación (no publicar sin SEO mínimo ni campos críticos).
+
+Soft delete (archivado) con restauración.
+
+Atajos: guardar (Ctrl/Cmd+S), buscar global (Ctrl/Cmd+K).
+
+Accesibilidad: labels, navegación por teclado, avisos de estado.
+
+Idiomas: base ES con estructura preparada para EN (campos anidados por locale y estado por idioma).
+
+Seguridad (obligatoria)
+
+/admin con login (JWT + refresh), sesiones 12h, cierre manual, 2FA opcional.
+
+RBAC estricto: nadie puede subir JS/TS/TSX ni editar archivos del repo. Solo contenido.
+
+Sanitizar MDX/Markdown (lista blanca), CSP estricta, limitar iframes.
+
+Rate limiting, logging de intentos fallidos, backups diarios.
+
+Esquemas (definición funcional — sin código)
+
+universities: id, slug, nombre, tipo, descripciones, campus[], idiomas[], web, contacto, tel, acreditaciones[], costes, becas, tags[], imágenes[], seo_*, status, publish_at, created/updated_by/at.
+
+degrees: id, slug, universidad_id (FK), nombre, rama, modalidad, campus, duración, ects, idioma, precio_crédito, requisitos, plazas, salidas, plan_estudios_url, descripción, acreditaciones[], imágenes[], tags[], seo_, status, publish_at, created/updated_.
+
+blog_posts: id, slug, título, resumen, cuerpo_mdx, autor, categoría, tags[], cover, fecha_publicación, canonical, seo_, status, publish_at, created/updated_.
+
+content_pages: id, slug, título, subtítulo, cuerpo_mdx, imagen_hero, cta_text, cta_link, seo_, status, publish_at, created/updated_.
+
+media_assets: id, ruta, alt, ancho/alto, peso, variantes (thumb), etiquetas/carpetas, creado_por, creado_en.
+
+audit_log: id, recurso_tipo, recurso_id, acción, diffs, actor, timestamp.
+
+tags (opcional): id, slug, nombre, tipo (global/universidad/blog/degree).
+
+Conexión con el sitio (Front)
+
+Reemplazar fuentes hardcodeadas por fetch a /api pública (solo lectura) o por SSR/ISR si procede.
+
+Mantener todos los componentes y estilos; el admin no cambia la estructura visual del front.
+
+Habilitar búsqueda del sitio (universidades, cursos, blog) con índices en BD.
+
+Importación/Exportación
+
+Import CSV/Excel para Universidades y Grados: mapeo de columnas, dry-run con reporte de errores (no guarda si hay errores), luego commit.
+
+Export filtrable para respaldos/análisis.
+
+Métricas operativas (Visualización de Datos)
+
+Usuarios: altas por día, total activos, segmentos si existen (ej. país/edad aproximada).
+
+Conversaciones: volumen, finalizadas, tasa de CTA al test.
+
+Leads: total, fuente (orgánico, social, influencer, referrer), conversión por fuente y por semana.
+
+Tablas con paginación, filtros por fecha y export CSV.
+
+QA y Criterio de Aceptación (checklist obligatorio)
+
+Crear Universidad (draft) → preview → publicar → visible en front.
+
+Crear Degree vinculado a esa universidad → visible en ficha de la universidad y en catálogos.
+
+Migrar blog de hardcodeado a blog_posts → crear post → publicar → visible en /blog/slug.
+
+Editar “Metodología” en Contenido → publicar → ver cambios en front.
+
+Cambiar slug de un degree publicado → debe generarse y respetarse 301.
+
+Subir imagen grande → se comprime, tiene alt-text, y puede asignarse a universidad/blog.
+
+Programar publicación para mañana → aparece automáticamente a la hora configurada.
+
+RBAC: Author no puede publicar; Editor sí. Viewer solo lectura.
+
+Auditoría: editar Metodología → ver diff y rollback a versión anterior.
+
+Datos: panel muestra usuarios, conversaciones y leads con filtros y totales.
+
+Accesibilidad: formularios navegables por teclado, labels correctos.
+
+No hay datos hardcodeados en front para universidades, degrees, blog: todo viene de BD.
