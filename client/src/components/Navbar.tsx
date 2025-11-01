@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
 import { useAuth } from "@/hooks/useAuth";
+import { NotificationBell } from "@/components/NotificationBell";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -187,6 +188,8 @@ export function Navbar() {
                 <Moon className="h-5 w-5" />
               )}
             </Button>
+            
+            {isAuthenticated && <NotificationBell />}
             
             {isAuthenticated ? (
               <DropdownMenu>

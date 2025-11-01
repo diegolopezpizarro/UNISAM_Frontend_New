@@ -21,6 +21,7 @@ import Methodology from "@/pages/Methodology";
 import About from "@/pages/About";
 import Support from "@/pages/Support";
 import Account from "@/pages/Account";
+import Messages from "@/pages/Messages";
 import LegalPrivacy from "@/pages/LegalPrivacy";
 import LegalTerms from "@/pages/LegalTerms";
 import LegalCookies from "@/pages/LegalCookies";
@@ -44,6 +45,7 @@ function Router() {
           <Route path="/sobre-unisam" component={About} />
           <Route path="/soporte" component={Support} />
           <Route path="/cuenta" component={Account} />
+          <Route path="/mensajes" component={Messages} />
           <Route path="/legal/privacidad" component={LegalPrivacy} />
           <Route path="/legal/terminos" component={LegalTerms} />
           <Route path="/legal/cookies" component={LegalCookies} />
