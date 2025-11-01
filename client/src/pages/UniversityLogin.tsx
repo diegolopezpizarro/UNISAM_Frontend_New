@@ -40,6 +40,7 @@ export default function UniversityLogin() {
   const registerForm = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
     defaultValues: { universityName: "", email: "", password: "", invitationCode: "" },
+    mode: "onSubmit",
   });
 
   const loginMutation = useMutation({
