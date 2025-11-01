@@ -8,8 +8,12 @@ export const requireStudent: RequestHandler = async (req, res, next) => {
     return res.status(401).json({ message: "Unauthorized" });
   }
 
-  // Students use Replit Auth (OAuth), so they'll have a role of 'student' (default)
-  if (user.role !== "student") {
+  // Students use Replit Auth (OAuth) - they have user.claims but no role field
+  // University members have user.role field set to 'university_admin' or 'university_agent'
+  const isReplitAuthUser = !!user.claims;
+  const isUniversityMember = user.role === "university_admin" || user.role === "university_agent";
+  
+  if (!isReplitAuthUser || isUniversityMember) {
     return res.status(403).json({ message: "Forbidden: Student access required" });
   }
 
