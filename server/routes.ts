@@ -616,47 +616,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============ UNIVERSITY AUTH ENDPOINTS ============
 
   // Register university member
-  // SECURITY: Requires invitation code to prevent unauthorized self-provisioning
+  // SECURITY: Requires invitation code linked to exact university name
   app.post("/api/universidad/register", async (req: Request, res: Response) => {
     try {
-      const { universityId, email, password, firstName, lastName, role, invitationCode } = req.body;
+      const { universityName, email, password, invitationCode } = req.body;
 
-      if (!email || !password) {
-        return res.status(400).json({ message: "Email and password are required" });
+      if (!email || !password || !universityName || !invitationCode) {
+        return res.status(400).json({ message: "Nombre de universidad, email, contraseña y código de invitación son requeridos" });
       }
 
-      // SECURITY CHECK: Validate invitation code
-      // For MVP: Use environment variable. In production: Use database tokens with expiration
-      const validInvitationCode = process.env.UNIVERSITY_INVITATION_CODE || "UNISAM2025";
-      if (invitationCode !== validInvitationCode) {
+      // SECURITY CHECK: Validate invitation code exists in database
+      const invitation = await storage.getInvitationCodeByCode(invitationCode);
+      if (!invitation) {
         return res.status(403).json({ 
-          message: "Invalid invitation code. Contact your university administrator for access." 
+          message: "Código de invitación inválido" 
+        });
+      }
+
+      // SECURITY CHECK: Validate code hasn't been used
+      if (invitation.used) {
+        return res.status(403).json({ 
+          message: "Este código de invitación ya ha sido utilizado" 
+        });
+      }
+
+      // SECURITY CHECK: Validate university name matches EXACTLY
+      if (invitation.universityName !== universityName) {
+        return res.status(403).json({ 
+          message: "El nombre de la universidad no coincide con el código de invitación" 
         });
       }
 
       // Check if member already exists
       const existingMember = await storage.getUniversityMemberByEmail(email);
       if (existingMember) {
-        return res.status(400).json({ message: "Email already registered" });
+        return res.status(400).json({ message: "Este email ya está registrado" });
+      }
+
+      // Find or create university profile
+      let universityProfile = await storage.getUniversityProfileByName(universityName);
+      if (!universityProfile) {
+        // Create slug from university name
+        const slug = universityName.toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/[áàäâ]/g, 'a')
+          .replace(/[éèëê]/g, 'e')
+          .replace(/[íìïî]/g, 'i')
+          .replace(/[óòöô]/g, 'o')
+          .replace(/[úùüû]/g, 'u')
+          .replace(/ñ/g, 'n')
+          .replace(/[^a-z0-9-]/g, '');
+        
+        universityProfile = await storage.createUniversityProfile({
+          name: universityName,
+          slug,
+          contactEmail: email,
+        });
       }
 
       // Hash password with argon2
       const passwordHash = await argon2.hash(password);
 
-      // MVP: Default to university ID 1 if not provided
-      // In production: Map invitation code to specific university
-      const finalUniversityId = universityId ? parseInt(universityId) : 1;
-
+      // Create university member
       const validatedData = insertUniversityMemberSchema.parse({
-        universityId: finalUniversityId,
+        universityId: universityProfile.id,
         email,
         passwordHash,
-        firstName,
-        lastName,
-        role: role || "admin", // Default to admin role
+        firstName: null,
+        lastName: null,
+        role: "admin", // First member is always admin
       });
 
       const member = await storage.createUniversityMember(validatedData);
+
+      // Mark invitation code as used
+      await storage.markInvitationCodeAsUsed(invitation.id, email);
 
       // Auto-login after registration - create session
       const userForSession = {
@@ -664,26 +698,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
         email: member.email,
         firstName: member.firstName,
         lastName: member.lastName,
-        role: member.role === "admin" ? "university_admin" : "university_agent",
+        role: "university_admin",
         universityProfileId: member.universityId,
       };
 
       req.login(userForSession, (err) => {
         if (err) {
           console.error("Error creating session after registration:", err);
-          return res.status(500).json({ message: "Registration successful but session creation failed" });
+          return res.status(500).json({ message: "Registro exitoso pero no se pudo crear la sesión" });
         }
 
         // Don't return password hash
         const { passwordHash: _, ...memberData } = member;
         res.status(201).json({ 
-          message: "Registration successful", 
+          message: "Registro exitoso", 
           universityMember: memberData 
         });
       });
     } catch (error: any) {
       console.error("Error registering university member:", error);
-      res.status(400).json({ message: error.message || "Failed to register member" });
+      res.status(400).json({ message: error.message || "Error al registrar" });
     }
   });
 

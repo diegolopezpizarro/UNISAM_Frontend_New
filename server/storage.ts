@@ -6,6 +6,7 @@ import {
   universityLeads,
   universityProfiles,
   universityMembers,
+  invitationCodes,
   conversations,
   conversationParticipants,
   messages,
@@ -23,6 +24,8 @@ import {
   type InsertUniversityProfile,
   type UniversityMember,
   type InsertUniversityMember,
+  type InvitationCode,
+  type InsertInvitationCode,
   type Conversation,
   type InsertConversation,
   type ConversationParticipant,
@@ -64,7 +67,14 @@ export interface IStorage {
   // University profiles operations
   getUniversityProfile(id: number): Promise<UniversityProfile | undefined>;
   getUniversityProfileBySlug(slug: string): Promise<UniversityProfile | undefined>;
+  getUniversityProfileByName(name: string): Promise<UniversityProfile | undefined>;
   createUniversityProfile(profile: InsertUniversityProfile): Promise<UniversityProfile>;
+
+  // Invitation codes operations
+  getInvitationCodeByCode(code: string): Promise<InvitationCode | undefined>;
+  markInvitationCodeAsUsed(id: number, usedByEmail: string): Promise<void>;
+  createInvitationCode(invitationCode: InsertInvitationCode): Promise<InvitationCode>;
+  getAllInvitationCodes(): Promise<InvitationCode[]>;
 
   // University members operations
   getUniversityMember(id: number): Promise<UniversityMember | undefined>;
@@ -226,6 +236,49 @@ export class DatabaseStorage implements IStorage {
       .values(profile)
       .returning();
     return newProfile;
+  }
+
+  async getUniversityProfileByName(name: string): Promise<UniversityProfile | undefined> {
+    const [profile] = await db
+      .select()
+      .from(universityProfiles)
+      .where(eq(universityProfiles.name, name));
+    return profile || undefined;
+  }
+
+  // Invitation codes operations
+  async getInvitationCodeByCode(code: string): Promise<InvitationCode | undefined> {
+    const [invitationCode] = await db
+      .select()
+      .from(invitationCodes)
+      .where(eq(invitationCodes.code, code));
+    return invitationCode || undefined;
+  }
+
+  async markInvitationCodeAsUsed(id: number, usedByEmail: string): Promise<void> {
+    await db
+      .update(invitationCodes)
+      .set({ 
+        used: true, 
+        usedAt: new Date(),
+        usedByEmail 
+      })
+      .where(eq(invitationCodes.id, id));
+  }
+
+  async createInvitationCode(invitationCode: InsertInvitationCode): Promise<InvitationCode> {
+    const [newCode] = await db
+      .insert(invitationCodes)
+      .values(invitationCode)
+      .returning();
+    return newCode;
+  }
+
+  async getAllInvitationCodes(): Promise<InvitationCode[]> {
+    return await db
+      .select()
+      .from(invitationCodes)
+      .orderBy(desc(invitationCodes.createdAt));
   }
 
   // University members operations
