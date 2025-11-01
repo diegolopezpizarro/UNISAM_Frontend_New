@@ -1,0 +1,52 @@
+Actúa como ingeniero senior Frontend (React 18 + TypeScript) y SRE con foco en routing (Wouter), autenticación con cookies y despliegue Vite/Express.
+Mi app (Vite + React + Wouter; backend Express en 5000) presenta:
+
+Comportamiento emergente de “crear usuario / acceder” que no programé explícitamente,
+
+Bucles de redirección intermitentes al login,
+
+Cierre/crash de Firefox durante la navegación.
+
+Objetivo: Entregar un informe forense con causas probables, evidencia y fixes priorizados (P0/P1/P2) eliminando bucles y crashes.
+
+Ámbito de análisis (obligatorio):
+
+Routing con Wouter
+
+Localiza dónde se llama setLocation/<Redirect/>. Verifica si hay llamadas en render o en useEffect sin guardas idempotentes.
+
+Comprueba si React Strict Mode + HMR están causando doble ejecución de efectos que disparan navegación.
+
+Señala <Link>/<a> anidados o handlers duplicados que provoquen doble navegación.
+
+Auth y cookies (5173 ↔ 5000)
+
+Revisa CORS en Express (origin, credentials) y credentials:'include' en el cliente.
+
+Valida banderas de cookies (dev vs prod): SameSite, Secure, HttpOnly, tamaño y dominio.
+
+Confirma si Firefox descarta la cookie (política SameSite/secure), dejando el estado auth “falso” y causando redirecciones.
+
+Servidor Express (fallback SPA)
+
+Asegura que rutas no-API sirvan index.html (sin 301/302).
+
+Aporta un HAR o traza que descarte loops 3xx a nivel de servidor.
+
+Estabilidad/Performance (Firefox)
+
+Perfil corto (10–15 s) en las pantallas de login/home; identifica fugas/loops de render.
+
+Busca uso intensivo de filter:/backdrop-filter, imágenes enormes, canvas/WebGL o animaciones sin cancelación.
+
+Entregables:
+
+Matriz de hallazgos: Categoría (Routing/Auth/Server/Perf), Evidencia (log/HAR/código), Impacto (Alto/Medio/Bajo), Causa raíz, Fix concreto (snippet o pasos exactos).
+
+Árbol de decisión para redirecciones seguras con Wouter (cuándo redirigir y cómo evitar dobles disparos con StrictMode/HMR).
+
+Checklist de CORS/cookies (dev/prod) y configuración correcta del fallback de SPA en Express.
+
+Guía de reproducción y prueba de salida (qué cambiar y cómo verificar que desaparece el crash).
+
+Reglas: no asumas; cada conclusión debe tener evidencia. Prioriza cambios mínimos (hotfix hoy) y luego refactor recomendado.
