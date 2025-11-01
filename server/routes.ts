@@ -14,6 +14,157 @@ import {
 import { requireAuth, requireStudent, requireUniversityMember } from "./middleware/roleAuth";
 import argon2 from "argon2";
 
+// Helper function to calculate university matches based on test answers
+function calculateUniversityMatches(answers: Record<string, any>) {
+  // Universidad database with characteristics
+  const universities = [
+    {
+      id: "complutense-madrid",
+      name: "Universidad Complutense de Madrid",
+      slug: "complutense-madrid",
+      type: "pública" as const,
+      city: "Madrid",
+      imageUrl: "/images/modern-campus.jpg",
+      estimatedPrice: "1.500€/año",
+      gradeRequirement: "8.5",
+      modalities: ["Presencial", "Semipresencial"],
+      languages: ["Español", "Inglés"],
+      strengths: ["Tecnología", "Ciencias", "Negocios", "Derecho"],
+      size: "large",
+      location: "urban",
+    },
+    {
+      id: "barcelona",
+      name: "Universidad de Barcelona",
+      slug: "barcelona",
+      type: "pública" as const,
+      city: "Barcelona",
+      imageUrl: "/images/historic-campus.jpg",
+      estimatedPrice: "1.800€/año",
+      gradeRequirement: "8.8",
+      modalities: ["Presencial"],
+      languages: ["Español", "Catalán", "Inglés"],
+      strengths: ["Ciencias", "Salud", "Arte y Diseño"],
+      size: "large",
+      location: "urban",
+    },
+    {
+      id: "carlos-iii",
+      name: "Universidad Carlos III de Madrid",
+      slug: "carlos-iii",
+      type: "pública" as const,
+      city: "Madrid",
+      estimatedPrice: "1.600€/año",
+      gradeRequirement: "9.0",
+      modalities: ["Presencial"],
+      languages: ["Español", "Inglés"],
+      strengths: ["Ingeniería", "Tecnología", "Negocios", "Derecho"],
+      size: "medium",
+      location: "urban",
+    },
+    {
+      id: "upv",
+      name: "Universidad Politécnica de Valencia",
+      slug: "upv",
+      type: "pública" as const,
+      city: "Valencia",
+      estimatedPrice: "1.400€/año",
+      gradeRequirement: "8.2",
+      modalities: ["Presencial", "Semipresencial"],
+      languages: ["Español", "Valenciano"],
+      strengths: ["Ingeniería", "Tecnología", "Arte y Diseño"],
+      size: "large",
+      location: "urban",
+    },
+    {
+      id: "ie-university",
+      name: "IE University",
+      slug: "ie-university",
+      type: "privada" as const,
+      city: "Madrid",
+      estimatedPrice: "25.000€/año",
+      gradeRequirement: "8.0",
+      modalities: ["Presencial", "Online"],
+      languages: ["Inglés", "Español"],
+      strengths: ["Negocios", "Derecho", "Tecnología"],
+      size: "medium",
+      location: "urban",
+    },
+  ];
+
+  // Calculate match percentage for each university based on user answers
+  const scoredUniversities = universities.map((uni) => {
+    let score = 0;
+    let maxScore = 0;
+
+    // Interest alignment (most important - 40 points)
+    if (answers.interests && Array.isArray(answers.interests)) {
+      maxScore += 40;
+      const matchingInterests = answers.interests.filter((interest: string) =>
+        uni.strengths.includes(interest)
+      );
+      score += (matchingInterests.length / Math.max(answers.interests.length, 1)) * 40;
+    }
+
+    // Budget alignment (30 points)
+    if (answers.budget) {
+      maxScore += 30;
+      const price = parseInt(uni.estimatedPrice.replace(/[^\d]/g, ''));
+      const budgetRanges: Record<string, { min: number; max: number }> = {
+        'low': { min: 0, max: 3000 },
+        'medium': { min: 3000, max: 10000 },
+        'high': { min: 10000, max: 30000 },
+      };
+      const range = budgetRanges[answers.budget];
+      if (range && price >= range.min && price <= range.max) {
+        score += 30;
+      } else if (range) {
+        const distance = Math.min(
+          Math.abs(price - range.min),
+          Math.abs(price - range.max)
+        );
+        score += Math.max(0, 30 - (distance / 1000) * 3);
+      }
+    }
+
+    // Location preference (15 points)
+    if (answers.location) {
+      maxScore += 15;
+      if (answers.location === uni.city || answers.location === 'any') {
+        score += 15;
+      }
+    }
+
+    // University size preference (10 points)
+    if (answers.universitySize) {
+      maxScore += 10;
+      if (answers.universitySize === uni.size || answers.universitySize === 'any') {
+        score += 10;
+      }
+    }
+
+    // Modality preference (5 points)
+    if (answers.modality) {
+      maxScore += 5;
+      if (uni.modalities.includes(answers.modality)) {
+        score += 5;
+      }
+    }
+
+    const matchPercentage = maxScore > 0 ? Math.round((score / maxScore) * 100) : 50;
+
+    return {
+      ...uni,
+      matchPercentage,
+    };
+  });
+
+  // Sort by match percentage and return top 5
+  return scoredUniversities
+    .sort((a, b) => b.matchPercentage - a.matchPercentage)
+    .slice(0, 5);
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Replit Auth (Google, Apple, GitHub, X/Twitter, Email/Password)
   await setupAuth(app);
@@ -68,7 +219,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get latest test result for current user (protected)
+  // Get latest test result for current user with recommended universities (protected)
   app.get("/api/test-results/latest", isAuthenticated, async (req: any, res: Response) => {
     try {
       const userId = req.user.claims.sub;
@@ -78,7 +229,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "No test results found" });
       }
       
-      res.json(result);
+      // Calculate recommended universities based on test answers
+      const answers = result.answers as Record<string, any>;
+      const recommendedUniversities = calculateUniversityMatches(answers);
+      
+      res.json({
+        ...result,
+        recommendedUniversities,
+      });
     } catch (error) {
       console.error("Error fetching latest test result:", error);
       res.status(500).json({ message: "Failed to fetch latest test result" });

@@ -173,11 +173,18 @@ export default function Account() {
                       })()}
                     </div>
                   </div>
-                  <Link href="/test">
-                    <Button variant="outline" className="w-full" data-testid="button-retake-test">
-                      Volver a hacer el test
-                    </Button>
-                  </Link>
+                  <div className="flex gap-2">
+                    <Link href="/resultados" className="flex-1">
+                      <Button variant="default" className="w-full" data-testid="button-view-results">
+                        Ver resultados
+                      </Button>
+                    </Link>
+                    <Link href="/test" className="flex-1">
+                      <Button variant="outline" className="w-full" data-testid="button-retake-test">
+                        Repetir test
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               ) : (
                 <div className="text-center py-8">

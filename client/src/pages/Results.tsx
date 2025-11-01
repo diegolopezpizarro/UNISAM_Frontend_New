@@ -1,23 +1,34 @@
 import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { MatchBadge } from "@/components/MatchBadge";
 import { UniversityCard } from "@/components/UniversityCard";
 import { Button } from "@/components/ui/button";
 import { CompareDrawer } from "@/components/CompareDrawer";
-import { ChatbotButton } from "@/components/ChatbotButton";
 import { ChatbotModal } from "@/components/ChatbotModal";
-import { Share2, Save, MessageCircle } from "lucide-react";
-import { Link } from "wouter";
+import { Share2, Save, MessageCircle, Loader2 } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import modernCampus from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
 import historicCampus from "@assets/generated_images/Historic_university_building_facade_2d6aa889.png";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function Results() {
   const [chatOpen, setChatOpen] = useState(false);
   const { toast } = useToast();
+  const { isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
 
-  const topMatches = [
+  // Fetch latest test results with university recommendations
+  const { data: testResult, isLoading, error } = useQuery({
+    queryKey: ['/api/test-results/latest'],
+    enabled: isAuthenticated,
+  });
+
+  // Get recommended universities from test result or use fallback data
+  const topMatches = (testResult as any)?.recommendedUniversities || [
     {
-      id: "1",
+      id: "complutense-madrid",
       name: "Universidad Complutense de Madrid",
       slug: "complutense-madrid",
       type: "pública" as const,
@@ -30,7 +41,7 @@ export default function Results() {
       matchPercentage: 87,
     },
     {
-      id: "2",
+      id: "barcelona",
       name: "Universidad de Barcelona",
       slug: "barcelona",
       type: "pública" as const,
@@ -42,49 +53,51 @@ export default function Results() {
       languages: ["Español", "Catalán", "Inglés"],
       matchPercentage: 82,
     },
-    {
-      id: "3",
-      name: "Universidad Carlos III de Madrid",
-      slug: "carlos-iii",
-      type: "pública" as const,
-      city: "Madrid",
-      estimatedPrice: "1.600€/año",
-      gradeRequirement: "9.0",
-      modalities: ["Presencial"],
-      languages: ["Español", "Inglés"],
-      matchPercentage: 78,
-    },
-    {
-      id: "4",
-      name: "Universidad Politécnica de Valencia",
-      slug: "upv",
-      type: "pública" as const,
-      city: "Valencia",
-      estimatedPrice: "1.400€/año",
-      gradeRequirement: "8.2",
-      modalities: ["Presencial", "Semipresencial"],
-      languages: ["Español", "Valenciano"],
-      matchPercentage: 75,
-    },
-    {
-      id: "5",
-      name: "IE University",
-      slug: "ie-university",
-      type: "privada" as const,
-      city: "Madrid",
-      estimatedPrice: "25.000€/año",
-      gradeRequirement: "8.0",
-      modalities: ["Presencial", "Online"],
-      languages: ["Inglés", "Español"],
-      matchPercentage: 71,
-    },
   ];
 
+  // Calculate average match percentage
+  const averageMatch = topMatches.length > 0
+    ? Math.round(topMatches.reduce((sum: number, u: any) => sum + u.matchPercentage, 0) / topMatches.length)
+    : 87;
+
+  // Mutation to save all top universities as favorites
+  const saveAllFavoritesMutation = useMutation({
+    mutationFn: async () => {
+      const promises = topMatches.map((uni: any) =>
+        apiRequest("POST", "/api/favorites", {
+          universityId: uni.id,
+        })
+      );
+      return Promise.all(promises);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/favorites"] });
+      toast({
+        title: "Universidades guardadas",
+        description: `Hemos guardado ${topMatches.length} universidades en tus favoritos`,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Error al guardar",
+        description: error.message || "No pudimos guardar las universidades",
+      });
+    },
+  });
+
   const handleSave = () => {
-    toast({
-      title: "Resultados guardados",
-      description: "Podrás acceder a ellos desde tu cuenta",
-    });
+    if (!isAuthenticated) {
+      toast({
+        title: "Inicia sesión para guardar",
+        description: "Crea una cuenta para guardar tus resultados",
+        variant: "destructive",
+      });
+      setLocation("/");
+      return;
+    }
+
+    saveAllFavoritesMutation.mutate();
   };
 
   const handleShare = () => {
@@ -94,6 +107,45 @@ export default function Results() {
     });
   };
 
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold mb-4">Inicia sesión para ver tus resultados</h2>
+          <p className="text-muted-foreground mb-6">Completa el test y crea una cuenta para guardar tus resultados</p>
+          <Link href="/test">
+            <Button>Hacer test</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-primary" />
+          <p className="text-muted-foreground">Cargando tus resultados...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold mb-4">No tienes resultados guardados</h2>
+          <p className="text-muted-foreground mb-6">Completa el test de compatibilidad para ver tus universidades recomendadas</p>
+          <Link href="/test">
+            <Button>Hacer test</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,7 +153,7 @@ export default function Results() {
           <h1 className="text-3xl md:text-4xl font-bold mb-6" data-testid="text-results-title">
             ¡Tus resultados están listos!
           </h1>
-          <MatchBadge percentage={87} size="lg" />
+          <MatchBadge percentage={averageMatch} size="lg" />
           <p className="text-lg text-muted-foreground mt-6 max-w-2xl mx-auto">
             Basándonos en tus respuestas, hemos encontrado las universidades que mejor se adaptan a ti
           </p>
@@ -109,7 +161,7 @@ export default function Results() {
 
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           <CompareDrawer
-            items={topMatches.slice(0, 2).map(u => ({
+            items={topMatches.slice(0, 2).map((u: any) => ({
               id: u.id,
               name: u.name,
               type: u.type === "pública" ? "Pública" : "Privada",
@@ -136,7 +188,7 @@ export default function Results() {
         <div className="mb-12">
           <h2 className="text-2xl font-bold mb-6">Top 5 universidades para ti</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topMatches.map((university) => (
+            {topMatches.map((university: any) => (
               <UniversityCard
                 key={university.id}
                 university={university}
