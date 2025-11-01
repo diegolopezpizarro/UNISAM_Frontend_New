@@ -46,3 +46,19 @@ export const requireAuth: RequestHandler = async (req, res, next) => {
 
   next();
 };
+
+// Middleware to ensure user is authenticated as an admin
+export const requireAdmin: RequestHandler = async (req, res, next) => {
+  const user = req.user as any;
+
+  if (!req.isAuthenticated() || !user) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  // Admins have role 'admin'
+  if (user.role !== "admin") {
+    return res.status(403).json({ message: "Forbidden: Administrator access required" });
+  }
+
+  next();
+};

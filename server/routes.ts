@@ -11,7 +11,7 @@ import {
   insertNotificationSchema,
   insertUniversityMemberSchema,
 } from "@shared/schema";
-import { requireAuth, requireStudent, requireUniversityMember } from "./middleware/roleAuth";
+import { requireAuth, requireStudent, requireUniversityMember, requireAdmin } from "./middleware/roleAuth";
 import argon2 from "argon2";
 
 // Helper function to calculate university matches based on test answers
@@ -610,6 +610,115 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching unread notification count:", error);
       res.status(500).json({ message: "Failed to fetch unread count" });
+    }
+  });
+
+  // ============ ADMIN AUTH ENDPOINTS ============
+  
+  // Helper function to ensure default admin exists
+  async function ensureDefaultAdmin() {
+    const adminUsername = "Unisam2025";
+    let admin = await storage.getAdminByUsername(adminUsername);
+    
+    if (!admin) {
+      // Create default admin with password "Lagasca 56"
+      const passwordHash = await argon2.hash("Lagasca 56");
+      admin = await storage.createAdmin({
+        username: adminUsername,
+        passwordHash,
+        email: null,
+      });
+      console.log("Default admin created: Unisam2025");
+    }
+    
+    return admin;
+  }
+
+  // Login admin (PUBLIC)
+  app.post("/api/admin/login", async (req: Request, res: Response) => {
+    try {
+      const { username, password } = req.body;
+
+      if (!username || !password) {
+        return res.status(400).json({ message: "Usuario y contraseña requeridos" });
+      }
+
+      // Ensure default admin exists
+      await ensureDefaultAdmin();
+
+      const admin = await storage.getAdminByUsername(username);
+      if (!admin) {
+        return res.status(401).json({ message: "Credenciales inválidas" });
+      }
+
+      // Verify password with argon2
+      const isValid = await argon2.verify(admin.passwordHash, password);
+      if (!isValid) {
+        return res.status(401).json({ message: "Credenciales inválidas" });
+      }
+
+      // Create session using passport's req.login()
+      const userForSession = {
+        id: admin.id.toString(),
+        username: admin.username,
+        email: admin.email,
+        role: "admin",
+      };
+
+      req.login(userForSession, (err) => {
+        if (err) {
+          console.error("Error creating admin session:", err);
+          return res.status(500).json({ message: "Error al crear sesión" });
+        }
+
+        // Don't return password hash
+        const { passwordHash: _, ...adminData } = admin;
+        res.json({ 
+          message: "Login exitoso", 
+          admin: adminData 
+        });
+      });
+    } catch (error: any) {
+      console.error("Error logging in admin:", error);
+      res.status(400).json({ message: error.message || "Error al iniciar sesión" });
+    }
+  });
+
+  // Create invitation code (PROTECTED - admin only)
+  app.post("/api/admin/invitation-codes", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { code, universityName } = req.body;
+
+      if (!code || !universityName) {
+        return res.status(400).json({ message: "Código y nombre de universidad requeridos" });
+      }
+
+      // Check if code already exists
+      const existingCode = await storage.getInvitationCodeByCode(code);
+      if (existingCode) {
+        return res.status(400).json({ message: "Este código ya existe" });
+      }
+
+      const invitationCode = await storage.createInvitationCode({
+        code,
+        universityName,
+      });
+
+      res.status(201).json(invitationCode);
+    } catch (error: any) {
+      console.error("Error creating invitation code:", error);
+      res.status(400).json({ message: error.message || "Error al crear código" });
+    }
+  });
+
+  // Get all invitation codes (PROTECTED - admin only)
+  app.get("/api/admin/invitation-codes", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const codes = await storage.getAllInvitationCodes();
+      res.json(codes);
+    } catch (error: any) {
+      console.error("Error fetching invitation codes:", error);
+      res.status(500).json({ message: "Error al obtener códigos" });
     }
   });
 

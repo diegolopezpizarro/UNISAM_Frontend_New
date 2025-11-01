@@ -6,6 +6,7 @@ import {
   universityLeads,
   universityProfiles,
   universityMembers,
+  admins,
   invitationCodes,
   conversations,
   conversationParticipants,
@@ -24,6 +25,8 @@ import {
   type InsertUniversityProfile,
   type UniversityMember,
   type InsertUniversityMember,
+  type Admin,
+  type InsertAdmin,
   type InvitationCode,
   type InsertInvitationCode,
   type Conversation,
@@ -75,6 +78,10 @@ export interface IStorage {
   markInvitationCodeAsUsed(id: number, usedByEmail: string): Promise<void>;
   createInvitationCode(invitationCode: InsertInvitationCode): Promise<InvitationCode>;
   getAllInvitationCodes(): Promise<InvitationCode[]>;
+
+  // Admin operations
+  getAdminByUsername(username: string): Promise<Admin | undefined>;
+  createAdmin(admin: InsertAdmin): Promise<Admin>;
 
   // University members operations
   getUniversityMember(id: number): Promise<UniversityMember | undefined>;
@@ -279,6 +286,23 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(invitationCodes)
       .orderBy(desc(invitationCodes.createdAt));
+  }
+
+  // Admin operations
+  async getAdminByUsername(username: string): Promise<Admin | undefined> {
+    const [admin] = await db
+      .select()
+      .from(admins)
+      .where(eq(admins.username, username));
+    return admin || undefined;
+  }
+
+  async createAdmin(admin: InsertAdmin): Promise<Admin> {
+    const [newAdmin] = await db
+      .insert(admins)
+      .values(admin)
+      .returning();
+    return newAdmin;
   }
 
   // University members operations
