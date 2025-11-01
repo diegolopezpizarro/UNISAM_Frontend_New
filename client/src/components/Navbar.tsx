@@ -176,6 +176,16 @@ export function Navbar() {
                   Sobre
                 </span>
               </Link>
+              {user?.role && (user.role === "admin" || user.role === "university_admin" || user.role === "university_agent") && (
+                <Link href={user.role === "admin" ? "/admin" : "/universidad/dashboard"}>
+                  <span
+                    className="text-sm font-medium text-primary hover:text-primary/80 transition-colors cursor-pointer"
+                    data-testid="link-nav-dashboard"
+                  >
+                    Panel de Control
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
 
@@ -331,6 +341,17 @@ export function Navbar() {
             </Link>
             {isAuthenticated ? (
               <>
+                {user?.role && (user.role === "admin" || user.role === "university_admin" || user.role === "university_agent") && (
+                  <Link href={user.role === "admin" ? "/admin" : "/universidad/dashboard"}>
+                    <span
+                      className="block py-2 text-sm font-medium text-primary cursor-pointer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      data-testid="link-mobile-dashboard"
+                    >
+                      Panel de Control
+                    </span>
+                  </Link>
+                )}
                 <Link href="/cuenta">
                   <span
                     className="block py-2 text-sm font-medium cursor-pointer"

@@ -1,0 +1,222 @@
+client/src/pages/About.tsx(37,28): error TS2339: Property 'title' does not exist on type '{}'.
+client/src/pages/About.tsx(39,26): error TS2339: Property 'subtitle' does not exist on type '{}'.
+client/src/pages/About.tsx(41,30): error TS2339: Property 'subtitle' does not exist on type '{}'.
+client/src/pages/About.tsx(45,101): error TS2339: Property 'bodyMdx' does not exist on type '{}'.
+client/src/pages/Blog.tsx(14,49): error TS18046: 'posts' is of type 'unknown'.
+client/src/pages/Blog.tsx(19,7): error TS18046: 'posts' is of type 'unknown'.
+client/src/pages/Blog.tsx(49,15): error TS2322: Type 'unknown' is not assignable to type 'Key | null | undefined'.
+client/src/pages/Blog.tsx(52,50): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<string | null>'.
+client/src/pages/Blog.tsx(53,46): error TS18046: 'category' is of type 'unknown'.
+client/src/pages/Blog.tsx(55,15): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.
+client/src/pages/BlogPost.tsx(49,17): error TS2339: Property 'title' does not exist on type '{}'.
+client/src/pages/BlogPost.tsx(50,20): error TS2339: Property 'category' does not exist on type '{}'.
+client/src/pages/BlogPost.tsx(51,16): error TS2339: Property 'publishedAt' does not exist on type '{}'.
+client/src/pages/BlogPost.tsx(51,44): error TS2339: Property 'publishedAt' does not exist on type '{}'.
+client/src/pages/BlogPost.tsx(53,22): error TS2339: Property 'coverImageUrl' does not exist on type '{}'.
+client/src/pages/BlogPost.tsx(54,19): error TS2339: Property 'bodyMdx' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(62,25): error TS2339: Property 'name' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(66,52): error TS2339: Property 'universitySlug' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(68,29): error TS2339: Property 'university' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(73,61): error TS2339: Property 'category' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(96,25): error TS2339: Property 'description' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(104,27): error TS2339: Property 'competencies' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(104,45): error TS7006: Parameter 'competency' implicitly has an 'any' type.
+client/src/pages/DegreeDetail.tsx(104,57): error TS7006: Parameter 'index' implicitly has an 'any' type.
+client/src/pages/DegreeDetail.tsx(118,27): error TS2339: Property 'careerOpportunities' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(118,52): error TS7006: Parameter 'career' implicitly has an 'any' type.
+client/src/pages/DegreeDetail.tsx(118,60): error TS7006: Parameter 'index' implicitly has an 'any' type.
+client/src/pages/DegreeDetail.tsx(134,29): error TS2339: Property 'admission' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(140,29): error TS2339: Property 'admission' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(146,29): error TS2339: Property 'admission' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(161,86): error TS2339: Property 'duration' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(168,83): error TS2339: Property 'estimatedPrice' does not exist on type '{}'.
+client/src/pages/DegreeDetail.tsx(175,83): error TS2339: Property 'gradeRequirement' does not exist on type '{}'.
+client/src/pages/Degrees.tsx(56,12): error TS18046: 'degrees' is of type 'unknown'.
+client/src/pages/Degrees.tsx(56,25): error TS7006: Parameter 'degree' implicitly has an 'any' type.
+client/src/pages/Degrees.tsx(61,10): error TS18046: 'degrees' is of type 'unknown'.
+client/src/pages/Methodology.tsx(30,28): error TS2339: Property 'title' does not exist on type '{}'.
+client/src/pages/Methodology.tsx(32,26): error TS2339: Property 'subtitle' does not exist on type '{}'.
+client/src/pages/Methodology.tsx(34,30): error TS2339: Property 'subtitle' does not exist on type '{}'.
+client/src/pages/Methodology.tsx(38,101): error TS2339: Property 'bodyMdx' does not exist on type '{}'.
+client/src/pages/Universities.tsx(56,12): error TS18046: 'universities' is of type 'unknown'.
+client/src/pages/Universities.tsx(56,30): error TS7006: Parameter 'university' implicitly has an 'any' type.
+client/src/pages/Universities.tsx(61,10): error TS18046: 'universities' is of type 'unknown'.
+client/src/pages/UniversityDetail.tsx(29,23): error TS18046: 'university' is of type 'unknown'.
+client/src/pages/UniversityDetail.tsx(35,23): error TS18046: 'university' is of type 'unknown'.
+client/src/pages/UniversityDetail.tsx(36,36): error TS18046: 'university' is of type 'unknown'.
+client/src/pages/UniversityDetail.tsx(117,29): error TS2339: Property 'name' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(120,61): error TS2339: Property 'type' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(121,29): error TS2339: Property 'modalities' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(121,54): error TS2339: Property 'modalities' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(121,90): error TS2339: Property 'modalities' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(121,106): error TS7006: Parameter 'mod' implicitly has an 'any' type.
+client/src/pages/UniversityDetail.tsx(127,28): error TS2339: Property 'city' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(127,47): error TS2339: Property 'neighborhood' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(131,34): error TS2339: Property 'city' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(131,51): error TS2339: Property 'neighborhood' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(162,25): error TS2339: Property 'images' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(162,46): error TS2339: Property 'images' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(165,45): error TS2339: Property 'images' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(169,25): error TS2339: Property 'description' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(173,31): error TS2339: Property 'description' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(178,25): error TS2339: Property 'scholarships' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(178,52): error TS2339: Property 'scholarships' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(183,33): error TS2339: Property 'scholarships' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(183,51): error TS7006: Parameter 'scholarship' implicitly has an 'any' type.
+client/src/pages/UniversityDetail.tsx(183,64): error TS7006: Parameter 'index' implicitly has an 'any' type.
+client/src/pages/UniversityDetail.tsx(194,25): error TS2339: Property 'reviews' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(194,47): error TS2339: Property 'reviews' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(198,31): error TS2339: Property 'reviews' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(198,44): error TS7006: Parameter 'review' implicitly has an 'any' type.
+client/src/pages/UniversityDetail.tsx(198,52): error TS7006: Parameter 'index' implicitly has an 'any' type.
+client/src/pages/UniversityDetail.tsx(210,29): error TS2339: Property 'estimatedPrice' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(215,89): error TS2339: Property 'estimatedPrice' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(219,29): error TS2339: Property 'gradeRequirement' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(224,89): error TS2339: Property 'gradeRequirement' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(228,29): error TS2339: Property 'languages' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(228,53): error TS2339: Property 'languages' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(233,93): error TS2339: Property 'languages' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(237,29): error TS2339: Property 'foundedYear' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(242,91): error TS2339: Property 'foundedYear' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(246,29): error TS2339: Property 'students' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(251,92): error TS2339: Property 'students' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(255,29): error TS2339: Property 'ranking' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(260,91): error TS2339: Property 'ranking' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(265,28): error TS2339: Property 'erasmus' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(265,58): error TS2339: Property 'housing' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(265,88): error TS2339: Property 'sports' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(267,31): error TS2339: Property 'erasmus' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(270,50): error TS2339: Property 'erasmus' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(271,37): error TS2339: Property 'erasmus' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(275,31): error TS2339: Property 'housing' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(278,50): error TS2339: Property 'housing' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(279,37): error TS2339: Property 'housing' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(283,31): error TS2339: Property 'sports' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(286,50): error TS2339: Property 'sports' does not exist on type '{}'.
+client/src/pages/UniversityDetail.tsx(287,37): error TS2339: Property 'sports' does not exist on type '{}'.
+server/storage.ts(183,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { userId: string | SQL<unknown> | Placeholder<string, any>; answers: unknown; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ userId: string | SQL<unknown> | Placeholder<string, any>; answers: unknown; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; }'.
+      Type '{}' is missing the following properties from type '{ userId: string | SQL<unknown> | Placeholder<string, any>; answers: unknown; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; }': userId, answers
+  Overload 2 of 2, '(values: { userId: string | SQL<unknown> | Placeholder<string, any>; answers: unknown; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ userId: string | SQL<unknown> | Placeholder<string, any>; answers: unknown; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ userId: string | SQL<unknown> | Placeholder<string, any>; answers: unknown; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(208,53): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { userId: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; universityId?: string | ... 3 more ... | undefined; degreeId?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ userId: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; universityId?: string | ... 3 more ... | undefined; degreeId?: string | ... 3 more ... | undefined; }'.
+      Property 'userId' is missing in type '{}' but required in type '{ userId: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; universityId?: string | ... 3 more ... | undefined; degreeId?: string | ... 3 more ... | undefined; }'.
+  Overload 2 of 2, '(values: { userId: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; universityId?: string | ... 3 more ... | undefined; degreeId?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ userId: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; universityId?: string | ... 3 more ... | undefined; degreeId?: string | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ userId: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<unknown> | Placeholder<string, any> | null | undefined; universityId?: string | ... 3 more ... | undefined; degreeId?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(251,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { userId: string | SQL<unknown> | Placeholder<string, any>; universityId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ userId: string | SQL<unknown> | Placeholder<string, any>; universityId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ userId: string | SQL<unknown> | Placeholder<string, any>; universityId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; }': userId, universityId
+  Overload 2 of 2, '(values: { userId: string | SQL<unknown> | Placeholder<string, any>; universityId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ userId: string | SQL<unknown> | Placeholder<string, any>; universityId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ userId: string | SQL<unknown> | Placeholder<string, any>; universityId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(284,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }': name, slug
+  Overload 2 of 2, '(values: { name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(320,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { code: string | SQL<unknown> | Placeholder<string, any>; universityName: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; used?: boolean | ... 2 more ... | undefined; usedAt?: Date | ... 3 more ... | undefined; usedByEmail?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ code: string | SQL<unknown> | Placeholder<string, any>; universityName: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; used?: boolean | ... 2 more ... | undefined; usedAt?: Date | ... 3 more ... | undefined; usedByEmail?: string | ... 3 more ......'.
+      Type '{}' is missing the following properties from type '{ code: string | SQL<unknown> | Placeholder<string, any>; universityName: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; used?: boolean | ... 2 more ... | undefined; usedAt?: Date | ... 3 more ... | undefined; usedByEmail?: string | ... 3 more ......': code, universityName
+  Overload 2 of 2, '(values: { code: string | SQL<unknown> | Placeholder<string, any>; universityName: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; used?: boolean | ... 2 more ... | undefined; usedAt?: Date | ... 3 more ... | undefined; usedByEmail?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ code: string | SQL<unknown> | Placeholder<string, any>; universityName: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; used?: boolean | ... 2 more ... | undefined; usedAt?: Date | ... 3 more ... | undefined; usedByEmail?: string | ... 3 more ......'.
+      Type '{}' is missing the following properties from type '{ code: string | SQL<unknown> | Placeholder<string, any>; universityName: string | SQL<unknown> | Placeholder<string, any>; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; used?: boolean | ... 2 more ... | undefined; usedAt?: Date | ... 3 more ... | undefined; usedByEmail?: string | ... 3 more ......': length, pop, push, concat, and 35 more.
+server/storage.ts(344,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { passwordHash: string | SQL<unknown> | Placeholder<string, any>; username: string | SQL<unknown> | Placeholder<string, any>; email?: string | SQL<unknown> | Placeholder<...> | null | undefined; createdAt?: Date | ... 3 more ... | undefined; lastLoginAt?: Date | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ passwordHash: string | SQL<unknown> | Placeholder<string, any>; username: string | SQL<unknown> | Placeholder<string, any>; email?: string | SQL<unknown> | Placeholder<...> | null | undefined; createdAt?: Date | ... 3 more ... | undefined; lastLoginAt?: Date | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ passwordHash: string | SQL<unknown> | Placeholder<string, any>; username: string | SQL<unknown> | Placeholder<string, any>; email?: string | SQL<unknown> | Placeholder<...> | null | undefined; createdAt?: Date | ... 3 more ... | undefined; lastLoginAt?: Date | ... 3 more ... | undefined; }': passwordHash, username
+  Overload 2 of 2, '(values: { passwordHash: string | SQL<unknown> | Placeholder<string, any>; username: string | SQL<unknown> | Placeholder<string, any>; email?: string | SQL<unknown> | Placeholder<...> | null | undefined; createdAt?: Date | ... 3 more ... | undefined; lastLoginAt?: Date | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ passwordHash: string | SQL<unknown> | Placeholder<string, any>; username: string | SQL<unknown> | Placeholder<string, any>; email?: string | SQL<unknown> | Placeholder<...> | null | undefined; createdAt?: Date | ... 3 more ... | undefined; lastLoginAt?: Date | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ passwordHash: string | SQL<unknown> | Placeholder<string, any>; username: string | SQL<unknown> | Placeholder<string, any>; email?: string | SQL<unknown> | Placeholder<...> | null | undefined; createdAt?: Date | ... 3 more ... | undefined; lastLoginAt?: Date | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(369,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { email: string | SQL<unknown> | Placeholder<string, any>; universityId: number | SQL<unknown> | Placeholder<string, any>; passwordHash: string | SQL<...> | Placeholder<...>; ... 5 more ...; lastLoginAt?: Date | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ email: string | SQL<unknown> | Placeholder<string, any>; universityId: number | SQL<unknown> | Placeholder<string, any>; passwordHash: string | SQL<unknown> | Placeholder<...>; ... 5 more ...; lastLoginAt?: Date | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ email: string | SQL<unknown> | Placeholder<string, any>; universityId: number | SQL<unknown> | Placeholder<string, any>; passwordHash: string | SQL<unknown> | Placeholder<...>; ... 5 more ...; lastLoginAt?: Date | ... 3 more ... | undefined; }': email, universityId, passwordHash
+  Overload 2 of 2, '(values: { email: string | SQL<unknown> | Placeholder<string, any>; universityId: number | SQL<unknown> | Placeholder<string, any>; passwordHash: string | SQL<...> | Placeholder<...>; ... 5 more ...; lastLoginAt?: Date | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ email: string | SQL<unknown> | Placeholder<string, any>; universityId: number | SQL<unknown> | Placeholder<string, any>; passwordHash: string | SQL<unknown> | Placeholder<...>; ... 5 more ...; lastLoginAt?: Date | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ email: string | SQL<unknown> | Placeholder<string, any>; universityId: number | SQL<unknown> | Placeholder<string, any>; passwordHash: string | SQL<unknown> | Placeholder<...>; ... 5 more ...; lastLoginAt?: Date | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(385,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { universityId: number | SQL<unknown> | Placeholder<string, any>; studentId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<...> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; subject?: string | ... 3 more ... | undefined; lastMessageAt?: Date | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ universityId: number | SQL<unknown> | Placeholder<string, any>; studentId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; subject?: string | ... 3 more ... | undefined; lastMessageAt?: Date | ... 3 more...'.
+      Type '{}' is missing the following properties from type '{ universityId: number | SQL<unknown> | Placeholder<string, any>; studentId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; subject?: string | ... 3 more ... | undefined; lastMessageAt?: Date | ... 3 more...': universityId, studentId
+  Overload 2 of 2, '(values: { universityId: number | SQL<unknown> | Placeholder<string, any>; studentId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<...> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; subject?: string | ... 3 more ... | undefined; lastMessageAt?: Date | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ universityId: number | SQL<unknown> | Placeholder<string, any>; studentId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; subject?: string | ... 3 more ... | undefined; lastMessageAt?: Date | ... 3 more...'.
+      Type '{}' is missing the following properties from type '{ universityId: number | SQL<unknown> | Placeholder<string, any>; studentId: string | SQL<unknown> | Placeholder<string, any>; status?: string | SQL<unknown> | Placeholder<...> | undefined; createdAt?: Date | ... 3 more ... | undefined; subject?: string | ... 3 more ... | undefined; lastMessageAt?: Date | ... 3 more...': length, pop, push, concat, and 35 more.
+server/storage.ts(425,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { role: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<...>; joinedAt?: Date | ... 3 more ... | undefined; leftAt?: Date | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ role: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<...>; joinedAt?: Date | ... 3 more ... | undefined; leftAt?: Date | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ role: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<...>; joinedAt?: Date | ... 3 more ... | undefined; leftAt?: Date | ... 3 more ... | undefined; }': role, userId, conversationId
+  Overload 2 of 2, '(values: { role: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<...>; joinedAt?: Date | ... 3 more ... | undefined; leftAt?: Date | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ role: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<...>; joinedAt?: Date | ... 3 more ... | undefined; leftAt?: Date | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ role: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<...>; joinedAt?: Date | ... 3 more ... | undefined; leftAt?: Date | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(441,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { body: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<string, any>; senderId: string | SQL<unknown> | Placeholder<...>; senderRole: string | ... 1 more ... | Placeholder<...>; createdAt?: Date | ... 3 more ... | undefined; attachments?: unknown; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ body: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<string, any>; senderId: string | SQL<unknown> | Placeholder<...>; senderRole: string | ... 1 more ... | Placeholder<...>; createdAt?: Date | ... 3 more ... | undefined; attachments?: unknown; }'.
+      Type '{}' is missing the following properties from type '{ body: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<string, any>; senderId: string | SQL<unknown> | Placeholder<...>; senderRole: string | ... 1 more ... | Placeholder<...>; createdAt?: Date | ... 3 more ... | undefined; attachments?: unknown; }': body, conversationId, senderId, senderRole
+  Overload 2 of 2, '(values: { body: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<string, any>; senderId: string | SQL<unknown> | Placeholder<...>; senderRole: string | ... 1 more ... | Placeholder<...>; createdAt?: Date | ... 3 more ... | undefined; attachments?: unknown; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ body: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<string, any>; senderId: string | SQL<unknown> | Placeholder<...>; senderRole: string | ... 1 more ... | Placeholder<...>; createdAt?: Date | ... 3 more ... | undefined; attachments?: unknown; }[]'.
+      Type '{}' is missing the following properties from type '{ body: string | SQL<unknown> | Placeholder<string, any>; conversationId: number | SQL<unknown> | Placeholder<string, any>; senderId: string | SQL<unknown> | Placeholder<...>; senderRole: string | ... 1 more ... | Placeholder<...>; createdAt?: Date | ... 3 more ... | undefined; attachments?: unknown; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(445,54): error TS2339: Property 'conversationId' does not exist on type '{}'.
+server/storage.ts(504,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { type: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; payload: unknown; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; isRead?: boolean | ... 2 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ type: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; payload: unknown; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; isRead?: boolean | ... 2 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ type: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; payload: unknown; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; isRead?: boolean | ... 2 more ... | undefined; }': type, userId, payload
+  Overload 2 of 2, '(values: { type: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; payload: unknown; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; isRead?: boolean | ... 2 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ type: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; payload: unknown; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; isRead?: boolean | ... 2 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ type: string | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<string, any>; payload: unknown; createdAt?: Date | SQL<...> | Placeholder<...> | null | undefined; isRead?: boolean | ... 2 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(548,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { body: string | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; ... 15 more ...; canonical?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ body: string | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; ... 15 more ...; canonical?: string | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ body: string | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; ... 15 more ...; canonical?: string | ... 3 more ... | undefined; }': body, title, slug
+  Overload 2 of 2, '(values: { body: string | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; ... 15 more ...; canonical?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ body: string | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; ... 15 more ...; canonical?: string | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ body: string | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; ... 15 more ...; canonical?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(635,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; duration?: string | SQL<unknown> | Placeholder<...> | null | undefined; ... 23 more ...; syllabusUrl?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; duration?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 23 more ...; syllabusUrl?: string | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; duration?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 23 more ...; syllabusUrl?: string | ... 3 more ... | undefined; }': name, slug
+  Overload 2 of 2, '(values: { name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; duration?: string | SQL<unknown> | Placeholder<...> | null | undefined; ... 23 more ...; syllabusUrl?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; duration?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 23 more ...; syllabusUrl?: string | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; duration?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 23 more ...; syllabusUrl?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(732,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; bodyMdx: string | SQL<unknown> | Placeholder<...>; ... 12 more ...; ctaLink?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; bodyMdx: string | SQL<unknown> | Placeholder<string, any>; ... 12 more ...; ctaLink?: string | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; bodyMdx: string | SQL<unknown> | Placeholder<string, any>; ... 12 more ...; ctaLink?: string | ... 3 more ... | undefined; }': title, slug, bodyMdx
+  Overload 2 of 2, '(values: { title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; bodyMdx: string | SQL<unknown> | Placeholder<...>; ... 12 more ...; ctaLink?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; bodyMdx: string | SQL<unknown> | Placeholder<string, any>; ... 12 more ...; ctaLink?: string | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ title: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; bodyMdx: string | SQL<unknown> | Placeholder<string, any>; ... 12 more ...; ctaLink?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+server/storage.ts(804,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }'.
+      Type '{}' is missing the following properties from type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }': name, slug
+  Overload 2 of 2, '(values: { name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }[]'.
+      Type '{}' is missing the following properties from type '{ name: string | SQL<unknown> | Placeholder<string, any>; slug: string | SQL<unknown> | Placeholder<string, any>; type?: string | SQL<unknown> | Placeholder<string, any> | null | undefined; ... 20 more ...; updatedBy?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 35 more.
+shared/schema.ts(55,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(78,5): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(82,20): error TS2339: Property 'universityId' does not exist on type '{}'.
+shared/schema.ts(82,41): error TS2339: Property 'degreeId' does not exist on type '{}'.
+shared/schema.ts(103,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(149,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(174,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(194,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(214,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(240,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(264,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(289,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(309,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(331,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(349,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(383,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(429,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(459,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(486,3): error TS2322: Type 'boolean' is not assignable to type 'never'.
+shared/schema.ts(507,3): error TS2322: Type 'boolean' is not assignable to type 'never'.

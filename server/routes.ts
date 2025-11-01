@@ -219,12 +219,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ============ HELPER FUNCTIONS ============
+
+  // Helper function to get authenticated user ID safely
+  const getAuthenticatedUserId = (req: any): string => {
+    const user = req.user;
+    
+    if (!user) {
+      console.error("[getAuthenticatedUserId] No user found in request");
+      throw new Error("Unauthorized: No user session");
+    }
+
+    // For Replit Auth users (students) - claims.sub is always string
+    if (user.claims?.sub) {
+      return user.claims.sub;
+    }
+    
+    // For university members and admins - id is number, convert to string for consistency
+    if (user.id !== undefined && user.id !== null) {
+      return String(user.id);
+    }
+
+    // Log unexpected user structure for debugging
+    console.error("[getAuthenticatedUserId] User object missing both claims.sub and id:", {
+      hasUser: !!user,
+      hasClaims: !!user.claims,
+      hasId: user.id !== undefined,
+      role: user.role,
+    });
+    
+    throw new Error("Unauthorized: Unable to determine user ID");
+  };
+
   // ============ TEST RESULTS ROUTES ============
   
   // Save test result (protected - requires authentication)
   app.post("/api/test-results", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const validatedData = insertTestResultSchema.parse({
         ...req.body,
         userId,
@@ -241,7 +273,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all test results for current user (protected)
   app.get("/api/test-results", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const results = await storage.getUserTestResults(userId);
       res.json(results);
     } catch (error) {
@@ -253,7 +285,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get latest test result for current user with recommended universities (protected)
   app.get("/api/test-results/latest", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const result = await storage.getLatestTestResult(userId);
       
       if (!result) {
@@ -279,7 +311,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Add favorite (protected)
   app.post("/api/favorites", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const validatedData = insertFavoriteSchema.parse({
         ...req.body,
         userId,
@@ -313,7 +345,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all favorites for current user (protected)
   app.get("/api/favorites", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const favorites = await storage.getUserFavorites(userId);
       res.json(favorites);
     } catch (error) {
@@ -325,7 +357,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Check if item is favorited (protected)
   app.get("/api/favorites/check", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const { universityId, degreeId } = req.query;
       
       const isFav = await storage.isFavorite(
@@ -346,7 +378,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create lead when student contacts university (protected)
   app.post("/api/leads", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const validatedData = insertUniversityLeadSchema.parse({
         ...req.body,
         userId,
@@ -363,7 +395,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all leads for current user (protected)
   app.get("/api/leads", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = getAuthenticatedUserId(req);
       const leads = await storage.getUserLeads(userId);
       res.json(leads);
     } catch (error) {
@@ -373,19 +405,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ============ MESSAGING ENDPOINTS ============
-
-  // Helper function to get authenticated user ID safely
-  const getAuthenticatedUserId = (req: any): string => {
-    // For Replit Auth users (students)
-    if (req.user.claims && req.user.claims.sub) {
-      return req.user.claims.sub;
-    }
-    // For university members (direct user.id)
-    if (req.user.id) {
-      return req.user.id.toString();
-    }
-    throw new Error("Unable to determine user ID");
-  };
 
   // Helper to check if user is participant in conversation
   const isUserParticipant = async (conversationId: number, userId: string, user?: any): Promise<boolean> => {
