@@ -75,13 +75,12 @@ export function AdminLoginButton() {
   return (
     <>
       <Button
-        size="sm"
         variant="ghost"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 right-4 z-50 gap-2 text-xs opacity-40 hover:opacity-100 transition-opacity"
+        className="fixed bottom-4 right-4 z-50 gap-2 text-sm opacity-70 hover:opacity-100 transition-opacity bg-background/80 backdrop-blur-sm border shadow-lg"
         data-testid="button-admin-login-trigger"
       >
-        <Shield className="w-3 h-3" />
+        <Shield className="w-4 h-4" />
         Administrador
       </Button>
 
