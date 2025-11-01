@@ -1,7 +1,14 @@
 # UNISAM - University Matching Platform
 
 ## Overview
-UNISAM is a web application designed to help Spanish students (16-21) find their ideal university through a personalized matching system. It provides a compatibility test, detailed university/degree information, and educational content. The platform aims to simplify the university selection process, reduce anxiety, and maximize student engagement by offering personalized recommendations with match percentages. The primary goal is to maximize compatibility test completions from the Hero section.
+UNISAM is a web application designed to help Spanish students (16-21) find their ideal university through a personalized matching system. It provides a compatibility test, detailed university/degree information, educational content, and a bidirectional messaging system connecting students with universities. The platform aims to simplify the university selection process, reduce anxiety, and maximize student engagement by offering personalized recommendations with match percentages. The primary goal is to maximize compatibility test completions from the Hero section.
+
+## Recent Updates (Nov 1, 2025)
+- **Routing Fix**: Moved `/universidad/:slug` route after specific university routes to prevent routing conflicts
+- **Authentication Fix**: Updated passport serialization to handle both Replit Auth and university email/password sessions
+- **Participant Access**: University members can now access conversations from their university without being explicitly added as participants
+- **API Endpoint Separation**: ConversationList component now accepts configurable endpoint (students use `/api/conversations`, universities use `/api/universidad/conversations`)
+- **Test Data**: Created seed user `admin@ucm.es` (password: SecurePassword123!) for E2E testing
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

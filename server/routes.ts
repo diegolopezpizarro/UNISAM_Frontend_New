@@ -199,9 +199,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   };
 
   // Helper to check if user is participant in conversation
-  const isUserParticipant = async (conversationId: number, userId: string): Promise<boolean> => {
+  const isUserParticipant = async (conversationId: number, userId: string, user?: any): Promise<boolean> => {
     const participants = await storage.getConversationParticipants(conversationId);
-    return participants.some(p => p.userId === userId);
+    const isDirectParticipant = participants.some(p => p.userId === userId);
+    
+    if (isDirectParticipant) {
+      return true;
+    }
+    
+    // University members can access conversations from their university even if not yet added as participant
+    if (user && (user.role === "university_admin" || user.role === "university_agent")) {
+      const conversation = await storage.getConversation(conversationId);
+      if (conversation && conversation.universityId === user.universityProfileId) {
+        return true;
+      }
+    }
+    
+    return false;
   };
 
   // Create new conversation (protected - students only)
@@ -271,7 +285,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Verify user is a participant
-      const isParticipant = await isUserParticipant(id, userId);
+      const isParticipant = await isUserParticipant(id, userId, req.user);
       if (!isParticipant) {
         return res.status(403).json({ message: "Access denied: You are not a participant in this conversation" });
       }
@@ -300,7 +314,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Verify user is a participant
-      const isParticipant = await isUserParticipant(id, userId);
+      const isParticipant = await isUserParticipant(id, userId, req.user);
       if (!isParticipant) {
         return res.status(403).json({ message: "Access denied: You are not a participant in this conversation" });
       }
@@ -325,7 +339,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Verify user is a participant
-      const isParticipant = await isUserParticipant(conversationId, userId);
+      const isParticipant = await isUserParticipant(conversationId, userId, req.user);
       if (!isParticipant) {
         return res.status(403).json({ message: "Access denied: You are not a participant in this conversation" });
       }

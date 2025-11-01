@@ -39,7 +39,6 @@ function Router() {
           <Route path="/test" component={Test} />
           <Route path="/resultados" component={Results} />
           <Route path="/universidades" component={Universities} />
-          <Route path="/universidad/:slug" component={UniversityDetail} />
           <Route path="/grados" component={Degrees} />
           <Route path="/grado/:slug" component={DegreeDetail} />
           <Route path="/blog" component={Blog} />
@@ -52,6 +51,7 @@ function Router() {
           <Route path="/universidad/login" component={UniversityLogin} />
           <Route path="/universidad/dashboard" component={UniversityDashboard} />
           <Route path="/universidad/conversaciones" component={UniversityConversations} />
+          <Route path="/universidad/:slug" component={UniversityDetail} />
           <Route path="/legal/privacidad" component={LegalPrivacy} />
           <Route path="/legal/terminos" component={LegalTerms} />
           <Route path="/legal/cookies" component={LegalCookies} />

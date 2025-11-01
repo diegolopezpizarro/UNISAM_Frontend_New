@@ -104,6 +104,7 @@ export default function UniversityConversations() {
             <div className="grid md:grid-cols-[350px_1fr] gap-4">
               <div className="border-r pr-4">
                 <ConversationList
+                  apiEndpoint="/api/universidad/conversations"
                   onSelectConversation={setSelectedConversationId}
                   selectedId={selectedConversationId}
                 />

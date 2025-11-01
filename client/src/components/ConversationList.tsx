@@ -18,12 +18,13 @@ interface Conversation {
 interface ConversationListProps {
   selectedId: number | null;
   onSelectConversation: (id: number) => void;
+  apiEndpoint?: string; // Optional: defaults to student endpoint
 }
 
-export function ConversationList({ selectedId, onSelectConversation }: ConversationListProps) {
+export function ConversationList({ selectedId, onSelectConversation, apiEndpoint = "/api/conversations" }: ConversationListProps) {
   // Fetch conversations with polling every 10 seconds
   const { data: conversations = [], isLoading } = useQuery<Conversation[]>({
-    queryKey: ["/api/conversations"],
+    queryKey: [apiEndpoint],
     refetchInterval: 10000,
   });
 
