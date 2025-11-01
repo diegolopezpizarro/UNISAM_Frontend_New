@@ -108,8 +108,17 @@ export async function setupAuth(app: Express) {
   };
 
   // Serialize user for session storage
-  // Handles both Replit Auth users and university members
+  // Handles Replit Auth users, university members, and admins
   passport.serializeUser((user: any, cb) => {
+    // Admin users have role === 'admin'
+    if (user.role === 'admin') {
+      return cb(null, {
+        type: 'admin',
+        id: user.id,
+        username: user.username,
+        email: user.email,
+      });
+    }
     // University members have universityProfileId
     if (user.universityProfileId) {
       return cb(null, {
@@ -128,6 +137,16 @@ export async function setupAuth(app: Express) {
       // Replit Auth user - return as-is
       if (serialized.type === 'replit') {
         return cb(null, serialized.data);
+      }
+
+      // Admin user - return session data
+      if (serialized.type === 'admin') {
+        return cb(null, {
+          id: serialized.id,
+          username: serialized.username,
+          email: serialized.email,
+          role: 'admin',
+        });
       }
 
       // University member - fetch from database

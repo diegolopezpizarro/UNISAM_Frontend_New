@@ -174,14 +174,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get current authenticated user
   app.get("/api/auth/user", isAuthenticated, async (req: any, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user) {
-        return res.status(404).json({ message: "User not found" });
+      const user = req.user;
+
+      // Check if user is an admin
+      if (user.role === "admin") {
+        return res.json({
+          id: user.id,
+          username: user.username,
+          email: user.email,
+          role: "admin",
+        });
       }
-      
-      res.json(user);
+
+      // Check if user is a university member
+      if (user.role === "university_admin" || user.role === "university_agent") {
+        return res.json({
+          id: user.id,
+          email: user.email,
+          role: user.role,
+          universityId: user.universityId,
+        });
+      }
+
+      // Otherwise, it's a Replit Auth user (student)
+      if (user.claims && user.claims.sub) {
+        const userId = user.claims.sub;
+        const studentUser = await storage.getUser(userId);
+        
+        if (!studentUser) {
+          return res.status(404).json({ message: "User not found" });
+        }
+        
+        return res.json(studentUser);
+      }
+
+      return res.status(404).json({ message: "User not found" });
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
@@ -636,24 +663,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Login admin (PUBLIC)
   app.post("/api/admin/login", async (req: Request, res: Response) => {
+    console.log("[ADMIN LOGIN] Request received:", { username: req.body.username });
     try {
       const { username, password } = req.body;
 
       if (!username || !password) {
+        console.log("[ADMIN LOGIN] Missing credentials");
         return res.status(400).json({ message: "Usuario y contraseña requeridos" });
       }
 
       // Ensure default admin exists
+      console.log("[ADMIN LOGIN] Ensuring default admin exists");
       await ensureDefaultAdmin();
 
       const admin = await storage.getAdminByUsername(username);
       if (!admin) {
+        console.log("[ADMIN LOGIN] Admin not found:", username);
         return res.status(401).json({ message: "Credenciales inválidas" });
       }
 
       // Verify password with argon2
+      console.log("[ADMIN LOGIN] Verifying password");
       const isValid = await argon2.verify(admin.passwordHash, password);
       if (!isValid) {
+        console.log("[ADMIN LOGIN] Invalid password");
         return res.status(401).json({ message: "Credenciales inválidas" });
       }
 
@@ -665,12 +698,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         role: "admin",
       };
 
+      console.log("[ADMIN LOGIN] Creating session for:", userForSession);
       req.login(userForSession, (err) => {
         if (err) {
-          console.error("Error creating admin session:", err);
+          console.error("[ADMIN LOGIN] Error creating admin session:", err);
           return res.status(500).json({ message: "Error al crear sesión" });
         }
 
+        console.log("[ADMIN LOGIN] Session created successfully");
         // Don't return password hash
         const { passwordHash: _, ...adminData } = admin;
         res.json({ 
@@ -679,7 +714,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       });
     } catch (error: any) {
-      console.error("Error logging in admin:", error);
+      console.error("[ADMIN LOGIN] Error logging in admin:", error);
       res.status(400).json({ message: error.message || "Error al iniciar sesión" });
     }
   });

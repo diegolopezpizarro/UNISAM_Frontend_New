@@ -14,6 +14,16 @@ UNISAM is a web application designed to help Spanish students (16-21) find their
 - **Authentication Fix**: Updated passport serialization to handle both Replit Auth and university email/password sessions
 - **Participant Access**: University members can now access conversations from their university without being explicitly added as participants
 - **API Endpoint Separation**: ConversationList component now accepts configurable endpoint (students use `/api/conversations`, universities use `/api/universidad/conversations`)
+- **Administrator System**: Implemented complete admin authentication and invitation code management system
+  - Created `admins` and `invitation_codes` database tables
+  - Admin authentication with username "Unisam2025" and password "Lagasca 56" using argon2 hashing
+  - AdminLoginButton: floating button in bottom-right corner for admin access
+  - AdminDashboard: management interface with tabs for invitation codes, universities, courses, blog, and content
+  - Invitation code system: admin creates codes linked to specific university names
+  - University registration security: requires valid invitation code AND exact university name match
+  - Passport serialization updated to support admins, university members, and Replit Auth users
+  - Middleware `requireAdmin` protects admin-only routes
+  - API endpoints: POST /api/admin/login, POST /api/admin/invitation-codes, GET /api/admin/invitation-codes
 - **Test Data**: Created seed user `admin@ucm.es` (password: SecurePassword123!) for E2E testing
 
 ## User Preferences
