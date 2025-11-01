@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTASticky } from "@/components/CTASticky";
+import { AdminLoginButton } from "@/components/AdminLoginButton";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Test from "@/pages/Test";
@@ -25,6 +26,7 @@ import Messages from "@/pages/Messages";
 import UniversityLogin from "@/pages/UniversityLogin";
 import UniversityDashboard from "@/pages/UniversityDashboard";
 import UniversityConversations from "@/pages/UniversityConversations";
+import AdminDashboard from "@/pages/AdminDashboard";
 import LegalPrivacy from "@/pages/LegalPrivacy";
 import LegalTerms from "@/pages/LegalTerms";
 import LegalCookies from "@/pages/LegalCookies";
@@ -48,6 +50,7 @@ function Router() {
           <Route path="/soporte" component={Support} />
           <Route path="/cuenta" component={Account} />
           <Route path="/mensajes" component={Messages} />
+          <Route path="/admin" component={AdminDashboard} />
           <Route path="/universidad/login" component={UniversityLogin} />
           <Route path="/universidad/dashboard" component={UniversityDashboard} />
           <Route path="/universidad/conversaciones" component={UniversityConversations} />
@@ -70,6 +73,7 @@ function App() {
       <ThemeProvider>
         <TooltipProvider>
           <Toaster />
+          <AdminLoginButton />
           <Router />
         </TooltipProvider>
       </ThemeProvider>
