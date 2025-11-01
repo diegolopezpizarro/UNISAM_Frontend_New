@@ -56,9 +56,9 @@ export default function UniversityDetail() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="mb-4">
             <Link href="/universidades">
-              <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-back">
+              <span className="text-sm text-muted-foreground hover:text-foreground cursor-pointer" data-testid="link-back">
                 ← Volver a universidades
-              </a>
+              </span>
             </Link>
           </div>
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">

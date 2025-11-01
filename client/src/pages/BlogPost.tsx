@@ -101,10 +101,10 @@ Utiliza herramientas como UNISAM para comparar diferentes opciones de forma obje
       <div className="bg-card border-b">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link href="/blog">
-            <a className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6" data-testid="link-back">
+            <span className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6 cursor-pointer" data-testid="link-back">
               <ArrowLeft className="h-4 w-4" />
               Volver al blog
-            </a>
+            </span>
           </Link>
           <Badge className="mb-4" data-testid="badge-category">{post.category}</Badge>
           <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-post-title">

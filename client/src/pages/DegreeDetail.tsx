@@ -45,9 +45,9 @@ export default function DegreeDetail() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="mb-4">
             <Link href="/grados">
-              <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-back">
+              <span className="text-sm text-muted-foreground hover:text-foreground cursor-pointer" data-testid="link-back">
                 ← Volver a grados
-              </a>
+              </span>
             </Link>
           </div>
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
@@ -58,9 +58,9 @@ export default function DegreeDetail() {
               <div className="flex items-center gap-2 text-muted-foreground mb-4">
                 <Building2 className="h-4 w-4" />
                 <Link href={`/universidad/${degree.universitySlug}`}>
-                  <a className="hover:underline" data-testid="link-university">
+                  <span className="hover:underline cursor-pointer" data-testid="link-university">
                     {degree.university}
-                  </a>
+                  </span>
                 </Link>
               </div>
               <div className="flex flex-wrap gap-2">
