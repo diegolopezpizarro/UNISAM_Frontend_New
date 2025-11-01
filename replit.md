@@ -101,6 +101,27 @@ Implemented complete authentication system using **Replit Auth Blueprint** to en
 
 ## Recent Development History
 
+### Critical Bugfix: Firefox Crash from Redirect Loop (November 1, 2025)
+**Problem:** Users reported Firefox completely crashing when clicking "Iniciar sesión" button.
+
+**Root Cause:** Account.tsx had a `useEffect` that automatically redirected to `/api/login` when user was not authenticated, creating an infinite redirect loop:
+1. User clicks login → redirects to `/api/login`
+2. User cancels or error occurs → returns to app
+3. `useEffect` detects unauthenticated → redirects again
+4. Infinite loop → Firefox crash
+
+**Solution Applied:**
+- Removed automatic redirect `useEffect` from Account.tsx (lines 15-19)
+- Account page now shows friendly login prompt UI without forcing redirect
+- User decides when to login by clicking button manually
+- Audited codebase: confirmed no other components have similar redirect loops
+
+**Verification:**
+- E2E test confirmed no automatic redirects occur
+- Login flow works correctly when user clicks button
+- No redirect loop when navigating back after canceling login
+- Firefox stability restored
+
 ### Logo Birrete Redesign (October 31, 2025)
 Implemented custom SVG birrete (graduation cap) with maximum precision according to detailed specifications:
 
