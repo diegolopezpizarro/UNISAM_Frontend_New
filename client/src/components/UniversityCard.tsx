@@ -64,18 +64,22 @@ export function UniversityCard({ university, showMatch }: UniversityCardProps) {
             <GraduationCap className="h-4 w-4" />
             Nota: {university.gradeRequirement}
           </span>
-          <span className="flex items-center gap-1" data-testid="text-university-language">
-            <Globe className="h-4 w-4" />
-            {university.languages.join(", ")}
-          </span>
+          {university.languages && university.languages.length > 0 && (
+            <span className="flex items-center gap-1" data-testid="text-university-language">
+              <Globe className="h-4 w-4" />
+              {university.languages.join(", ")}
+            </span>
+          )}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {university.modalities.map((modality) => (
-            <Badge key={modality} variant="outline" className="text-xs" data-testid={`badge-modality-${modality.toLowerCase()}`}>
-              {modality}
-            </Badge>
-          ))}
-        </div>
+        {university.modalities && university.modalities.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {university.modalities.map((modality) => (
+              <Badge key={modality} variant="outline" className="text-xs" data-testid={`badge-modality-${modality.toLowerCase()}`}>
+                {modality}
+              </Badge>
+            ))}
+          </div>
+        )}
         <Link href={`/universidad/${university.slug}`}>
           <Button variant="outline" className="w-full" data-testid="button-view-university">
             Ver ficha completa

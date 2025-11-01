@@ -25,6 +25,25 @@ UNISAM is a web application designed to help Spanish students (16-21) find their
   - Middleware `requireAdmin` protects admin-only routes
   - API endpoints: POST /api/admin/login, POST /api/admin/invitation-codes, GET /api/admin/invitation-codes
 - **Test Data**: Created seed user `admin@ucm.es` (password: SecurePassword123!) for E2E testing
+- **Complete CMS System (Nov 1, 2025)**: Implemented comprehensive Content Management System
+  - **Database Schema**: Created 6 new tables (blog_posts, degrees, content_pages, media_assets, audit_log, tags) and expanded university_profiles with CMS fields (SEO metadata, JSONB arrays, status workflow, publishAt scheduling)
+  - **Storage Layer**: 24 CRUD functions in server/storage.ts for managing blog posts, degrees, content pages, and universities with filtering, pagination, search, and soft-delete capabilities
+  - **Backend APIs**: 28 RESTful endpoints - 14 admin-protected endpoints (POST/GET/PATCH/DELETE for each entity) and 14 public read-only endpoints (only published content)
+  - **AdminDashboard**: Full-featured admin panel at /admin with 4 tabs:
+    - Universities: Manage university profiles with complete metadata (name, slug, type, descriptions, campuses JSONB, costs JSONB, scholarships JSONB, accreditations array, languages array, images array, SEO fields, status, publishAt)
+    - Degrees: Manage degree programs with university FK, arrays for accreditations/images/tags, academic details (branch, modality, campus, duration, ECTS, price, requirements, outcomes, syllabus URL)
+    - Blog: Manage blog posts with MDX body content (20-row textarea), tags array, cover image, category, canonical URL, publishedAt timestamp
+    - Content: Manage static content pages (methodology, about, hero) with MDX bodies, hero images, CTA fields (text/link), SEO metadata
+  - **Frontend Integration**: Connected 8 public pages (Universities, UniversityDetail, Degrees, DegreeDetail, Blog, BlogPost, Methodology, About) to database APIs using TanStack Query
+  - **Critical Fixes**:
+    - Fixed queryKeys to use URL interpolation (e.g., `/api/universities/${slug}`) instead of array format to work with default fetcher
+    - Modified isAuthenticated middleware to support admin sessions without OAuth tokens (admin/university_admin/university_agent now bypass OAuth token checks)
+    - Added null-checking in UniversityCard for optional fields (modalities, languages) to prevent runtime crashes
+  - **Status Workflow**: All entities support draft → published → archived lifecycle with publishAt scheduling
+  - **Data Tracking**: createdBy/updatedBy fields track content authors, soft-delete preserves data
+  - **Validation**: Zod schemas validate all form inputs and API payloads
+  - **User Experience**: React Hook Form, loading states, error handling, success toasts, badge status indicators
+  - **Test Coverage**: E2E tests validated complete flow: admin login → create university → publish → verify in public frontend
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

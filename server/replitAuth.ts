@@ -207,7 +207,18 @@ export async function setupAuth(app: Express) {
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   const user = req.user as any;
 
-  if (!req.isAuthenticated() || !user.expires_at) {
+  if (!req.isAuthenticated()) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  // Admin users and university members don't have OAuth tokens
+  // They only need to be authenticated via passport session
+  if (user.role === 'admin' || user.role === 'university_admin' || user.role === 'university_agent') {
+    return next();
+  }
+
+  // For Replit Auth users, check OAuth token expiration
+  if (!user.expires_at) {
     return res.status(401).json({ message: "Unauthorized" });
   }
 

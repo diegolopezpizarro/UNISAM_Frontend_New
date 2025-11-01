@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Shield } from "lucide-react";
 
 const adminLoginSchema = z.object({
@@ -50,14 +50,21 @@ export function AdminLoginButton() {
       const res = await apiRequest("POST", "/api/admin/login", formData);
       return await res.json();
     },
-    onSuccess: () => {
+    onSuccess: async () => {
+      // Invalidate auth query to fetch with new session cookie
+      await queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      
       toast({
         title: "Login exitoso",
         description: "Bienvenido, administrador",
       });
       setOpen(false);
       form.reset();
-      setLocation("/admin");
+      
+      // Small delay to ensure cookie is set before navigation
+      setTimeout(() => {
+        setLocation("/admin");
+      }, 100);
     },
     onError: (error: any) => {
       toast({
@@ -79,7 +86,7 @@ export function AdminLoginButton() {
         onClick={() => setOpen(true)}
         className="fixed bottom-20 right-4 z-[9999] gap-2 shadow-xl"
         style={{ position: 'fixed', bottom: '5rem', right: '1rem' }}
-        data-testid="button-admin-login-trigger"
+        data-testid="button-admin-login"
       >
         <Shield className="w-4 h-4" />
         Administrador
