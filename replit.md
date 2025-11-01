@@ -12,10 +12,17 @@ Preferred communication style: Simple, everyday language.
 The frontend is built with React 18 and TypeScript, using Vite as the build tool. Wouter is used for lightweight client-side routing, and TanStack Query manages server state. The UI is developed using Tailwind CSS with the shadcn/ui component library. The design system is inspired by Apple's clarity and North Face's aspirational energy, featuring automatic dark mode detection, a system font stack, and WCAG AA accessibility compliance. Key UI patterns include a sticky CTA button, a multi-step progress bar, match percentage badges, card-based layouts, and a chatbot modal.
 
 ### Backend Architecture
-The backend uses Express.js with TypeScript. It currently employs a minimal setup with an in-memory storage interface for rapid prototyping, designed for easy swap to database-backed storage. API endpoints are RESTful and prefixed with `/api`.
+The backend uses Express.js with TypeScript and PostgreSQL for data persistence. **Replit Auth** integration provides multi-provider authentication (Google, Apple, GitHub, X/Twitter, Email/Password) with session management via PostgreSQL. API endpoints are RESTful and prefixed with `/api`, with protected routes secured by `isAuthenticated` middleware.
 
 ### Data Storage
-Drizzle ORM is configured for PostgreSQL, with a schema located in `shared/schema.ts` and push-based migrations. A basic user table with UUID primary keys is in place. An abstract `IStorage` interface allows for seamless migration from the current `MemStorage` (in-memory) to a persistent database.
+**PostgreSQL Database** with Drizzle ORM for type-safe queries. Schema (`shared/schema.ts`) includes:
+- **sessions**: Session storage for Replit Auth (required)
+- **users**: User profiles (id, email, firstName, lastName, profileImageUrl)
+- **test_results**: Stores compatibility test answers per user (jsonb format)
+- **favorites**: User-saved universities/degrees with foreign key to users
+- **university_leads**: Tracks student-university contact events with status tracking
+
+Storage abstraction layer (`DatabaseStorage` implementing `IStorage`) enables clean separation between business logic and data access.
 
 ### Key Features & Pages
 The platform includes core user flows for Home, Compatibility Test, Results, University catalog and detail pages, Degree program catalog and detail pages, Blog, and Blog Post pages. Supporting pages cover Methodology, About UNISAM, Support (with chatbot), Account, and legal information. Interactive components include a persistent CTA button, custom primary buttons, university match result cards, step indicators, an animated progress bar, a chatbot, a comparison drawer, and filterable bars.
@@ -55,6 +62,42 @@ React + Vite were chosen over Next.js for a simpler development workflow, faster
 -   **React Hook Form**: Form state management.
 -   **@hookform/resolvers**: Validation resolver for Zod.
 -   **Zod**: Schema validation.
+
+## Authentication & User System
+
+### Phase 1: Multi-Provider Authentication (November 1, 2025)
+Implemented complete authentication system using **Replit Auth Blueprint** to enable student accounts:
+
+**Authentication Providers:**
+- Google, Apple, GitHub, X/Twitter, and Email/Password sign-in
+- OpenID Connect (OIDC) protocol with automatic token refresh
+- Session persistence via PostgreSQL `sessions` table
+- Middleware: `isAuthenticated` protects all sensitive API routes
+
+**User Features:**
+- **Test Results Persistence**: Automatic save when authenticated users complete compatibility test
+- **Favorites System**: Save universities and degree programs for quick access  
+- **University Leads**: Track contact events when students reach out to universities
+- **Dashboard Page** (`/cuenta`): Protected route showing profile, latest test, favorites, and leads
+
+**Frontend Integration:**
+- `useAuth()` hook exposes `user`, `isAuthenticated`, `isLoading` state
+- Navbar shows Login button (unauthenticated) or Avatar dropdown with Logout (authenticated)
+- Account page auto-redirects to login prompt if not authenticated
+- Toast notifications on test save success/failure
+
+**API Endpoints (all protected except auth flow):**
+- `/api/auth/user` - GET current user profile
+- `/api/test-results` - POST save test, GET all user tests
+- `/api/test-results/latest` - GET most recent test
+- `/api/favorites` - POST add, GET list, DELETE by id
+- `/api/favorites/check` - GET check if item is favorited
+- `/api/leads` - POST create lead, GET all user leads
+
+**Technical Stack:**
+- Server: `openid-client` + `passport` + `express-session` + `connect-pg-simple`
+- Client: TanStack Query for auth state, React Router (wouter) for redirects
+- Security: HTTP-only cookies, CSRF protection, secure session storage
 
 ## Recent Development History
 

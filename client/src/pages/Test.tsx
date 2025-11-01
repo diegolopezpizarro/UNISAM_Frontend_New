@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
 import { ProgressBar } from "@/components/ProgressBar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -8,23 +9,54 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Test() {
   const [, setLocation] = useLocation();
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const totalSteps = 7;
+  const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
 
   const interests = [
     "Tecnología", "Ciencias", "Arte y Diseño", "Negocios",
     "Salud", "Derecho", "Educación", "Ingeniería"
   ];
 
+  const saveTestMutation = useMutation({
+    mutationFn: async (testData: { answers: Record<string, any> }) => {
+      return await apiRequest("POST", "/api/test-results", testData);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Resultados guardados",
+        description: "Tus respuestas se han guardado correctamente. Puedes verlas en tu cuenta.",
+      });
+      setLocation("/resultados");
+    },
+    onError: (error) => {
+      console.error("Error saving test results:", error);
+      toast({
+        title: "Error al guardar",
+        description: "No pudimos guardar tus respuestas, pero aún puedes ver los resultados.",
+        variant: "destructive",
+      });
+      setLocation("/resultados");
+    },
+  });
+
   const handleNext = () => {
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1);
     } else {
-      setLocation("/resultados");
+      if (isAuthenticated) {
+        saveTestMutation.mutate({ answers });
+      } else {
+        setLocation("/resultados");
+      }
     }
   };
 
@@ -303,8 +335,16 @@ export default function Test() {
             >
               Atrás
             </Button>
-            <Button onClick={handleNext} data-testid="button-next">
-              {currentStep === totalSteps ? "Ver resultados" : "Siguiente"}
+            <Button 
+              onClick={handleNext} 
+              disabled={saveTestMutation.isPending}
+              data-testid="button-next"
+            >
+              {saveTestMutation.isPending 
+                ? "Guardando..." 
+                : currentStep === totalSteps 
+                  ? "Ver resultados" 
+                  : "Siguiente"}
             </Button>
           </div>
         </Card>
