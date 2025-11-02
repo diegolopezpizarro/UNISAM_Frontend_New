@@ -66,6 +66,17 @@ interface InvitationCode {
   usedAt: string | null;
 }
 
+interface UserWithStatus {
+  id: string;
+  email: string | null;
+  createdAt: string;
+  updatedAt: string;
+  testCount: number;
+  favoritesCount: number;
+  conversationsCount: number;
+  status: "registered" | "tested" | "favorites" | "active";
+}
+
 // University interface matching UniversityProfile schema
 interface University {
   id: number;
@@ -264,6 +275,106 @@ const contentPageFormSchema = z.object({
 });
 
 type ContentPageFormValues = z.infer<typeof contentPageFormSchema>;
+
+function UsersTab() {
+  const { data: users, isLoading } = useQuery<UserWithStatus[]>({
+    queryKey: ["/api/admin/users"],
+  });
+
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case "active":
+        return (
+          <Badge variant="default" className="gap-1 bg-green-500 hover:bg-green-600" data-testid={`status-active`}>
+            <CheckCircle className="w-3 h-3" />
+            Activo
+          </Badge>
+        );
+      case "favorites":
+        return (
+          <Badge variant="default" className="gap-1 bg-blue-500 hover:bg-blue-600" data-testid={`status-favorites`}>
+            <CheckCircle className="w-3 h-3" />
+            Con Favoritos
+          </Badge>
+        );
+      case "tested":
+        return (
+          <Badge variant="default" className="gap-1 bg-yellow-500 hover:bg-yellow-600" data-testid={`status-tested`}>
+            <CheckCircle className="w-3 h-3" />
+            Test Completado
+          </Badge>
+        );
+      case "registered":
+        return (
+          <Badge variant="secondary" className="gap-1" data-testid={`status-registered`}>
+            <XCircle className="w-3 h-3" />
+            Registrado
+          </Badge>
+        );
+      default:
+        return <Badge variant="outline">Desconocido</Badge>;
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Usuarios Registrados</CardTitle>
+        <CardDescription>
+          Vista de todos los usuarios estudiantes y su progreso en el embudo de conversión
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <div className="flex justify-center py-8">
+            <p className="text-muted-foreground">Cargando usuarios...</p>
+          </div>
+        ) : !users || users.length === 0 ? (
+          <div className="flex justify-center py-8">
+            <p className="text-muted-foreground">No hay usuarios registrados</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Estado</TableHead>
+                  <TableHead className="text-center">Tests</TableHead>
+                  <TableHead className="text-center">Favoritos</TableHead>
+                  <TableHead className="text-center">Conversaciones</TableHead>
+                  <TableHead>Fecha de Registro</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {users.map((user) => (
+                  <TableRow key={user.id} data-testid={`user-row-${user.id}`}>
+                    <TableCell className="font-medium" data-testid={`user-email-${user.id}`}>
+                      {user.email || "Sin email"}
+                    </TableCell>
+                    <TableCell>{getStatusBadge(user.status)}</TableCell>
+                    <TableCell className="text-center" data-testid={`user-tests-${user.id}`}>
+                      {user.testCount}
+                    </TableCell>
+                    <TableCell className="text-center" data-testid={`user-favorites-${user.id}`}>
+                      {user.favoritesCount}
+                    </TableCell>
+                    <TableCell className="text-center" data-testid={`user-conversations-${user.id}`}>
+                      {user.conversationsCount}
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground">
+                      {format(new Date(user.createdAt), "dd/MM/yyyy HH:mm")}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
@@ -1289,6 +1400,9 @@ export default function AdminDashboard() {
             <TabsTrigger value="invitation-codes" data-testid="tab-invitation-codes">
               Códigos de Invitación
             </TabsTrigger>
+            <TabsTrigger value="users" data-testid="tab-users">
+              Usuarios
+            </TabsTrigger>
             <TabsTrigger value="universities" data-testid="tab-universities">
               Universidades
             </TabsTrigger>
@@ -1431,6 +1545,10 @@ export default function AdminDashboard() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="users" className="space-y-6">
+            <UsersTab />
           </TabsContent>
 
           <TabsContent value="universities" className="space-y-6">
