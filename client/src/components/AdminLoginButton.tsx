@@ -38,13 +38,6 @@ export function AdminLoginButton() {
   const [open, setOpen] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  
-  // Ocultar el botón si el usuario es universidad o admin
-  const isUniversityOrAdmin = user?.role === "admin" || user?.role === "university_admin" || user?.role === "university_agent";
-  
-  if (isUniversityOrAdmin) {
-    return null;
-  }
 
   const form = useForm<AdminLoginFormValues>({
     resolver: zodResolver(adminLoginSchema),
@@ -87,6 +80,13 @@ export function AdminLoginButton() {
   const onSubmit = (data: AdminLoginFormValues) => {
     loginMutation.mutate(data);
   };
+  
+  // Ocultar el botón si el usuario es universidad o admin
+  const isUniversityOrAdmin = user?.role === "admin" || user?.role === "university_admin" || user?.role === "university_agent";
+  
+  if (isUniversityOrAdmin) {
+    return null;
+  }
 
   return (
     <>

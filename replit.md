@@ -12,6 +12,12 @@ UNISAM is a web application designed to help Spanish students (16-21) find their
   - Student users see all navigation including: Test, Explora dropdown, Hacer test CTA button
   - Applied to both desktop and mobile navigation menus
 - **LSP Error Fixes**: Removed duplicate `name` props in UniversityLogin.tsx form inputs that were being overwritten by `{...field}` spread
+- **Test CTA Hiding for University/Admin Roles**: Implemented comprehensive role-based hiding of all test-related CTAs
+  - Hidden CTAs: "Descubre tu universidad", "Comenzar test", "Hacer el test ahora", "Comenzar ahora"
+  - Modified components: Home.tsx (3 CTAs), Hero.tsx, CTASticky.tsx (desktop + mobile), About.tsx, Methodology.tsx
+  - AdminLoginButton hidden for universidad/admin roles with proper React Hooks ordering (all hooks before early return)
+  - Pattern: `isStudent = !user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent")`
+  - E2E test verified: Universidad users (admin@ucm.es) see no test CTAs on any page
 
 ## Recent Updates (Nov 1, 2025)
 - **Data Persistence System**: Implemented complete persistence for test results, favorites, and university recommendations
