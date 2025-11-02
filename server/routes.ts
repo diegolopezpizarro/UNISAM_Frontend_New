@@ -838,6 +838,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Export test results to Google Sheets (PROTECTED - admin only)
+  app.post("/api/admin/export-test-results", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { exportTestResultsToGoogleSheets } = await import("./googleSheets");
+      
+      // Get all test results with user info
+      const testResults = await storage.getAllTestResultsWithUserInfo();
+      
+      if (testResults.length === 0) {
+        return res.status(400).json({ message: "No hay resultados de tests para exportar" });
+      }
+      
+      // Transform data for Google Sheets
+      const formattedResults = testResults.map(result => {
+        const answers = result.answers as any;
+        return {
+          userId: result.userId,
+          email: result.email,
+          name: result.email, // Using email as name since we don't have separate name field
+          createdAt: result.createdAt,
+          interests: answers.interests || [],
+          campusType: answers.campusType || '',
+          budget: answers.budget || 0,
+          languages: answers.languages || [],
+          modality: answers.modality || '',
+          learningStyle: answers.learningStyle || '',
+          grade: answers.grade || 0,
+        };
+      });
+      
+      // Export to Google Sheets
+      const result = await exportTestResultsToGoogleSheets(formattedResults);
+      
+      res.json({
+        message: "Datos exportados exitosamente a Google Sheets",
+        spreadsheetUrl: result.spreadsheetUrl,
+        spreadsheetId: result.spreadsheetId,
+        recordsExported: testResults.length,
+      });
+    } catch (error: any) {
+      console.error("Error exporting to Google Sheets:", error);
+      res.status(500).json({ 
+        message: "Error al exportar datos a Google Sheets",
+        error: error.message 
+      });
+    }
+  });
+
   // Hard delete user (PROTECTED - admin only)
   app.delete("/api/admin/users/:id", requireAdmin, async (req: Request, res: Response) => {
     try {

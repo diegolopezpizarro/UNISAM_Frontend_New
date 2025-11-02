@@ -95,6 +95,12 @@ export interface IStorage {
   saveTestResult(testResult: InsertTestResult): Promise<TestResult>;
   getUserTestResults(userId: string): Promise<TestResult[]>;
   getLatestTestResult(userId: string): Promise<TestResult | undefined>;
+  getAllTestResultsWithUserInfo(): Promise<Array<{
+    userId: string;
+    email: string | null;
+    createdAt: Date;
+    answers: any;
+  }>>;
 
   // Favorites operations
   addFavorite(favorite: InsertFavorite): Promise<Favorite>;
@@ -298,6 +304,31 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(testResults.createdAt))
       .limit(1);
     return result || undefined;
+  }
+
+  async getAllTestResultsWithUserInfo(): Promise<Array<{
+    userId: string;
+    email: string | null;
+    createdAt: Date;
+    answers: any;
+  }>> {
+    const results = await db
+      .select({
+        userId: testResults.userId,
+        email: users.email,
+        createdAt: testResults.createdAt,
+        answers: testResults.answers,
+      })
+      .from(testResults)
+      .leftJoin(users, eq(testResults.userId, users.id))
+      .orderBy(desc(testResults.createdAt));
+
+    return results.map(r => ({
+      userId: r.userId,
+      email: r.email,
+      createdAt: r.createdAt!,
+      answers: r.answers,
+    }));
   }
 
   // Favorites operations

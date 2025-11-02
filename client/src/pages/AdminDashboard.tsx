@@ -46,7 +46,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Shield, Plus, CheckCircle, XCircle, Edit, Archive, Search, Trash2, ChevronDown, ChevronUp } from "lucide-react";
+import { Shield, Plus, CheckCircle, XCircle, Edit, Archive, Search, Trash2, ChevronDown, ChevronUp, Download } from "lucide-react";
 import { format } from "date-fns";
 import { DeleteConfirmationDialog } from "@/components/DeleteConfirmationDialog";
 
@@ -315,6 +315,7 @@ function UsersTab({
   setExpandedUserId: (id: string | null) => void;
   handleDeleteUser: (user: UserWithStatus) => void;
 }) {
+  const { toast } = useToast();
   const { data: users, isLoading } = useQuery<UserWithStatus[]>({
     queryKey: ["/api/admin/users"],
   });
@@ -323,6 +324,34 @@ function UsersTab({
     queryKey: [`/api/admin/users/${expandedUserId}/details`],
     enabled: !!expandedUserId,
   });
+
+  const exportMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest("POST", "/api/admin/export-test-results", {});
+      return response.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Exportación exitosa",
+        description: `${data.recordsExported} resultados exportados a Google Sheets`,
+      });
+      // Open the spreadsheet in a new tab
+      if (data.spreadsheetUrl) {
+        window.open(data.spreadsheetUrl, '_blank');
+      }
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error al exportar",
+        description: error.message || "No se pudieron exportar los datos",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleExport = () => {
+    exportMutation.mutate();
+  };
 
   const toggleExpand = (userId: string) => {
     setExpandedUserId(expandedUserId === userId ? null : userId);
@@ -366,10 +395,23 @@ function UsersTab({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Usuarios Registrados</CardTitle>
-        <CardDescription>
-          Vista de todos los usuarios estudiantes y su progreso en el embudo de conversión
-        </CardDescription>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <CardTitle>Usuarios Registrados</CardTitle>
+            <CardDescription>
+              Vista de todos los usuarios estudiantes y su progreso en el embudo de conversión
+            </CardDescription>
+          </div>
+          <Button
+            onClick={handleExport}
+            disabled={exportMutation.isPending || !users || users.length === 0}
+            className="gap-2"
+            data-testid="button-export-google-sheets"
+          >
+            <Download className="w-4 h-4" />
+            {exportMutation.isPending ? "Exportando..." : "Exportar a Google Sheets"}
+          </Button>
+        </div>
       </CardHeader>
       <CardContent>
         {isLoading ? (
