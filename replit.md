@@ -3,6 +3,16 @@
 ## Overview
 UNISAM is a web application designed to help Spanish students (16-21) find their ideal university through a personalized matching system. It provides a compatibility test, detailed university/degree information, educational content, and a bidirectional messaging system connecting students with universities. The platform aims to simplify the university selection process, reduce anxiety, and maximize student engagement by offering personalized recommendations with match percentages. The primary goal is to maximize compatibility test completions from the Hero section.
 
+## Recent Updates (Nov 2, 2025)
+- **University Authentication Fix**: Fixed university login session detection by invalidating TanStack Query cache after successful login/register
+  - UniversityLogin.tsx now calls `queryClient.invalidateQueries(['/api/auth/user'])` after successful authentication
+  - This ensures useAuth() hook immediately detects the new session and updates Navbar
+- **Role-Based Navigation**: Implemented role-based visibility in Navbar to differentiate student vs university/admin navigation
+  - University/admin users (role: admin, university_admin, university_agent) see only: Inicio, Blog, Metodología, Sobre, Panel de Control
+  - Student users see all navigation including: Test, Explora dropdown, Hacer test CTA button
+  - Applied to both desktop and mobile navigation menus
+- **LSP Error Fixes**: Removed duplicate `name` props in UniversityLogin.tsx form inputs that were being overwritten by `{...field}` spread
+
 ## Recent Updates (Nov 1, 2025)
 - **Data Persistence System**: Implemented complete persistence for test results, favorites, and university recommendations
 - **University Matching Algorithm**: Created `calculateUniversityMatches()` in server/routes.ts that ranks universities based on student test answers (interests, location, budget, etc.)
