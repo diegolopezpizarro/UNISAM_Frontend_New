@@ -201,25 +201,25 @@ export class DatabaseStorage implements IStorage {
     const usersWithStatus = await Promise.all(
       allUsers.map(async (user) => {
         // Count test results
-        const testResults = await db
+        const testResultsQuery = await db
           .select({ count: sql<number>`count(*)` })
           .from(testResults)
           .where(eq(testResults.userId, user.id));
-        const testCount = Number(testResults[0]?.count || 0);
+        const testCount = Number(testResultsQuery[0]?.count || 0);
 
         // Count favorites
-        const favoritesResults = await db
+        const favoritesQuery = await db
           .select({ count: sql<number>`count(*)` })
           .from(favorites)
           .where(eq(favorites.userId, user.id));
-        const favoritesCount = Number(favoritesResults[0]?.count || 0);
+        const favoritesCount = Number(favoritesQuery[0]?.count || 0);
 
         // Count conversations
-        const conversationsResults = await db
+        const conversationsQuery = await db
           .select({ count: sql<number>`count(*)` })
           .from(conversations)
           .where(eq(conversations.studentId, user.id));
-        const conversationsCount = Number(conversationsResults[0]?.count || 0);
+        const conversationsCount = Number(conversationsQuery[0]?.count || 0);
 
         // Determine status based on funnel progression
         let status: "registered" | "tested" | "favorites" | "active";
