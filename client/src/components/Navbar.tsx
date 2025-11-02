@@ -125,33 +125,38 @@ export function Navbar() {
                   Inicio
                 </span>
               </Link>
-              <Link href="/test">
-                <span
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                  data-testid="link-nav-test"
-                >
-                  Test
-                </span>
-              </Link>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="button-nav-explore">
-                    Explora <ChevronDown className="h-4 w-4" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  <DropdownMenuItem asChild>
-                    <Link href="/universidades">
-                      <span className="cursor-pointer" data-testid="link-nav-universities">Universidades</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/grados">
-                      <span className="cursor-pointer" data-testid="link-nav-degrees">Grados</span>
-                    </Link>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              {/* Hide student navigation for admin/university users */}
+              {!user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent") ? (
+                <>
+                  <Link href="/test">
+                    <span
+                      className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      data-testid="link-nav-test"
+                    >
+                      Test
+                    </span>
+                  </Link>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="button-nav-explore">
+                        Explora <ChevronDown className="h-4 w-4" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                      <DropdownMenuItem asChild>
+                        <Link href="/universidades">
+                          <span className="cursor-pointer" data-testid="link-nav-universities">Universidades</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href="/grados">
+                          <span className="cursor-pointer" data-testid="link-nav-degrees">Grados</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </>
+              ) : null}
               <Link href="/blog">
                 <span
                   className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
@@ -253,14 +258,17 @@ export function Navbar() {
               </Button>
             )}
             
-            <Link href="/test">
-              <span
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                data-testid="link-nav-test-cta"
-              >
-                Hacer test
-              </span>
-            </Link>
+            {/* Hide "Hacer test" CTA for admin/university users */}
+            {(!user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent")) && (
+              <Link href="/test">
+                <span
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  data-testid="link-nav-test-cta"
+                >
+                  Hacer test
+                </span>
+              </Link>
+            )}
           </div>
 
           <button
