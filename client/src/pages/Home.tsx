@@ -127,23 +127,27 @@ export default function Home() {
           )}
 
           {/* Tiempo estimado */}
-          <p 
-            className="text-sm mb-3 flex items-center justify-center gap-2"
-            style={{ color: '#9CA3AF' }}
-            data-testid="text-tiempo-estimado"
-          >
-            <Clock className="h-4 w-4" />
-            Tiempo estimado: menos de 7 minutos
-          </p>
+          <div className="flex justify-center mb-3">
+            <p 
+              className="text-sm inline-flex items-center gap-2"
+              style={{ color: '#9CA3AF' }}
+              data-testid="text-tiempo-estimado"
+            >
+              <Clock className="h-4 w-4" />
+              Tiempo estimado: menos de 7 minutos
+            </p>
+          </div>
 
           {/* CTA Secundario opcional */}
-          <Link 
-            href="/metodologia"
-            className="text-sm text-primary hover:underline"
-            data-testid="link-metodologia"
-          >
-            Conoce nuestra metodología
-          </Link>
+          <div className="flex justify-center">
+            <Link 
+              href="/metodologia"
+              className="text-sm text-primary hover:underline"
+              data-testid="link-metodologia"
+            >
+              Conoce nuestra metodología
+            </Link>
+          </div>
         </div>
       </section>
       {/* Franja de 4 pasos - Cómo funciona */}
