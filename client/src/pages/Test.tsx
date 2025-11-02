@@ -47,9 +47,21 @@ export default function Test() {
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1);
     } else {
+      // Save to localStorage for anonymous users or as backup
+      localStorage.setItem('unisam_test_answers', JSON.stringify({
+        answers,
+        completedAt: new Date().toISOString(),
+        synced: false
+      }));
+      
       if (isAuthenticated) {
         saveTestMutation.mutate({ answers });
       } else {
+        // For anonymous users, show results based on localStorage
+        toast({
+          title: "Test completado",
+          description: "Inicia sesión para guardar tus resultados permanentemente.",
+        });
         setLocation("/resultados");
       }
     }

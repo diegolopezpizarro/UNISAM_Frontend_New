@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { MatchBadge } from "@/components/MatchBadge";
 import { UniversityCard } from "@/components/UniversityCard";
@@ -15,15 +15,32 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function Results() {
   const [chatOpen, setChatOpen] = useState(false);
+  const [cachedAnswers, setCachedAnswers] = useState<any>(null);
   const { toast } = useToast();
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
+
+  // Check for cached test answers in localStorage
+  useEffect(() => {
+    const cached = localStorage.getItem('unisam_test_answers');
+    if (cached) {
+      try {
+        const data = JSON.parse(cached);
+        setCachedAnswers(data);
+      } catch (error) {
+        console.error('Error parsing cached answers:', error);
+      }
+    }
+  }, []);
 
   // Fetch latest test results with university recommendations
   const { data: testResult, isLoading, error } = useQuery({
     queryKey: ['/api/test-results/latest'],
     enabled: isAuthenticated,
   });
+
+  // Check if we have test data from either source
+  const hasTestData = testResult || cachedAnswers;
 
   // Get recommended universities from test result or use fallback data
   const topMatches = (testResult as any)?.recommendedUniversities || [
@@ -107,21 +124,7 @@ export default function Results() {
     });
   };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4">Inicia sesión para ver tus resultados</h2>
-          <p className="text-muted-foreground mb-6">Completa el test y crea una cuenta para guardar tus resultados</p>
-          <Link href="/test">
-            <Button>Hacer test</Button>
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  if (isLoading) {
+  if (isLoading && !cachedAnswers) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
@@ -132,7 +135,8 @@ export default function Results() {
     );
   }
 
-  if (error) {
+  // Show empty state only if no data from either source
+  if (!hasTestData) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
@@ -145,10 +149,26 @@ export default function Results() {
       </div>
     );
   }
+  
+  // Show banner if using cached data (not authenticated or not synced)
+  const showCacheBanner = cachedAnswers && (!isAuthenticated || (error && cachedAnswers && !cachedAnswers.synced));
 
   return (
     <div className="min-h-screen bg-background py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {showCacheBanner && (
+          <div className="mb-6 p-4 bg-primary/10 border border-primary/20 rounded-lg text-center">
+            <p className="font-medium text-primary">
+              💾 Tus respuestas están guardadas localmente. 
+              {!isAuthenticated ? (
+                <> <Link href="/" className="underline font-semibold">Inicia sesión</Link> para guardarlas permanentemente.</>
+              ) : (
+                <> Estamos sincronizando tus resultados...</>
+              )}
+            </p>
+          </div>
+        )}
+        
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl font-bold mb-6" data-testid="text-results-title">
             ¡Tus resultados están listos!

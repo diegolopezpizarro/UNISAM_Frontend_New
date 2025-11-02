@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTASticky } from "@/components/CTASticky";
+import { useSyncTestResults } from "@/hooks/useSyncTestResults";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Test from "@/pages/Test";
@@ -31,6 +32,9 @@ import LegalTerms from "@/pages/LegalTerms";
 import LegalCookies from "@/pages/LegalCookies";
 
 function Router() {
+  // Sync test results automatically when user authenticates
+  useSyncTestResults();
+  
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
