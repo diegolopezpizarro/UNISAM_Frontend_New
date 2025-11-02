@@ -293,33 +293,38 @@ export function Navbar() {
                 Inicio
               </span>
             </Link>
-            <Link href="/test">
-              <span
-                className="block py-2 text-sm font-medium cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid="link-mobile-test"
-              >
-                Test
-              </span>
-            </Link>
-            <Link href="/universidades">
-              <span
-                className="block py-2 text-sm font-medium cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid="link-mobile-universities"
-              >
-                Universidades
-              </span>
-            </Link>
-            <Link href="/grados">
-              <span
-                className="block py-2 text-sm font-medium cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid="link-mobile-degrees"
-              >
-                Grados
-              </span>
-            </Link>
+            {/* Hide student navigation for admin/university users */}
+            {(!user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent")) && (
+              <>
+                <Link href="/test">
+                  <span
+                    className="block py-2 text-sm font-medium cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="link-mobile-test"
+                  >
+                    Test
+                  </span>
+                </Link>
+                <Link href="/universidades">
+                  <span
+                    className="block py-2 text-sm font-medium cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="link-mobile-universities"
+                  >
+                    Universidades
+                  </span>
+                </Link>
+                <Link href="/grados">
+                  <span
+                    className="block py-2 text-sm font-medium cursor-pointer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid="link-mobile-degrees"
+                  >
+                    Grados
+                  </span>
+                </Link>
+              </>
+            )}
             <Link href="/blog">
               <span
                 className="block py-2 text-sm font-medium cursor-pointer"
@@ -392,13 +397,16 @@ export function Navbar() {
                 Iniciar sesión
               </button>
             )}
-            <div className="pt-2">
-              <Link href="/test">
-                <Button className="w-full" data-testid="button-mobile-cta">
-                  Hacer Test
-                </Button>
-              </Link>
-            </div>
+            {/* Hide "Hacer Test" CTA for admin/university users */}
+            {(!user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent")) && (
+              <div className="pt-2">
+                <Link href="/test">
+                  <Button className="w-full" data-testid="button-mobile-cta">
+                    Hacer Test
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
