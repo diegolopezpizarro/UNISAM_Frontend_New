@@ -19,7 +19,7 @@ async function getAccessToken() {
   }
 
   connectionSettings = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=google-sheet',
+    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=google-drive',
     {
       headers: {
         'Accept': 'application/json',
@@ -31,7 +31,7 @@ async function getAccessToken() {
   const accessToken = connectionSettings?.settings?.access_token || connectionSettings.settings?.oauth?.credentials?.access_token;
 
   if (!connectionSettings || !accessToken) {
-    throw new Error('Google Sheet not connected');
+    throw new Error('Google Drive not connected');
   }
   return accessToken;
 }
@@ -76,7 +76,7 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
             title: 'Resultados',
             gridProperties: {
               rowCount: testResults.length + 1,
-              columnCount: 11,
+              columnCount: 10,
             },
           },
         },
@@ -85,6 +85,8 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
   });
 
   const spreadsheetId = spreadsheet.data.spreadsheetId!;
+  // Get the sheetId from the created spreadsheet
+  const sheetId = spreadsheet.data.sheets![0].properties!.sheetId!;
 
   // Prepare header row
   const headers = [
@@ -124,7 +126,7 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
     },
   });
 
-  // Format header row (bold)
+  // Format header row (bold with grey background)
   await sheets.spreadsheets.batchUpdate({
     spreadsheetId,
     requestBody: {
@@ -132,7 +134,7 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
         {
           repeatCell: {
             range: {
-              sheetId: 0,
+              sheetId: sheetId,
               startRowIndex: 0,
               endRowIndex: 1,
             },
