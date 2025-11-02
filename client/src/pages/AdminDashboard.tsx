@@ -473,8 +473,8 @@ export default function AdminDashboard() {
     return arr.join("\n");
   };
 
-  const textToArray = (text: string): string[] | null => {
-    if (!text || text.trim() === "") return null;
+  const textToArray = (text: string): string[] => {
+    if (!text || text.trim() === "") return [];
     return text.split("\n").map(line => line.trim()).filter(line => line !== "");
   };
 

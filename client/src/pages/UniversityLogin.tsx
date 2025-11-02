@@ -44,9 +44,12 @@ export default function UniversityLogin() {
 
   // Reset forms when switching between login/register to clear browser autofill
   useEffect(() => {
-    registerForm.reset();
-    loginForm.reset();
-  }, [isRegister]);
+    if (isRegister) {
+      registerForm.reset();
+    } else {
+      loginForm.reset();
+    }
+  }, [isRegister, registerForm, loginForm]);
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginForm) => {
@@ -123,7 +126,7 @@ export default function UniversityLogin() {
           </CardHeader>
           <CardContent>
             {isRegister ? (
-              <Form {...registerForm}>
+              <Form {...registerForm} key="register-form">
                 <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="space-y-4" autoComplete="off">
                   <FormField
                     control={registerForm.control}
@@ -152,7 +155,7 @@ export default function UniversityLogin() {
                         <FormLabel>Email institucional</FormLabel>
                         <FormControl>
                           <Input
-                            type="email"
+                            type="text"
                             placeholder="admin@universidad.es"
                             autoComplete="nope-institutional-email"
                             name="institution-email-address"
@@ -214,7 +217,7 @@ export default function UniversityLogin() {
                 </form>
               </Form>
             ) : (
-              <Form {...loginForm}>
+              <Form {...loginForm} key="login-form">
                 <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-4">
                   <FormField
                     control={loginForm.control}
