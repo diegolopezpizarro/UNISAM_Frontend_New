@@ -7,7 +7,6 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTASticky } from "@/components/CTASticky";
-import { AdminLoginButton } from "@/components/AdminLoginButton";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Test from "@/pages/Test";
@@ -73,7 +72,6 @@ function App() {
       <ThemeProvider>
         <TooltipProvider>
           <Toaster />
-          <AdminLoginButton />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

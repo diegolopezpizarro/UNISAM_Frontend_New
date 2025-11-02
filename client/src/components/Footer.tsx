@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { AdminLoginButton } from "@/components/AdminLoginButton";
 
 export function Footer() {
   return (
@@ -97,8 +98,9 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
+        <div className="mt-12 pt-8 border-t flex justify-between items-center text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} UNISAM. Todos los derechos reservados.</p>
+          <AdminLoginButton />
         </div>
       </div>
     </footer>

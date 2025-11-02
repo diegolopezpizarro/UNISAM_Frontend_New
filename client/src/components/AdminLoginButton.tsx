@@ -90,16 +90,14 @@ export function AdminLoginButton() {
 
   return (
     <>
-      <Button
-        variant="default"
+      <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-20 right-4 z-[9999] gap-2 shadow-xl"
-        style={{ position: 'fixed', bottom: '5rem', right: '1rem' }}
+        className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         data-testid="button-admin-login"
       >
-        <Shield className="w-4 h-4" />
-        Administrador
-      </Button>
+        <Shield className="w-3 h-3 inline mr-1" />
+        Admin
+      </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md" data-testid="dialog-admin-login">
