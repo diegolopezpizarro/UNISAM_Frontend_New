@@ -144,7 +144,6 @@ export default function UniversityLogin() {
                           <Input
                             placeholder="Universidad de Madrid"
                             autoComplete="nope-university-name"
-                            name="university-institution-name"
                             data-testid="input-university-name"
                             {...field}
                           />
@@ -164,7 +163,6 @@ export default function UniversityLogin() {
                             type="text"
                             placeholder="admin@universidad.es"
                             autoComplete="nope-institutional-email"
-                            name="institution-email-address"
                             data-testid="input-register-email"
                             {...field}
                           />
@@ -184,7 +182,6 @@ export default function UniversityLogin() {
                             type="password"
                             placeholder="••••••••"
                             autoComplete="nope-new-password"
-                            name="institution-password"
                             data-testid="input-register-password"
                             {...field}
                           />
@@ -203,7 +200,6 @@ export default function UniversityLogin() {
                           <Input
                             placeholder="UNISAM2025"
                             autoComplete="nope-invitation-code"
-                            name="institution-invitation-code"
                             data-testid="input-invitation-code"
                             {...field}
                           />
