@@ -13,13 +13,17 @@ import {
 import { Link } from "wouter";
 import campusImage from "@assets/generated_images/Modern_university_campus_exterior_9545a14a.png";
 import femaleAvatar from "@assets/generated_images/Female_student_testimonial_portrait_6c28e50e.png";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Home() {
+  const { user } = useAuth();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
+  
+  const isStudent = !user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent");
 
   return (
     <div className="flex flex-col">
@@ -59,18 +63,20 @@ export default function Home() {
             Más de 1000 centros universitarios y 6000 grados en España. ¿Por dónde empezar?
           </p>
 
-          <Link 
-            href="/test"
-            className="hero-cta-button text-[22px] font-semibold px-8 py-6 rounded-xl text-white transition-all duration-300 inline-flex items-center gap-3 no-underline cursor-pointer"
-            style={{
-              backgroundColor: '#2563EB',
-              boxShadow: '0px 4px 12px rgba(37, 99, 235, 0.4)',
-            }}
-            data-testid="button-hero-cta-main"
-          >
-            Descubre tu universidad
-            <ArrowRight className="h-6 w-6" />
-          </Link>
+          {isStudent && (
+            <Link 
+              href="/test"
+              className="hero-cta-button text-[22px] font-semibold px-8 py-6 rounded-xl text-white transition-all duration-300 inline-flex items-center gap-3 no-underline cursor-pointer"
+              style={{
+                backgroundColor: '#2563EB',
+                boxShadow: '0px 4px 12px rgba(37, 99, 235, 0.4)',
+              }}
+              data-testid="button-hero-cta-main"
+            >
+              Descubre tu universidad
+              <ArrowRight className="h-6 w-6" />
+            </Link>
+          )}
         </div>
       </section>
       {/* BEAT 2: TU CAMINO CLARO - Hero limpio */}
@@ -107,17 +113,19 @@ export default function Home() {
           </p>
 
           {/* CTA Principal */}
-          <div className="mb-4 w-full max-w-md mx-auto">
-            <Link 
-              href="/test"
-              className="flex items-center justify-center gap-3 text-lg md:text-xl font-semibold px-8 py-4 bg-primary text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover-elevate active-elevate-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 no-underline w-full"
-              aria-label="Iniciar test de compatibilidad universitaria"
-              data-testid="button-camino-claro-cta"
-            >
-              Descubre tu universidad
-              <ArrowRight className="h-5 w-5" />
-            </Link>
-          </div>
+          {isStudent && (
+            <div className="mb-4 w-full max-w-md mx-auto">
+              <Link 
+                href="/test"
+                className="flex items-center justify-center gap-3 text-lg md:text-xl font-semibold px-8 py-4 bg-primary text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover-elevate active-elevate-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 no-underline w-full"
+                aria-label="Iniciar test de compatibilidad universitaria"
+                data-testid="button-camino-claro-cta"
+              >
+                Descubre tu universidad
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </div>
+          )}
 
           {/* Tiempo estimado */}
           <p 
@@ -290,36 +298,38 @@ export default function Home() {
           </div>
 
           {/* CTA Final con micro-beneficio */}
-          <div className="text-center space-y-6">
-            <div className="inline-flex flex-col items-center gap-4 p-8 bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl border-2 border-primary/20">
-              <h3 className="text-2xl md:text-3xl font-bold">
-                Descubre tu universidad ideal
-              </h3>
-              <p className="text-muted-foreground text-lg">
-                Resultados personalizados en menos de 7 minutos
-              </p>
-              <Link href="/test">
-                <ButtonPrimary className="text-xl px-12 py-4 shadow-2xl" data-testid="button-cta-final">
-                  Comenzar test gratuito
-                  <ArrowRight className="h-6 w-6" />
-                </ButtonPrimary>
-              </Link>
-              <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
-                  Gratis siempre
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
-                  Sin registro
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
-                  menos de 7 minutos
-                </span>
+          {isStudent && (
+            <div className="text-center space-y-6">
+              <div className="inline-flex flex-col items-center gap-4 p-8 bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl border-2 border-primary/20">
+                <h3 className="text-2xl md:text-3xl font-bold">
+                  Descubre tu universidad ideal
+                </h3>
+                <p className="text-muted-foreground text-lg">
+                  Resultados personalizados en menos de 7 minutos
+                </p>
+                <Link href="/test">
+                  <ButtonPrimary className="text-xl px-12 py-4 shadow-2xl" data-testid="button-cta-final">
+                    Comenzar test gratuito
+                    <ArrowRight className="h-6 w-6" />
+                  </ButtonPrimary>
+                </Link>
+                <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-green-600" />
+                    Gratis siempre
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-green-600" />
+                    Sin registro
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-green-600" />
+                    menos de 7 minutos
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
       {/* Sección de confianza adicional - KPIs */}
