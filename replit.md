@@ -4,6 +4,15 @@
 UNISAM is a web application designed to help Spanish students (16-21) find their ideal university through a personalized matching system. It provides a compatibility test, detailed university/degree information, educational content, and a bidirectional messaging system connecting students with universities. The platform aims to simplify the university selection process, reduce anxiety, and maximize student engagement by offering personalized recommendations with match percentages. The primary goal is to maximize compatibility test completions from the Hero section.
 
 ## Recent Updates (Nov 2, 2025)
+- **User Analytics Feature**: Implemented comprehensive student analytics dashboard for administrators
+  - Backend: Added `getAllUsersWithStatus()` method in storage layer that calculates user funnel status
+  - Funnel stages: registered (no test) → tested (no favorites) → favorites (no contact) → active (contacted universities)
+  - Backend API: Protected endpoint GET `/api/admin/users` returns all students with computed metrics
+  - Frontend: New "Usuarios" tab in AdminDashboard with sortable table showing email, status badges, test count, favorites count, conversations count, and registration date
+  - Status badges: Color-coded (green=active, blue=favorites, yellow=tested, grey=registered) using CheckCircle/XCircle icons
+  - Data aggregation: Queries testResults, favorites, and conversations tables to compute engagement metrics
+  - E2E tested: Verified admin can view user analytics with proper authentication and data display
+  - Known optimization: N+1 query pattern (3 queries per user) - acceptable for current scale, can optimize with JOINs when user volume grows
 - **University Authentication Fix**: Fixed university login session detection by invalidating TanStack Query cache after successful login/register
   - UniversityLogin.tsx now calls `queryClient.invalidateQueries(['/api/auth/user'])` after successful authentication
   - This ensures useAuth() hook immediately detects the new session and updates Navbar
