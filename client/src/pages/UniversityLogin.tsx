@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { GraduationCap, Building2 } from "lucide-react";
 import { useLocation } from "wouter";
 
@@ -57,6 +57,9 @@ export default function UniversityLogin() {
       return res.json();
     },
     onSuccess: () => {
+      // Invalidate auth cache so Navbar detects the new session
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      
       toast({
         title: "Inicio de sesión exitoso",
         description: "Bienvenido al portal universitario",
@@ -78,6 +81,9 @@ export default function UniversityLogin() {
       return res.json();
     },
     onSuccess: () => {
+      // Invalidate auth cache so Navbar detects the new session
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      
       toast({
         title: "Registro exitoso",
         description: "Cuenta universitaria creada correctamente",
