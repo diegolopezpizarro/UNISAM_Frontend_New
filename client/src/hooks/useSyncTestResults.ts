@@ -17,13 +17,8 @@ export function useSyncTestResults() {
       return await apiRequest('POST', '/api/test-results', { answers: cachedData.answers });
     },
     onSuccess: () => {
-      // Mark as synced
-      const cached = localStorage.getItem('unisam_test_answers');
-      if (cached) {
-        const data = JSON.parse(cached);
-        data.synced = true;
-        localStorage.setItem('unisam_test_answers', JSON.stringify(data));
-      }
+      // Clear localStorage after successful sync to prevent duplicate saves
+      localStorage.removeItem('unisam_test_answers');
       
       // Invalidate queries to refetch latest results
       queryClient.invalidateQueries({ queryKey: ['/api/test-results/latest'] });

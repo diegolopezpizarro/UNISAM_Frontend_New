@@ -19,20 +19,22 @@ A PostgreSQL database with Drizzle ORM stores all application data. Key tables m
 
 ### Key Features
 The platform offers:
-- A personalized compatibility test and university matching algorithm.
+- A personalized 17-step compatibility test with localStorage caching for anonymous users and automatic synchronization upon authentication.
 - Detailed university and degree catalogs.
 - A blog and static content pages managed via a CMS.
 - Account management with test history and favorites.
 - A bidirectional messaging system between students and universities.
 - A comprehensive admin dashboard for user analytics, content management, and system administration.
 - Role-based access control for students, university staff, and administrators.
-- Integration for exporting data to Google Sheets.
+- Integration for exporting data to Google Sheets with all 15 test question columns.
 
 ### System Design Choices
 - **Authentication**: Dual system with Replit Auth for students and email/password for university/admin roles, supporting secure session management and role-based access.
+- **Compatibility Test**: 17-step test (intro + 15 questions + closing) with localStorage caching allowing anonymous completion. Upon authentication, the `useSyncTestResults` hook automatically syncs cached answers to the backend. localStorage is cleared after successful sync/save to prevent duplicate submissions.
 - **CMS**: Full-featured content management for universities, degrees, blog posts, and static pages, including status workflows (draft, published, archived), scheduling, and robust CRUD operations.
-- **Data Persistence**: Complete persistence for all user and CMS data, including test results, favorites, and comprehensive university details.
+- **Data Persistence**: Complete persistence for all user and CMS data, including test results with flexible JSONB storage for 15 answer fields, favorites, and comprehensive university details.
 - **User Analytics**: Admin dashboard provides detailed user funnel tracking (registered, tested, favorites, active).
+- **Google Sheets Export**: Exports test results with 15 question-specific columns (areas de interés, vida universitaria, ubicación, tipo de ciudad, apertura cultural, intercambio, valores, actividades extras, estilo de trabajo, notas, certificaciones, becas, trabajo durante estudios, clima, presupuesto).
 - **Security**: Argon2 hashing for passwords, password re-verification for critical admin actions, Zod schemas for validation, and soft-delete capabilities for CMS entities.
 
 ## External Dependencies

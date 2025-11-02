@@ -26,6 +26,9 @@ export default function Test() {
       return await apiRequest("POST", "/api/test-results", testData);
     },
     onSuccess: () => {
+      // Clear localStorage after successful backend save to prevent duplicate syncs
+      localStorage.removeItem('unisam_test_answers');
+      
       toast({
         title: "Resultados guardados",
         description: "Tus respuestas se han guardado correctamente.",
