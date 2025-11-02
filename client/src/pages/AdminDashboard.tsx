@@ -46,8 +46,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Shield, Plus, CheckCircle, XCircle, Edit, Archive, Search } from "lucide-react";
+import { Shield, Plus, CheckCircle, XCircle, Edit, Archive, Search, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { format } from "date-fns";
+import { DeleteConfirmationDialog } from "@/components/DeleteConfirmationDialog";
 
 const invitationCodeSchema = z.object({
   code: z.string().min(6, "El código debe tener al menos 6 caracteres"),
@@ -75,6 +76,35 @@ interface UserWithStatus {
   favoritesCount: number;
   conversationsCount: number;
   status: "registered" | "tested" | "favorites" | "active";
+}
+
+interface UserDetails {
+  user: {
+    id: string;
+    email: string | null;
+    createdAt: string;
+    updatedAt: string;
+  };
+  name: string | null;
+  recommendations: Array<{
+    universityId: string;
+    universityName: string;
+    matchPercentage: number;
+  }>;
+  favorites: Array<{
+    id: number;
+    universityId: string | null;
+    universityName: string | null;
+    degreeId: string | null;
+    degreeName: string | null;
+    createdAt: string;
+  }>;
+  conversations: Array<{
+    id: number;
+    universityId: number;
+    universityName: string;
+    createdAt: string;
+  }>;
 }
 
 // University interface matching UniversityProfile schema
@@ -276,10 +306,27 @@ const contentPageFormSchema = z.object({
 
 type ContentPageFormValues = z.infer<typeof contentPageFormSchema>;
 
-function UsersTab() {
+function UsersTab({ 
+  expandedUserId, 
+  setExpandedUserId, 
+  handleDeleteUser 
+}: {
+  expandedUserId: string | null;
+  setExpandedUserId: (id: string | null) => void;
+  handleDeleteUser: (user: UserWithStatus) => void;
+}) {
   const { data: users, isLoading } = useQuery<UserWithStatus[]>({
     queryKey: ["/api/admin/users"],
   });
+
+  const { data: userDetails, isLoading: isLoadingDetails } = useQuery<UserDetails>({
+    queryKey: [`/api/admin/users/${expandedUserId}/details`],
+    enabled: !!expandedUserId,
+  });
+
+  const toggleExpand = (userId: string) => {
+    setExpandedUserId(expandedUserId === userId ? null : userId);
+  };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -338,34 +385,133 @@ function UsersTab() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-12"></TableHead>
                   <TableHead>Email</TableHead>
                   <TableHead>Estado</TableHead>
                   <TableHead className="text-center">Tests</TableHead>
                   <TableHead className="text-center">Favoritos</TableHead>
                   <TableHead className="text-center">Conversaciones</TableHead>
                   <TableHead>Fecha de Registro</TableHead>
+                  <TableHead className="text-right">Acciones</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {users.map((user) => (
-                  <TableRow key={user.id} data-testid={`user-row-${user.id}`}>
-                    <TableCell className="font-medium" data-testid={`user-email-${user.id}`}>
-                      {user.email || "Sin email"}
-                    </TableCell>
-                    <TableCell>{getStatusBadge(user.status)}</TableCell>
-                    <TableCell className="text-center" data-testid={`user-tests-${user.id}`}>
-                      {user.testCount}
-                    </TableCell>
-                    <TableCell className="text-center" data-testid={`user-favorites-${user.id}`}>
-                      {user.favoritesCount}
-                    </TableCell>
-                    <TableCell className="text-center" data-testid={`user-conversations-${user.id}`}>
-                      {user.conversationsCount}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {format(new Date(user.createdAt), "dd/MM/yyyy HH:mm")}
-                    </TableCell>
-                  </TableRow>
+                  <>
+                    <TableRow key={user.id} data-testid={`user-row-${user.id}`}>
+                      <TableCell>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => toggleExpand(user.id)}
+                          data-testid={`button-expand-${user.id}`}
+                          className="h-8 w-8 p-0"
+                        >
+                          {expandedUserId === user.id ? (
+                            <ChevronUp className="h-4 w-4" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4" />
+                          )}
+                        </Button>
+                      </TableCell>
+                      <TableCell className="font-medium" data-testid={`user-email-${user.id}`}>
+                        {user.email || "Sin email"}
+                      </TableCell>
+                      <TableCell>{getStatusBadge(user.status)}</TableCell>
+                      <TableCell className="text-center" data-testid={`user-tests-${user.id}`}>
+                        {user.testCount}
+                      </TableCell>
+                      <TableCell className="text-center" data-testid={`user-favorites-${user.id}`}>
+                        {user.favoritesCount}
+                      </TableCell>
+                      <TableCell className="text-center" data-testid={`user-conversations-${user.id}`}>
+                        {user.conversationsCount}
+                      </TableCell>
+                      <TableCell className="text-sm text-muted-foreground">
+                        {format(new Date(user.createdAt), "dd/MM/yyyy HH:mm")}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => handleDeleteUser(user)}
+                          data-testid={`button-delete-user-${user.id}`}
+                          className="gap-1"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                          Borrar
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                    {expandedUserId === user.id && (
+                      <TableRow>
+                        <TableCell colSpan={8} className="bg-muted/50">
+                          {isLoadingDetails ? (
+                            <div className="flex justify-center py-4">
+                              <p className="text-sm text-muted-foreground">Cargando detalles...</p>
+                            </div>
+                          ) : userDetails ? (
+                            <div className="p-4 space-y-4">
+                              <div>
+                                <h4 className="font-semibold mb-2">Información del Usuario</h4>
+                                <p className="text-sm"><strong>Email:</strong> {userDetails.user.email || "Sin email"}</p>
+                                <p className="text-sm"><strong>Nombre:</strong> {userDetails.name || "No disponible"}</p>
+                              </div>
+
+                              <div>
+                                <h4 className="font-semibold mb-2">Universidades Recomendadas</h4>
+                                {userDetails.recommendations.length === 0 ? (
+                                  <p className="text-sm text-muted-foreground">No hay recomendaciones</p>
+                                ) : (
+                                  <ul className="space-y-1">
+                                    {userDetails.recommendations.map((rec) => (
+                                      <li key={rec.universityId} className="text-sm">
+                                        {rec.universityName} - <strong>{rec.matchPercentage}%</strong> de compatibilidad
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+
+                              <div>
+                                <h4 className="font-semibold mb-2">Favoritos</h4>
+                                {userDetails.favorites.length === 0 ? (
+                                  <p className="text-sm text-muted-foreground">No hay favoritos</p>
+                                ) : (
+                                  <ul className="space-y-1">
+                                    {userDetails.favorites.map((fav) => (
+                                      <li key={fav.id} className="text-sm">
+                                        {fav.universityName || fav.degreeName || "Universidad/Grado desconocido"}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+
+                              <div>
+                                <h4 className="font-semibold mb-2">Conversaciones</h4>
+                                {userDetails.conversations.length === 0 ? (
+                                  <p className="text-sm text-muted-foreground">No hay conversaciones</p>
+                                ) : (
+                                  <ul className="space-y-1">
+                                    {userDetails.conversations.map((conv) => (
+                                      <li key={conv.id} className="text-sm">
+                                        {conv.universityName}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="flex justify-center py-4">
+                              <p className="text-sm text-muted-foreground">Error al cargar detalles</p>
+                            </div>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    )}
+                  </>
                 ))}
               </TableBody>
             </Table>
@@ -409,6 +555,22 @@ export default function AdminDashboard() {
   const [contentStatusFilter, setContentStatusFilter] = useState("all");
   const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
   const [editingContentPage, setEditingContentPage] = useState<ContentPage | null>(null);
+
+  // Delete confirmation state
+  const [deleteDialog, setDeleteDialog] = useState<{
+    open: boolean;
+    type: "university" | "user" | null;
+    id: string | number | null;
+    name: string;
+  }>({
+    open: false,
+    type: null,
+    id: null,
+    name: "",
+  });
+
+  // User details expansion state
+  const [expandedUserId, setExpandedUserId] = useState<string | null>(null);
 
   // Check if user is authenticated as admin
   const { data: user, isLoading: isLoadingUser } = useQuery({
@@ -722,7 +884,7 @@ export default function AdminDashboard() {
     },
   });
 
-  // Delete university mutation
+  // Delete university mutation (soft delete - archive)
   const deleteUniversityMutation = useMutation({
     mutationFn: async (id: number) => {
       const res = await apiRequest("DELETE", `/api/admin/universities/${id}`);
@@ -740,6 +902,50 @@ export default function AdminDashboard() {
         variant: "destructive",
         title: "Error",
         description: error.message || "No se pudo archivar la universidad",
+      });
+    },
+  });
+
+  // Hard delete university mutation (permanent deletion)
+  const hardDeleteUniversityMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const res = await apiRequest("DELETE", `/api/admin/universities/${id}`);
+      return await res.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Universidad eliminada",
+        description: "La universidad fue eliminada permanentemente",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/universities'] });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message || "No se pudo eliminar la universidad",
+      });
+    },
+  });
+
+  // Hard delete user mutation (permanent deletion)
+  const hardDeleteUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const res = await apiRequest("DELETE", `/api/admin/users/${userId}`);
+      return await res.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Usuario eliminado",
+        description: "El usuario fue eliminado permanentemente",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message || "No se pudo eliminar el usuario",
       });
     },
   });
@@ -1136,6 +1342,34 @@ export default function AdminDashboard() {
   const handleArchiveUniversity = (id: number) => {
     if (confirm("¿Estás seguro de que quieres archivar esta universidad?")) {
       deleteUniversityMutation.mutate(id);
+    }
+  };
+
+  const handleDeleteUniversity = (university: University) => {
+    setDeleteDialog({
+      open: true,
+      type: "university",
+      id: university.id,
+      name: university.name,
+    });
+  };
+
+  const handleDeleteUser = (user: UserWithStatus) => {
+    setDeleteDialog({
+      open: true,
+      type: "user",
+      id: user.id,
+      name: user.email || "Usuario sin email",
+    });
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteDialog.id || !deleteDialog.type) return;
+
+    if (deleteDialog.type === "university") {
+      await hardDeleteUniversityMutation.mutateAsync(deleteDialog.id as number);
+    } else if (deleteDialog.type === "user") {
+      await hardDeleteUserMutation.mutateAsync(deleteDialog.id as string);
     }
   };
 
@@ -1548,7 +1782,11 @@ export default function AdminDashboard() {
           </TabsContent>
 
           <TabsContent value="users" className="space-y-6">
-            <UsersTab />
+            <UsersTab 
+              expandedUserId={expandedUserId}
+              setExpandedUserId={setExpandedUserId}
+              handleDeleteUser={handleDeleteUser}
+            />
           </TabsContent>
 
           <TabsContent value="universities" className="space-y-6">
@@ -1678,6 +1916,16 @@ export default function AdminDashboard() {
                                     Archivar
                                   </Button>
                                 )}
+                                <Button
+                                  variant="destructive"
+                                  size="sm"
+                                  onClick={() => handleDeleteUniversity(university)}
+                                  data-testid={`button-delete-${university.id}`}
+                                  className="gap-1"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                  Borrar
+                                </Button>
                               </div>
                             </TableCell>
                           </TableRow>
@@ -3425,6 +3673,20 @@ export default function AdminDashboard() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      <DeleteConfirmationDialog
+        open={deleteDialog.open}
+        onOpenChange={(open) => setDeleteDialog({ ...deleteDialog, open })}
+        title={deleteDialog.type === "university" ? "Eliminar Universidad" : "Eliminar Usuario"}
+        description={
+          deleteDialog.type === "university"
+            ? "Vas a eliminar permanentemente esta universidad de la base de datos."
+            : "Vas a eliminar permanentemente este usuario y todos sus datos de la base de datos."
+        }
+        itemName={deleteDialog.name}
+        onConfirm={handleConfirmDelete}
+      />
     </>
   );
 }

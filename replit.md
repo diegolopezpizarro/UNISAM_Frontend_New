@@ -4,6 +4,27 @@
 UNISAM is a web application designed to help Spanish students (16-21) find their ideal university through a personalized matching system. It provides a compatibility test, detailed university/degree information, educational content, and a bidirectional messaging system connecting students with universities. The platform aims to simplify the university selection process, reduce anxiety, and maximize student engagement by offering personalized recommendations with match percentages. The primary goal is to maximize compatibility test completions from the Hero section.
 
 ## Recent Updates (Nov 2, 2025)
+- **Hard Delete Functionality with Password Re-verification**: Implemented secure permanent deletion for universities and users
+  - Backend: POST /api/admin/verify-password endpoint validates admin password using argon2 before allowing destructive operations
+  - Backend: DELETE /api/admin/universities/:id and DELETE /api/admin/users/:id endpoints for permanent deletion (requireAdmin protected)
+  - Storage: hardDeleteUniversity() and hardDeleteUser() methods that permanently remove records from database (no soft delete)
+  - Frontend: DeleteConfirmationDialog component requires admin to re-enter password "Lagasca 56" before confirming deletion
+  - Frontend: "Borrar" buttons in Universities and Users tables trigger confirmation dialog with password verification
+  - Security: Double verification pattern - admin must be logged in AND re-enter password to delete
+  - UX: Clear warning messages that deletion is permanent and irreversible
+  - E2E tested: Verified delete dialogs open/close, password verification works, cancel functionality preserves data
+- **Expandable User Rows with Detailed Analytics**: Implemented collapsible user details view in admin dashboard
+  - Backend: GET /api/admin/users/:id/details endpoint returns comprehensive user information
+  - Storage: getUserDetails() method with LEFT JOINs to fetch university/degree names for favorites and conversations
+  - Frontend: ChevronDown/ChevronUp toggle button in first column of Users table
+  - Frontend: Expanded row shows four sections:
+    - User information (email, name)
+    - University recommendations from test results (with match percentages)
+    - Favorites (saved universities/degrees with names)
+    - Conversations (with which universities)
+  - State management: expandedUserId tracks which row is expanded, enabled guard prevents unnecessary API calls
+  - UX: Clean collapsible UI with loading states and muted background for expanded section
+  - E2E tested: Verified row expansion/collapse, data fetching, and display of all detail sections
 - **User Analytics Feature**: Implemented comprehensive student analytics dashboard for administrators
   - Backend: Added `getAllUsersWithStatus()` method in storage layer that calculates user funnel status
   - Funnel stages: registered (no test) → tested (no favorites) → favorites (no contact) → active (contacted universities)

@@ -742,6 +742,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Verify admin password (PROTECTED - admin only)
+  app.post("/api/admin/verify-password", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const { password } = req.body;
+
+      if (!password) {
+        return res.status(400).json({ message: "Contraseña requerida" });
+      }
+
+      // Get current admin from session
+      const user = req.user as { id: string; username: string; role: string };
+      if (!user || user.role !== "admin") {
+        return res.status(401).json({ message: "No autorizado" });
+      }
+
+      // Get admin from database
+      const admin = await storage.getAdminByUsername(user.username);
+      if (!admin) {
+        return res.status(404).json({ message: "Administrador no encontrado" });
+      }
+
+      // Verify password with argon2
+      const isValid = await argon2.verify(admin.passwordHash, password);
+      res.json({ valid: isValid });
+    } catch (error: any) {
+      console.error("Error verifying password:", error);
+      res.status(500).json({ message: "Error al verificar contraseña" });
+    }
+  });
+
   // Create invitation code (PROTECTED - admin only)
   app.post("/api/admin/invitation-codes", requireAdmin, async (req: Request, res: Response) => {
     try {
@@ -788,6 +818,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Error fetching users with status:", error);
       res.status(500).json({ message: "Error al obtener usuarios" });
+    }
+  });
+
+  // Get user details with recommendations, favorites, and conversations (PROTECTED - admin only)
+  app.get("/api/admin/users/:id/details", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const userId = req.params.id;
+      const userDetails = await storage.getUserDetails(userId);
+      
+      if (!userDetails) {
+        return res.status(404).json({ message: "Usuario no encontrado" });
+      }
+      
+      res.json(userDetails);
+    } catch (error: any) {
+      console.error("Error fetching user details:", error);
+      res.status(500).json({ message: "Error al obtener detalles del usuario" });
+    }
+  });
+
+  // Hard delete user (PROTECTED - admin only)
+  app.delete("/api/admin/users/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const userId = req.params.id;
+      
+      // Check if user exists
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "Usuario no encontrado" });
+      }
+      
+      // Perform hard delete
+      await storage.hardDeleteUser(userId);
+      res.json({ message: "Usuario eliminado permanentemente" });
+    } catch (error: any) {
+      console.error("Error deleting user:", error);
+      res.status(500).json({ message: "Error al eliminar usuario" });
+    }
+  });
+
+  // Hard delete university (PROTECTED - admin only)
+  app.delete("/api/admin/universities/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const universityId = parseInt(req.params.id);
+      
+      if (isNaN(universityId)) {
+        return res.status(400).json({ message: "ID de universidad inválido" });
+      }
+      
+      // Check if university exists
+      const university = await storage.getUniversity(universityId);
+      if (!university) {
+        return res.status(404).json({ message: "Universidad no encontrada" });
+      }
+      
+      // Perform hard delete
+      await storage.hardDeleteUniversity(universityId);
+      res.json({ message: "Universidad eliminada permanentemente" });
+    } catch (error: any) {
+      console.error("Error deleting university:", error);
+      res.status(500).json({ message: "Error al eliminar universidad" });
     }
   });
 

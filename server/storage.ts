@@ -59,11 +59,37 @@ export type UserWithStatus = User & {
   status: "registered" | "tested" | "favorites" | "active";
 };
 
+export type UserDetails = {
+  user: User;
+  name: string | null;
+  recommendations: Array<{
+    universityId: string;
+    universityName: string;
+    matchPercentage: number;
+  }>;
+  favorites: Array<{
+    id: number;
+    universityId: string | null;
+    universityName: string | null;
+    degreeId: string | null;
+    degreeName: string | null;
+    createdAt: Date;
+  }>;
+  conversations: Array<{
+    id: number;
+    universityId: number;
+    universityName: string;
+    createdAt: Date;
+  }>;
+};
+
 export interface IStorage {
   // User operations (REQUIRED for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
   getAllUsersWithStatus(): Promise<UserWithStatus[]>;
+  getUserDetails(userId: string): Promise<UserDetails | null>;
+  hardDeleteUser(userId: string): Promise<void>;
 
   // Test results operations
   saveTestResult(testResult: InsertTestResult): Promise<TestResult>;
@@ -160,6 +186,7 @@ export interface IStorage {
   getUniversityBySlug(slug: string): Promise<UniversityProfile | null>;
   getUniversities(filters?: { status?: string; type?: string; search?: string; limit?: number; offset?: number }): Promise<UniversityProfile[]>;
   deleteUniversity(id: number): Promise<void>;
+  hardDeleteUniversity(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -952,6 +979,88 @@ export class DatabaseStorage implements IStorage {
       .update(universityProfiles)
       .set({ status: 'archived', updatedAt: new Date() })
       .where(eq(universityProfiles.id, id));
+  }
+
+  async hardDeleteUniversity(id: number): Promise<void> {
+    // Hard delete - permanently removes university from database
+    await db
+      .delete(universityProfiles)
+      .where(eq(universityProfiles.id, id));
+  }
+
+  async hardDeleteUser(userId: string): Promise<void> {
+    // Hard delete - permanently removes user from database
+    await db
+      .delete(users)
+      .where(eq(users.id, userId));
+  }
+
+  async getUserDetails(userId: string): Promise<UserDetails | null> {
+    // Get user
+    const user = await this.getUser(userId);
+    if (!user) {
+      return null;
+    }
+
+    // Extract name from user profile if available
+    const name = user.email || null;
+
+    // Get latest test result with recommendations
+    const latestTest = await this.getLatestTestResult(userId);
+    const recommendations = latestTest?.recommendations || [];
+
+    // Get favorites with university/degree names
+    const userFavorites = await db
+      .select({
+        id: favorites.id,
+        universityId: favorites.universityId,
+        degreeId: favorites.degreeId,
+        createdAt: favorites.createdAt,
+        universityName: universityProfiles.name,
+        degreeName: degrees.name,
+      })
+      .from(favorites)
+      .leftJoin(universityProfiles, eq(favorites.universityId, universityProfiles.slug))
+      .leftJoin(degrees, eq(favorites.degreeId, degrees.slug))
+      .where(eq(favorites.userId, userId))
+      .orderBy(desc(favorites.createdAt));
+
+    // Get conversations with university names
+    const userConversations = await db
+      .select({
+        id: conversations.id,
+        universityId: conversations.universityId,
+        createdAt: conversations.createdAt,
+        universityName: universityProfiles.name,
+      })
+      .from(conversations)
+      .innerJoin(universityProfiles, eq(conversations.universityId, universityProfiles.id))
+      .where(eq(conversations.studentId, userId))
+      .orderBy(desc(conversations.createdAt));
+
+    return {
+      user,
+      name,
+      recommendations: recommendations.map(rec => ({
+        universityId: rec.universityId,
+        universityName: rec.universityName,
+        matchPercentage: rec.matchPercentage,
+      })),
+      favorites: userFavorites.map(fav => ({
+        id: fav.id,
+        universityId: fav.universityId,
+        universityName: fav.universityName || null,
+        degreeId: fav.degreeId,
+        degreeName: fav.degreeName || null,
+        createdAt: fav.createdAt,
+      })),
+      conversations: userConversations.map(conv => ({
+        id: conv.id,
+        universityId: conv.universityId,
+        universityName: conv.universityName,
+        createdAt: conv.createdAt,
+      })),
+    };
   }
 }
 
