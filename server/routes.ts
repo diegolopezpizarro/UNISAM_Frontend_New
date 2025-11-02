@@ -780,6 +780,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get all users with their funnel status (PROTECTED - admin only)
+  app.get("/api/admin/users", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const users = await storage.getAllUsersWithStatus();
+      res.json(users);
+    } catch (error: any) {
+      console.error("Error fetching users with status:", error);
+      res.status(500).json({ message: "Error al obtener usuarios" });
+    }
+  });
+
   // ============ UNIVERSITY AUTH ENDPOINTS ============
 
   // Register university member

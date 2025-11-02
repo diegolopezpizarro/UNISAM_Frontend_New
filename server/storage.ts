@@ -52,10 +52,18 @@ import {
 import { db } from "./db";
 import { eq, and, desc, or, sql, ilike } from "drizzle-orm";
 
+export type UserWithStatus = User & {
+  testCount: number;
+  favoritesCount: number;
+  conversationsCount: number;
+  status: "registered" | "tested" | "favorites" | "active";
+};
+
 export interface IStorage {
   // User operations (REQUIRED for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  getAllUsersWithStatus(): Promise<UserWithStatus[]>;
 
   // Test results operations
   saveTestResult(testResult: InsertTestResult): Promise<TestResult>;
@@ -174,6 +182,68 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  async getAllUsersWithStatus(): Promise<UserWithStatus[]> {
+    // Get all users with role 'student' or null (excluding university and admin users)
+    const allUsers = await db
+      .select()
+      .from(users)
+      .where(
+        or(
+          eq(users.role, "student"),
+          sql`${users.role} IS NULL`
+        )
+      )
+      .orderBy(desc(users.createdAt));
+
+    // Get counts for each user
+    const usersWithStatus = await Promise.all(
+      allUsers.map(async (user) => {
+        // Count test results
+        const testResults = await db
+          .select({ count: sql<number>`count(*)` })
+          .from(testResults)
+          .where(eq(testResults.userId, user.id));
+        const testCount = Number(testResults[0]?.count || 0);
+
+        // Count favorites
+        const favoritesResults = await db
+          .select({ count: sql<number>`count(*)` })
+          .from(favorites)
+          .where(eq(favorites.userId, user.id));
+        const favoritesCount = Number(favoritesResults[0]?.count || 0);
+
+        // Count conversations
+        const conversationsResults = await db
+          .select({ count: sql<number>`count(*)` })
+          .from(conversations)
+          .where(eq(conversations.studentId, user.id));
+        const conversationsCount = Number(conversationsResults[0]?.count || 0);
+
+        // Determine status based on funnel progression
+        let status: "registered" | "tested" | "favorites" | "active";
+        if (conversationsCount > 0) {
+          status = "active"; // Has communicated with universities
+        } else if (favoritesCount > 0) {
+          status = "favorites"; // Saved favorites but hasn't contacted universities
+        } else if (testCount > 0) {
+          status = "tested"; // Completed test but no favorites
+        } else {
+          status = "registered"; // Just registered, no test yet
+        }
+
+        return {
+          ...user,
+          testCount,
+          favoritesCount,
+          conversationsCount,
+          status,
+        };
+      })
+    );
+
+    return usersWithStatus;
   }
 
   // Test results operations
