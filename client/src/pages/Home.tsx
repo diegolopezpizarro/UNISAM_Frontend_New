@@ -87,8 +87,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
           {/* Título principal */}
           <h2 
-            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4"
-            style={{ color: '#0F172A' }}
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-slate-900 dark:text-white"
             data-testid="text-camino-claro-title"
           >
             Tu camino claro en menos de 7 minutos
