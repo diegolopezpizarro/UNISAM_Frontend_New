@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Shield } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 const adminLoginSchema = z.object({
   username: z.string().min(1, "Usuario requerido"),
@@ -33,9 +34,17 @@ const adminLoginSchema = z.object({
 type AdminLoginFormValues = z.infer<typeof adminLoginSchema>;
 
 export function AdminLoginButton() {
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  
+  // Ocultar el botón si el usuario es universidad o admin
+  const isUniversityOrAdmin = user?.role === "admin" || user?.role === "university_admin" || user?.role === "university_agent";
+  
+  if (isUniversityOrAdmin) {
+    return null;
+  }
 
   const form = useForm<AdminLoginFormValues>({
     resolver: zodResolver(adminLoginSchema),
