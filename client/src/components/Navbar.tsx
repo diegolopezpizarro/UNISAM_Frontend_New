@@ -53,10 +53,10 @@ export function Navbar() {
                     <svg
                       className="logo-birrete absolute"
                       style={{
-                        left: '0.5px',
-                        top: '-3px',
-                        width: '14px',
-                        height: '14px',
+                        left: '-8px',
+                        top: '-5px',
+                        width: '20px',
+                        height: '20px',
                         transform: 'rotate(-16deg)',
                         transformOrigin: 'bottom right'
                       }}
