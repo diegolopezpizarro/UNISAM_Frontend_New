@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -40,8 +40,13 @@ export default function UniversityLogin() {
   const registerForm = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
     defaultValues: { universityName: "", email: "", password: "", invitationCode: "" },
-    mode: "onSubmit",
   });
+
+  // Reset forms when switching between login/register to clear browser autofill
+  useEffect(() => {
+    registerForm.reset();
+    loginForm.reset();
+  }, [isRegister]);
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginForm) => {
@@ -119,7 +124,7 @@ export default function UniversityLogin() {
           <CardContent>
             {isRegister ? (
               <Form {...registerForm}>
-                <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="space-y-4">
+                <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="space-y-4" autoComplete="off">
                   <FormField
                     control={registerForm.control}
                     name="universityName"
@@ -129,7 +134,8 @@ export default function UniversityLogin() {
                         <FormControl>
                           <Input
                             placeholder="Universidad de Madrid"
-                            autoComplete="organization"
+                            autoComplete="nope-university-name"
+                            name="university-institution-name"
                             data-testid="input-university-name"
                             {...field}
                           />
@@ -148,7 +154,8 @@ export default function UniversityLogin() {
                           <Input
                             type="email"
                             placeholder="admin@universidad.es"
-                            autoComplete="email"
+                            autoComplete="nope-institutional-email"
+                            name="institution-email-address"
                             data-testid="input-register-email"
                             {...field}
                           />
@@ -167,7 +174,8 @@ export default function UniversityLogin() {
                           <Input
                             type="password"
                             placeholder="••••••••"
-                            autoComplete="new-password"
+                            autoComplete="nope-new-password"
+                            name="institution-password"
                             data-testid="input-register-password"
                             {...field}
                           />
@@ -185,7 +193,8 @@ export default function UniversityLogin() {
                         <FormControl>
                           <Input
                             placeholder="UNISAM2025"
-                            autoComplete="off"
+                            autoComplete="nope-invitation-code"
+                            name="institution-invitation-code"
                             data-testid="input-invitation-code"
                             {...field}
                           />
