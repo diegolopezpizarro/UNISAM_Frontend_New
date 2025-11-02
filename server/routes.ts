@@ -850,7 +850,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No hay resultados de tests para exportar" });
       }
       
-      // Transform data for Google Sheets
+      // Transform data for Google Sheets (15 preguntas del test)
       const formattedResults = testResults.map(result => {
         const answers = result.answers as any;
         return {
@@ -858,13 +858,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
           email: result.email,
           name: result.email, // Using email as name since we don't have separate name field
           createdAt: result.createdAt,
-          interests: answers.interests || [],
-          campusType: answers.campusType || '',
-          budget: answers.budget || 0,
-          languages: answers.languages || [],
-          modality: answers.modality || '',
-          learningStyle: answers.learningStyle || '',
-          grade: answers.grade || 0,
+          areasInteres: answers.areasInteres || '',
+          vidaUniversitaria: answers.vidaUniversitaria || '',
+          ubicacion: answers.ubicacion || '',
+          tipoCiudad: answers.tipoCiudad || '',
+          aperturaCultural: answers.aperturaCultural || 0,
+          intercambio: answers.intercambio || 0,
+          valores: answers.valores || '',
+          actividadesExtras: answers.actividadesExtras || 0,
+          estiloTrabajo: answers.estiloTrabajo || '',
+          notaMedia: answers.notaMedia || 0,
+          certificaciones: answers.certificaciones || '',
+          beca: answers.beca || '',
+          trabajarEstudiando: answers.trabajarEstudiando || 0,
+          clima: answers.clima || '',
+          presupuesto: answers.presupuesto || 0,
+          valoresPersonales: answers.valoresPersonales || '',
         };
       });
       

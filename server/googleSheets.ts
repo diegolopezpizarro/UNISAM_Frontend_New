@@ -52,13 +52,22 @@ interface TestResultRow {
   email: string | null;
   name: string | null;
   createdAt: Date;
-  interests: string[];
-  campusType: string;
-  budget: number;
-  languages: string[];
-  modality: string;
-  learningStyle: string;
-  grade: number;
+  areasInteres: string;
+  vidaUniversitaria: string;
+  ubicacion: string;
+  tipoCiudad: string;
+  aperturaCultural: number;
+  intercambio: number;
+  valores: string;
+  actividadesExtras: number;
+  estiloTrabajo: string;
+  notaMedia: number;
+  certificaciones: string;
+  beca: string;
+  trabajarEstudiando: number;
+  clima: string;
+  presupuesto: number;
+  valoresPersonales: string;
 }
 
 export async function exportTestResultsToGoogleSheets(testResults: TestResultRow[]) {
@@ -76,7 +85,7 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
             title: 'Resultados',
             gridProperties: {
               rowCount: testResults.length + 1,
-              columnCount: 10,
+              columnCount: 19,
             },
           },
         },
@@ -88,18 +97,27 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
   // Get the sheetId from the created spreadsheet
   const sheetId = spreadsheet.data.sheets![0].properties!.sheetId!;
 
-  // Prepare header row
+  // Prepare header row (15 preguntas + datos de usuario y fecha)
   const headers = [
     'Nombre de Usuario',
     'Email',
     'Fecha del Test',
-    'Áreas de Interés',
-    'Tipo de Campus',
-    'Presupuesto Anual (€)',
-    'Idiomas',
-    'Modalidad de Estudio',
-    'Estilo de Aprendizaje',
-    'Nota Media',
+    'P1: Áreas de Interés',
+    'P2: Vida Universitaria Ideal',
+    'P3: Ubicación',
+    'P4: Tipo de Ciudad',
+    'P5: Apertura Cultural (1-10)',
+    'P6: Intercambio Internacional (1-10)',
+    'P7: Valores Universitarios',
+    'P8: Actividades Extracurriculares (1-10)',
+    'P9: Estilo de Trabajo',
+    'P10: Nota Media',
+    'P11: Certificaciones',
+    'P12: Beca',
+    'P13: Trabajar Estudiando (1-10)',
+    'P14: Clima Preferido',
+    'P15: Presupuesto Mensual (€)',
+    'P16: Valores Personales',
   ];
 
   // Prepare data rows
@@ -107,13 +125,22 @@ export async function exportTestResultsToGoogleSheets(testResults: TestResultRow
     result.name || 'Sin nombre',
     result.email || 'Sin email',
     new Date(result.createdAt).toLocaleString('es-ES'),
-    Array.isArray(result.interests) ? result.interests.join(', ') : '',
-    result.campusType || '',
-    result.budget || '',
-    Array.isArray(result.languages) ? result.languages.join(', ') : '',
-    result.modality || '',
-    result.learningStyle || '',
-    result.grade || '',
+    result.areasInteres || '',
+    result.vidaUniversitaria || '',
+    result.ubicacion || '',
+    result.tipoCiudad || '',
+    result.aperturaCultural || '',
+    result.intercambio || '',
+    result.valores || '',
+    result.actividadesExtras || '',
+    result.estiloTrabajo || '',
+    result.notaMedia || '',
+    result.certificaciones || '',
+    result.beca || '',
+    result.trabajarEstudiando || '',
+    result.clima || '',
+    result.presupuesto || '',
+    result.valoresPersonales || '',
   ]);
 
   // Write data to spreadsheet
