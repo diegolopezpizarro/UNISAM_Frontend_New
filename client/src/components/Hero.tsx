@@ -1,8 +1,12 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import heroImage from "@assets/generated_images/Hero_students_collaboration_campus_d79539e6.png";
+import { useAuth } from "@/hooks/useAuth";
 
 export function Hero() {
+  const { user } = useAuth();
+  const isStudent = !user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent");
+  
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
       <div
@@ -27,17 +31,19 @@ export function Hero() {
         <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
           Test gratuito con resultados personalizados basados en tu personalidad
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link href="/test">
-            <button
-              className="hero-cta-button inline-flex items-center justify-center gap-3 text-[22px] font-semibold px-10 py-4 bg-primary text-white rounded-xl shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
-              data-testid="button-hero-cta-primary"
-            >
-              Descubre tu universidad
-              <ArrowRight className="cta-arrow h-6 w-6" />
-            </button>
-          </Link>
-        </div>
+        {isStudent && (
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link href="/test">
+              <button
+                className="hero-cta-button inline-flex items-center justify-center gap-3 text-[22px] font-semibold px-10 py-4 bg-primary text-white rounded-xl shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
+                data-testid="button-hero-cta-primary"
+              >
+                Descubre tu universidad
+                <ArrowRight className="cta-arrow h-6 w-6" />
+              </button>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

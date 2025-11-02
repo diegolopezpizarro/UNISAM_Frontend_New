@@ -3,11 +3,15 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Target, Users, Lightbulb, Heart } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function About() {
+  const { user } = useAuth();
   const { data: contentPage, isLoading } = useQuery({
     queryKey: ['/api/content-pages/sobre-unisam'],
   });
+  
+  const isStudent = !user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent");
 
   const team = [
     { name: "Ana García", role: "CEO & Co-fundadora", initials: "AG" },
@@ -149,19 +153,21 @@ export default function About() {
             </div>
           </section>
 
-          <div className="p-8 bg-primary text-primary-foreground rounded-lg text-center">
-            <h3 className="text-2xl font-bold mb-3">
-              Únete a miles de estudiantes
-            </h3>
-            <p className="mb-6 opacity-90">
-              Descubre tu universidad ideal en solo 8 minutos
-            </p>
-            <Link href="/test">
-              <Button size="lg" variant="secondary" data-testid="button-cta-test">
-                Comenzar ahora
-              </Button>
-            </Link>
-          </div>
+          {isStudent && (
+            <div className="p-8 bg-primary text-primary-foreground rounded-lg text-center">
+              <h3 className="text-2xl font-bold mb-3">
+                Únete a miles de estudiantes
+              </h3>
+              <p className="mb-6 opacity-90">
+                Descubre tu universidad ideal en solo 8 minutos
+              </p>
+              <Link href="/test">
+                <Button size="lg" variant="secondary" data-testid="button-cta-test">
+                  Comenzar ahora
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>

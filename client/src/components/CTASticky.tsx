@@ -1,8 +1,16 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 export function CTASticky() {
+  const { user } = useAuth();
+  const isStudent = !user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent");
+  
+  if (!isStudent) {
+    return null;
+  }
+  
   return (
     <>
       {/* Desktop: Top right sticky */}

@@ -3,11 +3,15 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Brain, Database, Shield, TrendingUp } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Methodology() {
+  const { user } = useAuth();
   const { data: contentPage, isLoading } = useQuery({
     queryKey: ['/api/content-pages/metodologia'],
   });
+  
+  const isStudent = !user?.role || (user.role !== "admin" && user.role !== "university_admin" && user.role !== "university_agent");
 
   if (isLoading) {
     return (
@@ -159,19 +163,21 @@ export default function Methodology() {
             </p>
           </section>
 
-          <div className="mt-12 p-8 bg-primary text-primary-foreground rounded-lg text-center">
-            <h3 className="text-2xl font-bold mb-3">
-              Descubre tu universidad ideal
-            </h3>
-            <p className="mb-6 opacity-90">
-              Prueba nuestro test y obtén recomendaciones personalizadas en 8 minutos
-            </p>
-            <Link href="/test">
-              <Button size="lg" variant="secondary" data-testid="button-cta-test">
-                Hacer el test ahora
-              </Button>
-            </Link>
-          </div>
+          {isStudent && (
+            <div className="mt-12 p-8 bg-primary text-primary-foreground rounded-lg text-center">
+              <h3 className="text-2xl font-bold mb-3">
+                Descubre tu universidad ideal
+              </h3>
+              <p className="mb-6 opacity-90">
+                Prueba nuestro test y obtén recomendaciones personalizadas en 8 minutos
+              </p>
+              <Link href="/test">
+                <Button size="lg" variant="secondary" data-testid="button-cta-test">
+                  Hacer el test ahora
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>
