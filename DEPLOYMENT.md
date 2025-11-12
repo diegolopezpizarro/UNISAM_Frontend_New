@@ -61,13 +61,33 @@ Esta guía te lleva paso a paso para deployar UNISAM en AWS usando ECS Fargate y
 
 Security Group: `unisam-rds-sg`
 
-**Inbound Rules:**
+> ⚠️ **ADVERTENCIA CRÍTICA DE SEGURIDAD**
+>
+> **NUNCA uses `0.0.0.0/0` en producción.** Esto expone tu base de datos a todo Internet y es un riesgo de seguridad GRAVE.
+>
+> **Modo correcto (PRODUCCIÓN):**
+> - Source: Security Group de ECS (`unisam-ecs-sg`) SOLAMENTE
+>
+> **Modo temporal (solo para testing inicial desde tu máquina local):**
+> - Source: `0.0.0.0/0`
+> - **OBLIGATORIO:** Cambiar inmediatamente después de testing
+
+**Inbound Rules (PRODUCCIÓN - RECOMENDADO):**
 ```
 Type: PostgreSQL
 Protocol: TCP
 Port: 5432
-Source: 0.0.0.0/0  (temporal para testing)
-       [Cambiar a Security Group de ECS en producción]
+Source: unisam-ecs-sg  (Security Group de ECS)
+Description: Allow ECS tasks only
+```
+
+**Inbound Rules (TESTING TEMPORAL - SOLO PARA SETUP INICIAL):**
+```
+Type: PostgreSQL
+Protocol: TCP
+Port: 5432
+Source: 0.0.0.0/0
+Description: TEMPORAL - ELIMINAR DESPUÉS DE TESTING
 ```
 
 **Outbound Rules:**
@@ -75,6 +95,12 @@ Source: 0.0.0.0/0  (temporal para testing)
 Type: All traffic
 Destination: 0.0.0.0/0
 ```
+
+> 🔒 **Checklist de Seguridad:**
+> - [ ] Después de verificar conectividad inicial
+> - [ ] Cambiar Source de `0.0.0.0/0` a `unisam-ecs-sg`
+> - [ ] Verificar que ECS tasks siguen conectándose
+> - [ ] Eliminar regla pública completamente
 
 ### 1.4 Esperar Creación
 
