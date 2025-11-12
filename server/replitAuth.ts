@@ -59,6 +59,7 @@ function updateUserSession(
 }
 
 async function upsertUser(claims: any) {
+  // Keep existing users table for Replit Auth compatibility
   await storage.upsertUser({
     id: claims["sub"],
     email: claims["email"],
@@ -66,6 +67,30 @@ async function upsertUser(claims: any) {
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
   });
+
+  // Also save to UserStatic table (AWS RDS structure)
+  if (claims["email"]) {
+    try {
+      const existingUser = await storage.getUserStaticByEmail(claims["email"]);
+      
+      if (!existingUser) {
+        // Create new user in UserStatic
+        await storage.createUserStatic({
+          Email: claims["email"],
+          Name: claims["first_name"] || "",
+          Surname: claims["last_name"] || "",
+          DateOfBirth: null,
+          Nationality: null,
+          Gender: null,
+          Password: null, // No password for OAuth users
+        });
+        console.log(`✅ Created new user in UserStatic: ${claims["email"]}`);
+      }
+    } catch (error) {
+      console.error("Error upserting UserStatic:", error);
+      // Don't throw - allow login to continue even if UserStatic fails
+    }
+  }
 }
 
 export async function setupAuth(app: Express) {
