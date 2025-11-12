@@ -1,6 +1,7 @@
 // Database storage implementation for UNISAM
 import {
   users,
+  userStatic,
   testResults,
   favorites,
   universityLeads,
@@ -18,6 +19,8 @@ import {
   contentPages,
   type User,
   type UpsertUser,
+  type UserStatic,
+  type InsertUserStatic,
   type TestResult,
   type InsertTestResult,
   type Favorite,
@@ -90,6 +93,13 @@ export interface IStorage {
   getAllUsersWithStatus(): Promise<UserWithStatus[]>;
   getUserDetails(userId: string): Promise<UserDetails | null>;
   hardDeleteUser(userId: string): Promise<void>;
+
+  // UserStatic operations (AWS RDS table)
+  getUserStaticByEmail(email: string): Promise<UserStatic | undefined>;
+  getUserStaticById(id: number): Promise<UserStatic | undefined>;
+  createUserStatic(user: InsertUserStatic): Promise<UserStatic>;
+  updateUserStatic(id: number, user: Partial<InsertUserStatic>): Promise<UserStatic>;
+  deleteUserStatic(id: number): Promise<void>;
 
   // Test results operations
   saveTestResult(testResult: InsertTestResult): Promise<TestResult>;
@@ -1024,6 +1034,46 @@ export class DatabaseStorage implements IStorage {
     await db
       .delete(users)
       .where(eq(users.id, userId));
+  }
+
+  // UserStatic operations (AWS RDS table)
+  async getUserStaticByEmail(email: string): Promise<UserStatic | undefined> {
+    const [user] = await db
+      .select()
+      .from(userStatic)
+      .where(eq(userStatic.Email, email));
+    return user || undefined;
+  }
+
+  async getUserStaticById(id: number): Promise<UserStatic | undefined> {
+    const [user] = await db
+      .select()
+      .from(userStatic)
+      .where(eq(userStatic.UserID, id));
+    return user || undefined;
+  }
+
+  async createUserStatic(userData: InsertUserStatic): Promise<UserStatic> {
+    const [user] = await db
+      .insert(userStatic)
+      .values(userData)
+      .returning();
+    return user;
+  }
+
+  async updateUserStatic(id: number, userData: Partial<InsertUserStatic>): Promise<UserStatic> {
+    const [user] = await db
+      .update(userStatic)
+      .set(userData)
+      .where(eq(userStatic.UserID, id))
+      .returning();
+    return user;
+  }
+
+  async deleteUserStatic(id: number): Promise<void> {
+    await db
+      .delete(userStatic)
+      .where(eq(userStatic.UserID, id));
   }
 
   async getUserDetails(userId: string): Promise<UserDetails | null> {
