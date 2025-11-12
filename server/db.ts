@@ -1,9 +1,6 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-serverless';
-import ws from "ws";
+import { Pool } from 'pg';
+import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
-
-neonConfig.webSocketConstructor = ws;
 
 // Build DATABASE_URL from AWS RDS credentials if provided, otherwise use existing
 let connectionString = process.env.DATABASE_URL;
@@ -25,5 +22,12 @@ if (!connectionString) {
   );
 }
 
-export const pool = new Pool({ connectionString });
+// Use native pg driver for AWS RDS compatibility
+export const pool = new Pool({ 
+  connectionString,
+  ssl: {
+    rejectUnauthorized: false
+  }
+});
+
 export const db = drizzle({ client: pool, schema });

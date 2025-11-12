@@ -1934,6 +1934,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // -------- HEALTH CHECK --------
+
+  // Database health check endpoint
+  app.get("/api/health/db", async (req: Request, res: Response) => {
+    try {
+      const { db } = await import("./db");
+      const { sql } = await import("drizzle-orm");
+      
+      const startTime = Date.now();
+      await db.execute(sql`SELECT 1`);
+      const duration = Date.now() - startTime;
+      
+      res.json({ 
+        status: "ok", 
+        database: "connected",
+        responseTime: `${duration}ms`
+      });
+    } catch (error: any) {
+      console.error("Database health check failed:", error);
+      res.status(503).json({ 
+        status: "error", 
+        database: "disconnected",
+        error: error.message 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
