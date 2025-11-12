@@ -8,6 +8,8 @@ import {
   index,
   integer,
   boolean,
+  serial,
+  date,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -23,7 +25,26 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)]
 );
 
-// User storage table (REQUIRED for Replit Auth)
+// UserStatic table - AWS RDS structure from ERD
+export const userStatic = pgTable("UserStatic", {
+  UserID: serial("UserID").primaryKey(),
+  Email: varchar("Email", { length: 255 }).notNull().unique(),
+  Name: varchar("Name", { length: 255 }).notNull(),
+  Surname: varchar("Surname", { length: 255 }).notNull(),
+  DateOfBirth: date("DateOfBirth"),
+  Nationality: varchar("Nationality", { length: 100 }),
+  Gender: integer("Gender"), // 0=No especificado, 1=Masculino, 2=Femenino, 3=Otro
+  Password: varchar("Password", { length: 255 }), // Hashed password
+});
+
+export const insertUserStaticSchema = createInsertSchema(userStatic).omit({
+  UserID: true,
+});
+
+export type InsertUserStatic = z.infer<typeof insertUserStaticSchema>;
+export type UserStatic = typeof userStatic.$inferSelect;
+
+// User storage table (REQUIRED for Replit Auth - keeping for backward compatibility)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: varchar("email").unique(),
