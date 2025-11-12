@@ -78,3 +78,78 @@ The platform offers:
 
 ### Other Integrations
 -   **Google Sheets API**: For data export functionality.
+
+## Deployment Strategy
+
+### Dual-Environment Support
+
+The application is designed to run seamlessly in two environments:
+
+1. **Replit Development** (Default)
+   - Uses Replit's built-in PostgreSQL database
+   - Automatic DATABASE_URL configuration
+   - Replit Auth with auto-configured OIDC
+   - Ideal for development and testing
+
+2. **AWS Production** (When configured)
+   - AWS RDS PostgreSQL for scalable data storage
+   - AWS ECS Fargate for containerized deployment
+   - Auto-detects AWS credentials (AWS_RDS_USER, AWS_RDS_PASSWORD)
+   - Application Load Balancer for high availability
+
+### Configuration System
+
+The application uses environment variables for all configuration:
+- **Database**: Automatically uses AWS RDS when `AWS_RDS_*` variables are set, otherwise falls back to Replit DATABASE_URL
+- **Authentication**: Works with both Replit Auth (development) and custom domains (production)
+- **Sessions**: PostgreSQL-backed sessions work in both environments
+- **Secrets**: All sensitive data managed via environment variables
+
+See `.env.example` for complete list of required variables.
+
+### Database Architecture
+
+**Dual Table System:**
+- `users`: UUID-based table for Replit Auth compatibility
+- `UserStatic`: INT auto-incremental table matching AWS RDS/ERD structure
+
+Both tables are populated automatically during authentication to support future migrations.
+
+### Deployment Files
+
+- **Dockerfile**: Multi-stage build optimized for AWS ECS
+- **docker-compose.yml**: Local testing environment mimicking AWS setup
+- **.dockerignore**: Optimized Docker build context
+- **DEPLOYMENT.md**: Complete step-by-step AWS deployment guide
+- **AWS_SETUP.md**: Quick checklist for AWS configuration
+
+### Migration Tools
+
+Located in `scripts/`:
+- **export-db.ts**: Exports Replit database to SQL dump
+- **import-db.ts**: Imports SQL dump into AWS RDS
+- Usage: See DEPLOYMENT.md for complete migration workflow
+
+### AWS Architecture
+
+```
+CloudFront CDN → ALB → ECS Fargate (UNISAM App) → RDS PostgreSQL
+```
+
+**Estimated Monthly Cost:** $90-120 for 2,500 users
+- RDS PostgreSQL (db.t4g.micro): $25-30
+- ECS Fargate (2 tasks): $30-40
+- Application Load Balancer: $20-25
+- Data Transfer & CloudWatch: $15-25
+
+### Next Steps for AWS Deployment
+
+1. Configure AWS RDS instance (see AWS_SETUP.md)
+2. Build and push Docker image to ECR
+3. Create ECS cluster and task definition
+4. Configure Security Groups and networking
+5. Migrate database schema and data
+6. Configure DNS and HTTPS
+7. Monitor with CloudWatch
+
+For complete instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md) and [AWS_SETUP.md](./AWS_SETUP.md).

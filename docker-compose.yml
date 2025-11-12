@@ -1,0 +1,72 @@
+# ============================================
+# Docker Compose for UNISAM Local Development
+# ============================================
+# This setup simulates AWS environment locally
+# Run with: docker-compose up
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database (simulates AWS RDS)
+  postgres:
+    image: postgres:15-alpine
+    container_name: unisam-postgres
+    environment:
+      POSTGRES_USER: unisam_user
+      POSTGRES_PASSWORD: unisam_password
+      POSTGRES_DB: unisam
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unisam_user -d unisam"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - unisam-network
+
+  # UNISAM Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: unisam-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Database Configuration
+      AWS_RDS_HOST: postgres
+      AWS_RDS_PORT: 5432
+      AWS_RDS_DATABASE: unisam
+      AWS_RDS_USER: unisam_user
+      AWS_RDS_PASSWORD: unisam_password
+      
+      # Server Configuration
+      PORT: 5000
+      NODE_ENV: production
+      
+      # Authentication
+      # IMPORTANT: Set these in .env file
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production}
+      ISSUER_URL: ${ISSUER_URL:-https://replit.com/oidc}
+      REPL_ID: ${REPL_ID}
+      
+      # Application Domain (for OIDC callbacks)
+      APP_DOMAIN: ${APP_DOMAIN:-http://localhost:5000}
+      
+    ports:
+      - "5000:5000"
+    networks:
+      - unisam-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  unisam-network:
+    driver: bridge
